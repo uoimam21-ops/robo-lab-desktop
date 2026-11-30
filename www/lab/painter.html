@@ -1124,7 +1124,7 @@ html[data-theme=dark] .trialNote{background:linear-gradient(90deg,#4A3A10,#4A204
 .pboard.done .pslot{border:0}
 @media (max-width:640px){.pblk{width:160px}.pboard{width:240px}}
 .k-circ,.k-lab{display:block;padding:0;touch-action:auto}.circframe{display:block;width:100%;height:clamp(560px,calc(100vh - 70px),860px);border:0;border-radius:20px;background:#fff}.circfail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:10px 0;padding:12px;border-radius:16px;background:#FFF1D6;color:#5a3a00;text-align:center}.circfail[hidden],.circframe[hidden]{display:none}.circbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding:8px 0}.circbar .circopen{padding:4px}.circfull{min-height:40px}.circbar .circask,.circbar .circdone{display:none;min-height:40px}.ministage.full .circbar .circask,.ministage.full .circbar .circdone{display:inline-flex}.circdone{background:#E7F8F1;color:#11704f;border:2px solid #3fd0a0}.circdone.ready{background:#13a37a;color:#fff;animation:cdPulse 1s ease-in-out infinite alternate}@keyframes cdPulse{to{transform:scale(1.06)}}.circtask.nudge{animation:ctNudge .5s}@keyframes ctNudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.circtask{flex-basis:100%;margin:2px 8px 4px;padding:8px 12px;border-radius:12px;background:#FFF8E1;color:#4a3800;font-weight:700;text-align:center;line-height:1.6}.circtask[hidden]{display:none}.ministage:not(.full) .circtask{display:none}/* the task is already on the big card above; one place, not three */.circbar .circtask{order:5}.ministage.full .circtask{margin:4px 0 0;padding:4px 10px;font-size:13px;line-height:1.5}
+.circtask{flex-basis:100%;margin:2px 8px 4px;padding:8px 12px;border-radius:12px;background:#FFF8E1;color:#4a3800;font-weight:700;text-align:center;line-height:1.6}.circtask[hidden]{display:none}.ministage:not(.full) .circtask{display:none}/* the task is already on the big card above; one place, not three */.circbar .circtask{order:5}.ministage.full .circtask{margin:4px 0 0;padding:4px 10px;font-size:13px;line-height:1.5}.ministage.full .circtask{display:none!important}.ministage.full .circbar{padding:4px;gap:4px 8px;flex-wrap:nowrap}.ministage.full .circbar>:not(.circfull):not(.circdone){display:none!important}.ministage.full .circbar .btn,.ministage.full .circbar button{min-height:34px!important;padding:0 12px!important;font-size:14px!important}
 .ministage.full{position:fixed;inset:0;z-index:2000;margin:0;border-radius:0;background:var(--bg);display:flex;flex-direction:column;padding:0 0 env(safe-area-inset-bottom,0)}.ministage.full .circframe{flex:1;height:auto;min-height:0;border-radius:0}.ministage.full .circbar{order:-1;padding:6px;background:var(--panel);border-bottom:1px solid var(--line)}.ministage.full .circopen{display:none}html.labfull,html.labfull body{overflow:hidden}
 .circopen{display:block;text-align:center;padding:8px;font-size:13px}
 .k-pop{display:block}.balloon{position:absolute;font-size:62px;background:none;border:0;cursor:pointer;line-height:1;padding:0}
@@ -1155,6 +1155,12 @@ html[data-theme=dark] .trialNote{background:linear-gradient(90deg,#4A3A10,#4A204
 .snapsplit{display:grid;grid-template-columns:minmax(220px,.9fr) 1.3fr;gap:10px;align-items:stretch}
 .snapstage{min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:#f3e6c4;border-radius:14px;padding:12px}
 .sboard{position:relative;display:grid;grid-template-columns:repeat(var(--c),var(--cs,56px));grid-auto-rows:var(--cs,56px);gap:4px}
+body.pn-simple #paint .ptop,body.pn-simple #pnLayers{display:none!important}
+body.pn-simple #pnTools [data-pt=reshape],body.pn-simple #pnTools [data-pt=select],body.pn-simple #pnTools [data-pt=pent],body.pn-simple #pnTools [data-pt=pen],body.pn-simple #pnTools [data-pt=text],body.pn-simple #pnTools [data-pt=pick]{display:none!important}
+body.pn-simple #paint .pprops>.pgrp:not(.pcols),body.pn-simple #paint .pprops>label,body.pn-simple #pnBgBar,body.pn-simple #pnHsvG{display:none!important}
+body.pn-simple #paint .pcols .pgrtop,body.pn-simple #paint .pcols .pmore,body.pn-simple #paint .pcols>input,body.pn-simple #paint .pcols>b{display:none!important}
+body.pn-simple #paint .pcols [data-pc]{width:44px!important;height:44px!important}
+body.pn-simple .pnTabs [data-pt2=tpl],body.pn-simple .pnTabs [data-pt2=dl],body.pn-simple .pnTabs [data-pt2=bg]{display:none!important}
 .sboard>i{background:#e7d5a6;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative}.sboard>i.pth{background:#fffbe6;box-shadow:inset 0 0 0 3px #f0a81c}.sboard>i.pth:not(:has(.sstar))::after{content:"";width:22%;height:22%;border-radius:50%;background:#f0a81c;opacity:.55}
 .sstar{font-size:calc(var(--cs,56px)*.6);animation:sstar 1.6s ease-in-out infinite}@keyframes sstar{50%{transform:scale(1.15) rotate(8deg)}}
 .srobo{position:absolute;width:var(--cs,56px);height:var(--cs,56px);object-fit:contain;box-sizing:border-box;transition:left .4s ease,top .4s ease;pointer-events:none;z-index:2}
@@ -2934,7 +2940,9 @@ function courseHTML(m){const n=wName(m),lv=levelsOf(m),done=lv.filter((_,i)=>pro
    calendar day: finish today's three parts and the next day opens tomorrow. Built from the city's existing challenges, so
    nothing a child solved is lost. Staff and lab computers keep everything open. Explorers' City first (k). ---------- */
 // the Explorers: 3 robotics challenges a day (Youssef, 26 Nov 2026: «robotics, 3 challenges every day»)
-const DAY_CITIES={k:{robo:["circ1"],per:3,min:35,games:["snap","mouse","order","sjrpics","arrows"],third:["pntk","d3a","mtgk"]},
+/* games2 (28 Nov 2026 review as a 6-year-old: «انقر على النجمة» came on day 7, after 38 drag-the-blocks challenges): the mouse comes
+   first for a child starting now. A child already on his way keeps the order he started with (dayVer, saved as prog.days[k].v). */
+const DAY_CITIES={k:{robo:["circ1"],per:3,min:35,games:["snap","mouse","order","sjrpics","arrows"],games2:["mouse","snap","order","sjrpics","arrows"],perYoung:2,third:["pntk","d3a","mtgk"]},
   /* the Inventors' City, 8–9 (Youssef, 26 Nov 2026: «on to the Inventors»): every day robotics (Arduino with blocks, then AI), game
      coding (Arabic blocks, then Scratch) and a creative part in turns (painter, video), and the bank question. */
   /* the Pros' City, 10–11 (Youssef, 26 Nov 2026): every day robotics (circuits, then Arduino with blocks, motors and cars, then AI),
@@ -2969,11 +2977,17 @@ const DAY_T={robo:["🤖",["روبوتكس","Robotics"]],games:["🎮",["برم�
 const dayT=(k,p)=>((DAY_CITIES[k]||{}).t||{})[p]||DAY_T[p];
 const DPARTS=k=>(DAY_CITIES[k]||{}).order||["robo","games","third"];
 const dayCache={};
-function daysOf(k){if(dayCache[k])return dayCache[k];const D=DAY_CITIES[k];if(!D)return null;
+// which order of the days this child has: 2 (games2) for a child starting the city now, 1 for one who started before it came
+function dayVer(k){const D=DAY_CITIES[k];if(!D||!D.games2)return 1;const st=(prog.days||{})[k];if(st&&st.v)return st.v;
+  const old=(st&&st.done>0)||(D.games||[]).some(m=>((prog.solved||{})[m]||[]).some(Boolean));return old?1:2}
+/* the day's size by age (Youssef, 28 Nov 2026: «من ٥ لـ٧ ياخد من ٥ لـ١٠ تحديات»): with v2, a child of 5–7 gets perYoung robotics
+   challenges a day (about 9 challenges in all), an older child the city's usual size. Kept with the child (prog.days[k].pp). */
+function dayPer(k){const D=DAY_CITIES[k],st=(prog.days||{})[k];if(!D||!D.perYoung||dayVer(k)!==2)return D&&D.per;if(st&&st.pp)return st.pp;return prog.age&&prog.age<=7?D.perYoung:D.per}
+function daysOf(k){const v=dayVer(k),pp=dayPer(k),ck=k+":"+v+":"+pp;if(dayCache[ck])return dayCache[ck];let D=DAY_CITIES[k];if(!D)return null;if(v===2)D=Object.assign({},D,{games:D.games2,per:pp});
   // a city can come in phases (the Engineers: days 1–35, then 10 new days at a time). Each phase lists its worlds, or [world, from, to]
   // ranges, so challenges added to a world later never move the days a child already has
   const days=[];(D.phases||[D]).forEach(ph=>days.push(...dayPhase(ph,ph.per||D.per||1)));
-  return dayCache[k]=days}
+  return dayCache[ck]=days}
 function dayPhase(D,per){
   const lv=ms=>ms.reduce((a,x)=>{const [m,f,t]=Array.isArray(x)?x:[x];return a.concat(levelsOf(m).map((_,i)=>[m,i]).slice(f||0,t==null?undefined:t))},[]);
   const robo=lv(D.robo||[]),N=Math.ceil(robo.length/per),games=lv(D.games||[]),days=[];
@@ -2998,6 +3012,8 @@ const dayDone=(k,d)=>dayParts(daysOf(k)[d])&&bankOk(k,d);
 const dayPlanOk={};
 function dayState(k){const days=daysOf(k);prog.days=prog.days||{};let st=prog.days[k];
   if(!st){let n=0;while(n<days.length&&dayParts(days[n]))n++;st=prog.days[k]={done:n,at:"",base:n}}   // children who were already on their way keep it
+  if(!st.v&&DAY_CITIES[k]&&DAY_CITIES[k].games2){st.v=dayVer(k);saveProg()}
+  if(st.v===2&&!st.pp&&DAY_CITIES[k].perYoung&&prog.age){st.pp=dayPer(k);saveProg()}
   while(st.done<days.length&&dayDone(k,st.done)){st.done++;st.at=todayStr();saveProg()}
   if(st.n!==days.length){st.n=days.length;saveProg()}   // how many days the city has, for the parent's page
   /* the plan itself and the review questions done, for the admin's and the parent's pages: they show the child's days, not the
@@ -3030,7 +3046,7 @@ function dayHTML(k){const days=daysOf(k),now=dayNow(k),day=days[now.d],N=days.le
   // older than this city (the placement rule): the entry test is offered here, on top, not under all the days (28 Nov 2026 review)
   const cto=!now.all&&!prog.all&&ctTarget(),ctTop=cto?'<div class="ctTop"><span aria-hidden="true">🚪</span><div><b>'+esc(t().ctPlanT(t().cityName[cto]))+'</b><p>'+esc(t().ctPlanP(t().cityName[k]))+'</p></div><button class="btn lprim" data-ct="1">'+esc(t().ctGo)+' ←</button></div>':"";
   const te=k===TRIAL_CITY&&trialOn()?trialEnd():0,trial=te?'<p class="trialNote">🎁 '+esc(L2("هدية أسبوعين: كل تحديات المدينة مفتوحة لك لحد "+new Date(te).toLocaleDateString("ar-EG",{day:"numeric",month:"long"})+". امشي مع الأيام، أو العب أي تحدي.","A two-week gift: every challenge of the city is open until "+new Date(te).toLocaleDateString("en-GB",{day:"numeric",month:"long"})+". Follow the days, or play any challenge."))+'</p>':"";
-  return ctTop+'<section class="dayplan" aria-labelledby="dayT">'+trial+'<div class="dhead"><h2 id="dayT">🗓️ '+esc(head)+'</h2><small>'+esc(L2("كل يوم ٤ أجزاء، حوالي "+num((DAY_CITIES[k]||{}).min||20)+" دقيقة","Four parts a day, about "+((DAY_CITIES[k]||{}).min||20)+" minutes"))+'</small></div>'+
+  return ctTop+'<section class="dayplan" aria-labelledby="dayT">'+trial+'<div class="dhead"><h2 id="dayT">🗓️ '+esc(head)+'</h2><small>'+esc(L2("كل يوم ٤ أجزاء، حوالي "+num(Math.round(((DAY_CITIES[k]||{}).min||20)*(dayPer(k)||1)/((DAY_CITIES[k]||{}).per||dayPer(k)||1)/5)*5||20)+" دقيقة","Four parts a day, about "+(Math.round(((DAY_CITIES[k]||{}).min||20)*(dayPer(k)||1)/((DAY_CITIES[k]||{}).per||dayPer(k)||1)/5)*5||20)+" minutes"))+'</small></div>'+
     '<div class="ddots" aria-label="'+esc(L2("الأيام","Days"))+'">'+dots+'</div><div class="dparts">'+(now.all?"":DPARTS(k).map(part).join("")+bankPart(k,now.d,now.wait,!firstP))+'</div></section>'}
 function bankPart(k,d,wait,next){const ok=bankOk(k,d);
   return '<div class="dpart'+(ok?" ok":"")+'" style="--wc:#E0457B"><span class="dpi" aria-hidden="true">🎲</span><div class="dpx"><small>'+esc(L2("مراجعة","Review"))+'</small><b>'+esc(L2("بنك التحديات","Challenge bank"))+'</b><span class="sub">'+esc(L2("تحدٍّ واحد مما تعلّمته","One challenge from what you learned"))+'</span></div>'+
@@ -3620,12 +3636,15 @@ function bankOpen(){if(running)return;const lv=cityKey()==="s"?bankMakeS():cityK
   tkSet("miniSay",tl(lv.say));skipArmed=false;applySkip();$("miniMsg").innerHTML="";$("mini").querySelectorAll(".robo-art").forEach(paintRobo);
   const st=$("miniStage");st.className="ministage k-"+lv.k;st.innerHTML="";if(miniWs){miniWs.dispose();miniWs=null}clearInterval(miniTimer);
   ({tap:miniTap,pop:miniPop,drag:miniDrag,seq:miniSeq,fix:miniFix,pat:miniPat})[lv.k](st,lv)}
-function bankWin(){prog.bankN=(prog.bankN||0)+1;let rf=null;try{const k=cityKey();if(dayShow(k)){const now=dayNow(k),was=dayDone(k,now.d);prog.dayBank=prog.dayBank||{};prog.dayBank[k+":"+now.d]=1;dayState(k);if(!was&&dayDone(k,now.d))rf=[k,now.d]}}catch(e){}saveProg();if(rf)setTimeout(()=>reflOpen(rf[0],rf[1]),900);sfx("win");const en=lang==="en";
+function bankWin(){prog.bankN=(prog.bankN||0)+1;let rf=null,nxDay=null;try{const k=cityKey();if(dayShow(k)){const now=dayNow(k),was=dayDone(k,now.d);prog.dayBank=prog.dayBank||{};prog.dayBank[k+":"+now.d]=1;dayState(k);if(!was&&dayDone(k,now.d))rf=[k,now.d];
+    // the day is done: straight on to the next day's first challenge (Youssef, 28 Nov 2026: «لما بيخلص اليوم بيجيله تحديات، مش بينتقل على طول على اليوم القادم»)
+    if(dayDone(k,now.d)){const days=daysOf(k),n2=now.d+1;if(n2<days.length){nxDay=DPARTS(k).flatMap(p=>days[n2][p]).find(([a,b])=>!((prog.solved[a]||[])[b]||passed(a,b)))||null;if(nxDay)nxDay=[nxDay,n2]}}}}catch(e){}saveProg();if(rf)setTimeout(()=>reflOpen(rf[0],rf[1]),900);sfx("win");const en=lang==="en";
   // inside the days: the big button takes him back to the day (a 6-year-old was stuck here: only «تحدٍّ آخر» and «الكورس»)
   let bDay=false;try{bDay=dayShow(cityKey())}catch(e){}
-  const bk='<button class="'+(bDay?'btn lprim':'chip ghost')+'" id="bankHome">'+esc(bDay?L2("→ ارجع لليوم","← Back to today"):t().miniBack)+'</button>',an='<button class="'+(bDay?'chip ghost':'btn lprim')+'" id="bankNext">🎲 '+esc(en?"Another one":"تحدٍّ آخر")+'</button>';
-  $("miniMsg").className="minimsg ok";$("miniMsg").innerHTML='<b>'+esc(t().miniWell)+'</b> '+(bDay?bk+an:an+bk);
-  $("bankNext").onclick=bankOpen;$("bankHome").onclick=()=>{show("home");renderHome()};$(bDay?"bankHome":"bankNext").focus();$("miniCrumb").textContent=en?"Solved: "+num(prog.bankN):"حللت: "+num(prog.bankN)}
+  const bk='<button class="'+(bDay&&!nxDay?'btn lprim':'chip ghost')+'" id="bankHome">'+esc(bDay?L2("→ ارجع لليوم","← Back to today"):t().miniBack)+'</button>',an='<button class="'+(bDay?'chip ghost':'btn lprim')+'" id="bankNext">🎲 '+esc(en?"Another one":"تحدٍّ آخر")+'</button>',
+    nd=nxDay?'<button class="btn lprim" id="bankDay">📅 '+esc(L2("يوم "+num(nxDay[1]+1)+" ←","Day "+(nxDay[1]+1)+" →"))+'</button>':'';
+  $("miniMsg").className="minimsg ok";$("miniMsg").innerHTML='<b>'+esc(t().miniWell)+'</b> '+(nxDay?nd+bk:bDay?bk+an:an+bk);
+  if(nxDay)$("bankDay").onclick=()=>dayGo(nxDay[0]);else $("bankNext").onclick=bankOpen;$("bankHome").onclick=()=>{show("home");renderHome()};$(nxDay?"bankDay":bDay?"bankHome":"bankNext").focus();$("miniCrumb").textContent=en?"Solved: "+num(prog.bankN):"حللت: "+num(prog.bankN)}
 /* ---------- safety cards (phase 3 of the review, 28 Nov 2026: STEM evidence): before a child's first circuit, first Arduino, first
    3D design and first app or AI world, one card with the few rules that keep them safe with the real thing. «فهمت» is kept with
    its date (prog.safety) and shows in the portfolio. Explorers hear it read aloud, like every card. ---------- */
@@ -4239,12 +4258,12 @@ MINI.circ1=[
   CL("e1","1","مثال محلول: مصباح على بطارية 3 فولت","Solved example: an LED on a 3 V battery","اضغط ▶ شغّل وتتبّع الطريق: من + إلى الرِّجل الطويلة، ومن القصيرة إلى −","Press ▶ Run and follow the path: + to the long leg, the short leg to −"),
   CL("g3y","1","صِل المصباح بنفسك","Wire the LED yourself","+ البطارية مع الرِّجل الطويلة، و− مع القصيرة","Battery + to the long leg, − to the short leg"),
   CL("g3g","1","تدريب: مصباح أخضر","Practice: a green LED","صِله كما فعلت: + مع +، و− مع −","Wire it as before: + with +, − with −"),
-  CL("pLed","1","توقّع: هل سيضيء؟","Predict: will it light?","انظر إلى الدائرة وتوقّع، ثم جرّب","Look, predict, then try"),
-  CL("xLed","1","تجربة: المصباح في الاتجاهين","Experiment: the LED both ways","شغّله، ثم اعكسه وانظر ماذا يحدث","Run it, then turn it around and see what happens"),
+  CL("pLed","1","توقّع: الاتنين هينوّروا؟","Predict: will both light?","دايرة صح ودايرة معكوسة: مين هينوّر؟","One right, one backwards: which lights?"),
+  CL("xLed","1","امسح السلك ووصّله تاني ✂️","Delete the wire and connect it again ✂️","اختار السلك، ودوس 🗑 امسح، ووصّله تاني","Pick the wire, press 🗑 Delete, connect it again"),
   CL("g3f","1","🔧 أصلح خطأً واحدًا: المصباح لا يضيء","🔧 Fix one mistake: the LED doesn't light","الرِّجل الطويلة جهة +","The long leg goes to +"),
   CL("gZ1","1","جرس على البطارية","A buzzer on the battery","+ مع +، و− مع −: الجرس يرنّ","+ with +, − with −: the buzzer rings"),
   CL("gM1","1","محرّك على البطارية","A motor on the battery","المحرّك يدور عندما تمرّ فيه الكهرباء","The motor spins when current flows"),
-  CL("gMr","1","تجربة: اتجاه المحرّك","Experiment: the motor's direction","توقّع ماذا يحدث لو عكسنا طرفيه، ثم جرّب","Predict what happens if we swap its ends, then try"),
+  CL("gMr","1","توقّع: المحرّكين هيلفّوا؟","Predict: will both motors spin?","محرّك متوصّل عادي ومحرّك أسلاكه معكوسة","One motor wired as usual, one with its wires turned"),
   CL("gCol","1","غيّر لون المصباح","Change the LED's colour","اضغط على المصباح واختر «اللون»","Tap the LED and choose «Colour»"),
   CL("k1","1","توقّع: مصباح على بطارية 9 فولت","Predict: an LED on a 9 V battery","توقّع أولًا، ثم جرّب","Predict first, then try"),
   CL("g3m","1","🔧 أصلح خطأً واحدًا: السلك الناقص","🔧 Fix one mistake: the missing wire","الكهرباء ترجع إلى −","Current comes back to −"),
@@ -4345,8 +4364,8 @@ MINI.d3a=[
   DL("kc","1","تدريب: أربعة ألوان","Practice: four colours","4 أشكال و4 ألوان مختلفة","4 shapes, 4 different colours"),
   DL("k3","2","ابنِ برجًا","Build a tower","ضع شكلًا فوق شكل","Put one shape on top of another"),
   DL("kt","2","تدريب: برج من 3 أدوار","Practice: a 3-storey tower","3 أشكال بعضها فوق بعض","3 shapes, one on top of the other"),
-  DL("k4","2","كبّر","Make it bigger","اجعل ارتفاع شكل 40 ملّي أو أكثر","Make a shape 40 mm tall or more"),
-  DL("kw","2","تدريب: جسر عريض","Practice: a wide bridge","اجعل عرض مكعب 50 ملّي أو أكثر","Make a cube 50 mm wide or more"),
+  DL("k4","2","طوّل الشكل","Make it taller","طوّل الشكل لفوق زي البرج 🗼، لحد ما الرقم يبقى ٤٠","Make the shape tall like a tower 🗼, until the number is 40"),
+  DL("kw","2","تدريب: جسر عريض","Practice: a wide bridge","عرّض المكعب زي الجسر 🌉، لحد ما الرقم يبقى ٥٠","Make the cube wide like a bridge 🌉, until the number is 50"),
   DL("kr","3","لُفّ الشكل (Rotate)","Turn the shape","«حول X» أو «حول Z» تجعل الشكل ينام على جنبه","«around X» or «around Z» lays the shape on its side"),
   DL("k5","3","الفتحة السحرية (Hole)","The magic hole","الفتحة تثقب الشكل وحدها","A hole cuts the shape by itself"),
   DL("kh","3","تدريب: فتحتان في شكل واحد","Practice: two holes in one shape","ضع فتحتين داخل المكعب","Put two holes inside the cube"),
@@ -4399,10 +4418,10 @@ MINI.circR=[
   CL("kP2","P","مراجعة: مشروع غرفة روبو","Review: Project Robo's room","مصباح بمفتاح، وجرس بزر، وبطارية واحدة","An LED with a switch, a buzzer with a button, one battery")];
 MINI.circR.forEach(l=>l.gems=[]);
 MINI.circJ=[
-  CL("xLed","1","تجربة: المصباح في الاتجاهين","Experiment: the LED both ways","شغّله، ثم اعكسه وانظر ماذا يحدث","Run it, then turn it around and see what happens"),
+  CL("xLed","1","امسح السلك ووصّله تاني ✂️","Delete the wire and connect it again ✂️","اختار السلك، ودوس 🗑 امسح، ووصّله تاني","Pick the wire, press 🗑 Delete, connect it again"),
   CL("gZ1","1","جرس على البطارية","A buzzer on the battery","+ مع +، و− مع −: الجرس يرنّ","+ with +, − with −: the buzzer rings"),
   CL("gM1","1","محرّك على البطارية","A motor on the battery","المحرّك يدور عندما تمرّ فيه الكهرباء","The motor spins when current flows"),
-  CL("gMr","1","تجربة: اتجاه المحرّك","Experiment: the motor's direction","توقّع ماذا يحدث لو عكسنا طرفيه، ثم جرّب","Predict what happens if we swap its ends, then try"),
+  CL("gMr","1","توقّع: المحرّكين هيلفّوا؟","Predict: will both motors spin?","محرّك متوصّل عادي ومحرّك أسلاكه معكوسة","One motor wired as usual, one with its wires turned"),
   CL("k1","1","توقّع: مصباح على بطارية 9 فولت","Predict: an LED on a 9 V battery","توقّع أولًا، ثم جرّب","Predict first, then try"),
   CL("k2","1","المقاومة تحمي المصباح","The resistor protects the LED","ضع المقاومة (Resistor) في الطريق فيضيء المصباح دون أن يحترق","Put the resistor in the path and the LED lights without burning"),
   CL("pRes","2","توقّع: مصباح ومقاومة على 9 فولت","Predict: an LED and a resistor on 9 V","ماذا ستفعل المقاومة؟ توقّع ثم جرّب","What will the resistor do? Predict, then try"),
@@ -4921,92 +4940,92 @@ MINI.appt=[
   AP("apP","مشروع: تطبيق سؤال وجواب","Project: a quiz app","سؤال و3 إجابات، ثم على موبايلك","A question and 3 answers, then on your phone","P")];
 
 MINI.mouse=[
-  MT({id:"1",k:"tap",pics:["⭐"],target:"⭐"},"انقر على النجمة","Click the star","حرّك الفأرة (Mouse) حتى النجمة، ثم انقر (Click) مرة واحدة","Move the mouse to the star and click once"),
-  MT({id:"1",k:"tap",pics:["🐶","🐰","🐱"],target:"🐱"},"أين القطة؟","Where's the cat?","انقر على القطة 🐱","Click the cat 🐱"),
-  MT({id:"1",k:"tap",pics:["🍎","🍌","🍇","🍓"],target:"🍌"},"أين الموزة؟","Where's the banana?","انقر على الموزة 🍌","Click the banana 🍌"),
-  MT({id: "1", k: "tap", pics: ["🌙", "⭐", "☀️", "☁️"], target: "☀️"},"أين الشمس؟","Where's the sun?","انقر على الشمس ☀️","Click the sun ☀️"),
-  MT({id: "1", k: "tap", pics: ["🚕", "🚗", "🚙", "🚌"], target: "🚗"},"السيارة الحمراء","The red car","انقر على السيارة الحمراء 🚗","Click the red car 🚗"),
-  MT({id: "1", k: "tap", pics: ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"], target: "3️⃣"},"أين الرقم 3؟","Where's number 3?","انقر على الرقم ثلاثة 3️⃣","Click number three 3️⃣"),
-  MT({id:"1",k:"pop",n:5,move:false},"فرقِع البالونات","Pop the balloons","انقر على كل بالون حتى تنفجر كلها 🎈","Click every balloon until they're all popped 🎈"),
-  MT({id: "1", k: "pop", n: 8, move: false},"بالونات أكثر","More balloons","فرقِع البالونات الثمانية كلها 🎈","Pop all eight balloons 🎈"),
-  MT({id:"2",k:"drag",items:["🍎"],targets:[["🧺","🍎"]]},"جديد: اسحب التفاحة إلى السلة","New: drag the apple into the basket","اضغط على التفاحة ولا ترفع إصبعك، واسحبها (Drag) إلى السلة 🧺","Press on the apple, hold, and drag it into the basket 🧺"),
-  MT({id:"2",k:"drag",items:["🥕","🦴","🐟","🍌"],targets:[["🐰","🥕"],["🐶","🦴"],["🐱","🐟"],["🐵","🍌"]]},"🏆 تحدٍّ: أطعِم الحيوانات","🏆 Challenge: feed the animals","اسحب لكل حيوان طعامه المفضّل","Drag each animal its favourite food"),
-  MT({id:"3",k:"dbl",pics:["🎁"],target:"🎁",open:"🧸"},"جديد: النقرة المزدوجة","New: the double-click","انقر مرتين بسرعة (Double-click) لتفتح الهدية 🎁","Click twice quickly (double-click) to open the gift 🎁"),
-  MT({id: "3", k: "dbl", pics: ["📦"], target: "📦", open: "🎈"},"تدريب: افتح الصندوق","Practice: open the box","انقر مرتين بسرعة على الصندوق 📦","Double-click the box 📦"),
-  MT({id:"3",k:"dbl",pics:["📕","📦","🥚","⚽"],target:"🥚",open:"🐣"},"تدريب: افتح البيضة","Practice: open the egg","انقر نقرة مزدوجة على البيضة 🥚 ليخرج الكتكوت","Double-click the egg 🥚 and the chick comes out"),
-  MT({id: "3", k: "dbl", pics: ["🚪", "🪟", "🛏️"], target: "🚪", open: "🐶"},"من خلف الباب؟","Who's behind the door?","انقر نقرة مزدوجة على الباب 🚪","Double-click the door 🚪"),
-  MT({id: "3", k: "dbl", pics: ["🎁", "🎀", "🧺", "🥚", "📦"], target: "🥚", open: "🐥"},"🏆 تحدٍّ: البيضة بين الهدايا","🏆 Challenge: the egg among the gifts","ابحث عن البيضة 🥚 وافتحها بنقرة مزدوجة","Find the egg 🥚 and double-click it"),
-  MT({id: "4", k: "pop", n: 6, move: true},"بالونات تتحرّك ببطء","Slowly moving balloons","لاحِق البالونات الستة وفرقِعها 🎈","Catch the six balloons and pop them 🎈"),
-  MT({id:"4",k:"pop",n:8,move:true},"البالونات تطير!","Flying balloons!","البالونات تتحرّك. لاحِقها وانقر عليها 🎈","The balloons are moving. Catch them and click 🎈"),
-  MT({id:"4",k:"pop",n:6,move:false,secs:20},"سباق مع الوقت ⏱️","Race the clock ⏱️","فرقِع 6 بالونات قبل أن تنتهي 20 ثانية","Pop 6 balloons before the 20 seconds run out"),
-  MT({id: "4", k: "pop", n: 8, move: true, secs: 30},"سباق: بالونات تطير","A race: flying balloons","8 بالونات تطير في 30 ثانية ⏱️","8 flying balloons in 30 seconds ⏱️"),
-  MT({id:"4",k:"pop",n:10,move:true,secs:30},"🏆 تحدٍّ: بالونات سريعة","🏆 Challenge: fast balloons","10 بالونات تطير، و30 ثانية فقط!","10 flying balloons and only 30 seconds!"),
+  MT({id:"1",k:"tap",pics:["⭐"],target:"⭐"},"دوس على النجمة","Click the star","حرّك الماوس (Mouse) لحد النجمة، وبعدين دوس (Click) مرة واحدة","Move the mouse to the star and click once"),
+  MT({id:"1",k:"tap",pics:["🐶","🐰","🐱"],target:"🐱"},"فين القطة؟","Where's the cat?","دوس على القطة 🐱","Click the cat 🐱"),
+  MT({id:"1",k:"tap",pics:["🍎","🍌","🍇","🍓"],target:"🍌"},"فين الموزة؟","Where's the banana?","دوس على الموزة 🍌","Click the banana 🍌"),
+  MT({id: "1", k: "tap", pics: ["🌙", "⭐", "☀️", "☁️"], target: "☀️"},"فين الشمس؟","Where's the sun?","دوس على الشمس ☀️","Click the sun ☀️"),
+  MT({id: "1", k: "tap", pics: ["🚕", "🚗", "🚙", "🚌"], target: "🚗"},"العربية الحمرا","The red car","دوس على العربية الحمرا 🚗","Click the red car 🚗"),
+  MT({id: "1", k: "tap", pics: ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"], target: "3️⃣"},"فين رقم 3؟","Where's number 3?","دوس على رقم تلاتة 3️⃣","Click number three 3️⃣"),
+  MT({id:"1",k:"pop",n:5,move:false},"فرقع البلالين","Pop the balloons","دوس على كل بالونة لحد ما يفرقعوا كلهم 🎈","Click every balloon until they're all popped 🎈"),
+  MT({id: "1", k: "pop", n: 8, move: false},"بلالين أكتر","More balloons","فرقع الـ8 بلالين كلهم 🎈","Pop all eight balloons 🎈"),
+  MT({id:"2",k:"drag",items:["🍎"],targets:[["🧺","🍎"]]},"جديد: اسحب التفاحة للسلة","New: drag the apple into the basket","دوس على التفاحة ومتشيلش صباعك، واسحبها (Drag) للسلة 🧺","Press on the apple, hold, and drag it into the basket 🧺"),
+  MT({id:"2",k:"drag",items:["🥕","🦴","🐟","🍌"],targets:[["🐰","🥕"],["🐶","🦴"],["🐱","🐟"],["🐵","🍌"]]},"🏆 تحدي: أكّل الحيوانات","🏆 Challenge: feed the animals","اسحب لكل حيوان الأكل اللي بيحبه","Drag each animal its favourite food"),
+  MT({id:"3",k:"dbl",pics:["🎁"],target:"🎁",open:"🧸"},"جديد: الدوسة المزدوجة","New: the double-click","دوس مرتين بسرعة (Double-click) عشان تفتح الهدية 🎁","Click twice quickly (double-click) to open the gift 🎁"),
+  MT({id: "3", k: "dbl", pics: ["📦"], target: "📦", open: "🎈"},"تدريب: افتح الصندوق","Practice: open the box","دوس مرتين بسرعة على الصندوق 📦","Double-click the box 📦"),
+  MT({id:"3",k:"dbl",pics:["📕","📦","🥚","⚽"],target:"🥚",open:"🐣"},"تدريب: افتح البيضة","Practice: open the egg","دوس مرتين بسرعة على البيضة 🥚 عشان الكتكوت يطلع","Double-click the egg 🥚 and the chick comes out"),
+  MT({id: "3", k: "dbl", pics: ["🚪", "🪟", "🛏️"], target: "🚪", open: "🐶"},"مين ورا الباب؟","Who's behind the door?","دوس مرتين بسرعة على الباب 🚪","Double-click the door 🚪"),
+  MT({id: "3", k: "dbl", pics: ["🎁", "🎀", "🧺", "🥚", "📦"], target: "🥚", open: "🐥"},"🏆 تحدي: البيضة وسط الهدايا","🏆 Challenge: the egg among the gifts","دوّر على البيضة 🥚 وافتحها بدوستين بسرعة","Find the egg 🥚 and double-click it"),
+  MT({id: "4", k: "pop", n: 6, move: true},"بلالين بتتحرك بالراحة","Slowly moving balloons","الحق الـ6 بلالين وفرقعهم 🎈","Catch the six balloons and pop them 🎈"),
+  MT({id:"4",k:"pop",n:8,move:true},"البلالين بتطير!","Flying balloons!","البلالين بتتحرك. الحقها ودوس عليها 🎈","The balloons are moving. Catch them and click 🎈"),
+  MT({id:"4",k:"pop",n:6,move:false,secs:20},"سباق مع الوقت ⏱️","Race the clock ⏱️","فرقع 6 بلالين قبل ما الـ20 ثانية يخلصوا","Pop 6 balloons before the 20 seconds run out"),
+  MT({id: "4", k: "pop", n: 8, move: true, secs: 30},"سباق: بلالين بتطير","A race: flying balloons","8 بلالين بيطيروا في 30 ثانية ⏱️","8 flying balloons in 30 seconds ⏱️"),
+  MT({id:"4",k:"pop",n:10,move:true,secs:30},"🏆 تحدي: بلالين سريعة","🏆 Challenge: fast balloons","10 بلالين بيطيروا، و30 ثانية بس!","10 flying balloons and only 30 seconds!"),
   /* the project in three steps (Youssef, 26 Nov 2026: «ارسم لوحة تحدي، وخليه يتكلم تحدي مختلف، وتحدي يجمع بين الاتنين»), each new
      tool shown with an arrow in the lab first */
-  MT({id:"P",k:"lab",tool:"jr",task:"jDa"},"ارسم لوحة 🎨","Paint a picture 🎨","ارسم خلفية من عندك بالفأرة","Paint a backdrop of your own with the mouse"),
-  MT({id:"P",k:"lab",tool:"jr",task:"jDb"},"روبو يتكلم 💬","Robo talks 💬","ركّب 🚩 و💬 ليقول روبو كلامًا","Snap 🚩 and 💬 so Robo says something"),
-  MT({id:"P",k:"lab",tool:"jr",task:"jD"},"مشروع: ارسم لوحتك بالفأرة 🎨","Project: paint your picture with the mouse 🎨","ارسم خلفية من عندك بالفأرة، واجعل روبو يقول اسم لوحتك","Paint a backdrop of your own, and Robo says its name")];
+  MT({id:"P",k:"lab",tool:"jr",task:"jDa"},"ارسم لوحة 🎨","Paint a picture 🎨","ارسم خلفية من عندك بالماوس","Paint a backdrop of your own with the mouse"),
+  MT({id:"P",k:"lab",tool:"jr",task:"jDb"},"روبو يتكلم 💬","Robo talks 💬","ركّب 🚩 و💬 عشان روبو يقول كلام","Snap 🚩 and 💬 so Robo says something"),
+  MT({id:"P",k:"lab",tool:"jr",task:"jD"},"مشروع: ارسم لوحتك بالماوس 🎨","Project: paint your picture with the mouse 🎨","ارسم خلفية من عندك بالماوس، وخلّي روبو يقول اسم لوحتك","Paint a backdrop of your own, and Robo says its name")];
 MINI.order=[
-  MT({id:"1",k:"seq",frames:["🌱","🌿","🌳"]},"الشجرة تكبر","The tree grows","رتّب الصور (Sequence): أولًا، ثم، وأخيرًا","Put the pictures in order: first, then, last"),
-  MT({id:"1",k:"tile",pic:"🦁",n:2},"أصلح صورة الأسد","Fix the lion","اختلطت الصورة! انقر على قطعتين لتبدّل مكانهما حتى يعود الأسد","The picture got mixed up! Tap two pieces to swap them until the lion is back"),
-  MT({id: "1", k: "tile", pic: "🐶", n: 2},"تدريب: أصلح صورة الكلب","Practice: fix the dog","انقر على قطعتين لتبدّل مكانهما","Tap two pieces to swap them"),
-  MT({id:"2",k:"pat",row:["🔴","🔵","🔴","🔵","🔴"],ans:["🔵"],opts:["🔴","🔵","🟢"]},"جديد: النمط (Pattern)","New: the pattern","الألوان تتكرّر بترتيب ثابت. ماذا يأتي بعدها؟","The colours repeat in the same order. What comes next?"),
-  MT({id: "2", k: "pat", row: ["🟢", "🟡", "🟢", "🟡", "🟢"], ans: ["🟡"], opts: ["🟢", "🟡", "🔴"]},"تدريب: أخضر وأصفر","Practice: green and yellow","ماذا يأتي بعد الأخضر؟","What comes after green?"),
-  MT({id:"2",k:"pat",row:["🐶","🐱","🐱","🐶","🐱"],ans:["🐱"],opts:["🐶","🐱","🐰"]},"تدريب: كلب وقطتان","Practice: a dog and two cats","كلب، قطتان، كلب، قطتان… أكمِل النمط","Dog, two cats, dog, two cats… finish the pattern"),
-  MT({id: "2", k: "pat", row: ["🔺", "🔺", "⬛", "🔺", "🔺"], ans: ["⬛"], opts: ["🔺", "⬛", "⚪"]},"مثلثان ومربع","Two triangles and a square","مثلث، مثلث، مربع… أكمِل النمط","Triangle, triangle, square… finish the pattern"),
-  MT({id: "2", k: "pat", row: ["🍎", "🍌", "🍇", "🍎", "🍌"], ans: ["🍇"], opts: ["🍎", "🍌", "🍇"]},"تدريب: ثلاث فواكه","Practice: three fruits","ثلاث فواكه تتكرّر. ماذا يأتي بعدها؟","Three fruits repeat. What comes next?"),
-  MT({id:"2",k:"pat",row:["⭐","🌙","☀️","⭐"],ans:["🌙","☀️"],opts:["⭐","🌙","☀️","☁️"]},"🏆 تحدٍّ: نمط من ثلاث صور","🏆 Challenge: a pattern of three","3 صور تتكرّر. أكمِل المكانين الفارغين","3 pictures repeat. Fill both empty places"),
-  MT({id: "2", k: "pat", row: ["☀️", "☀️", "🌧️", "☀️"], ans: ["☀️", "🌧️"], opts: ["☀️", "🌧️", "❄️"]},"🏆 تحدٍّ: الطقس","🏆 Challenge: the weather","أكمِل المكانين الفارغين","Fill both empty places"),
-  MT({id:"3",k:"tap",pics:["🍎","🍌","🍇","🚗"],target:"🚗"},"جديد: من المختلف؟","New: which one is different?","3 منها تتشابه في شيء. انقر على المختلف","3 of them are alike. Click the different one"),
-  MT({id: "3", k: "tap", pics: ["🐶", "🐱", "🐰", "🚲"], target: "🚲"},"تدريب: من المختلف؟","Practice: which one is different?","ثلاثة حيوانات وشيء آخر. انقر على المختلف","Three animals and something else. Click the different one"),
-  MT({id: "3", k: "tap", pics: ["✏️", "🖍️", "🖊️", "🍕"], target: "🍕"},"أدوات الكتابة","Things to write with","انقر على الشيء الذي لا نكتب به","Click the thing we don't write with"),
+  MT({id:"1",k:"seq",frames:["🌱","🌿","🌳"]},"الشجرة بتكبر","The tree grows","رتّب الصور (Sequence): الأول، وبعدين، وفي الآخر","Put the pictures in order: first, then, last"),
+  MT({id:"1",k:"tile",pic:"🦁",n:2},"صلّح صورة الأسد","Fix the lion","الصورة اتلخبطت! دوس على حتتين عشان تبدّل مكانهم لحد ما الأسد يرجع","The picture got mixed up! Tap two pieces to swap them until the lion is back"),
+  MT({id: "1", k: "tile", pic: "🐶", n: 2},"تدريب: صلّح صورة الكلب","Practice: fix the dog","دوس على حتتين عشان تبدّل مكانهم","Tap two pieces to swap them"),
+  MT({id:"2",k:"pat",row:["🔴","🔵","🔴","🔵","🔴"],ans:["🔵"],opts:["🔴","🔵","🟢"]},"جديد: النمط (Pattern)","New: the pattern","الألوان بتتكرر بنفس الترتيب. إيه اللي بعدها؟","The colours repeat in the same order. What comes next?"),
+  MT({id: "2", k: "pat", row: ["🟢", "🟡", "🟢", "🟡", "🟢"], ans: ["🟡"], opts: ["🟢", "🟡", "🔴"]},"تدريب: أخضر وأصفر","Practice: green and yellow","إيه اللي بعد الأخضر؟","What comes after green?"),
+  MT({id:"2",k:"pat",row:["🐶","🐱","🐱","🐶","🐱"],ans:["🐱"],opts:["🐶","🐱","🐰"]},"تدريب: كلب وقطتين","Practice: a dog and two cats","كلب، قطتين، كلب، قطتين… كمّل النمط","Dog, two cats, dog, two cats… finish the pattern"),
+  MT({id: "2", k: "pat", row: ["🔺", "🔺", "⬛", "🔺", "🔺"], ans: ["⬛"], opts: ["🔺", "⬛", "⚪"]},"مثلثين ومربع","Two triangles and a square","مثلث، مثلث، مربع… كمّل النمط","Triangle, triangle, square… finish the pattern"),
+  MT({id: "2", k: "pat", row: ["🍎", "🍌", "🍇", "🍎", "🍌"], ans: ["🍇"], opts: ["🍎", "🍌", "🍇"]},"تدريب: تلات فواكه","Practice: three fruits","تلات فواكه بيتكرروا. إيه اللي بعدهم؟","Three fruits repeat. What comes next?"),
+  MT({id:"2",k:"pat",row:["⭐","🌙","☀️","⭐"],ans:["🌙","☀️"],opts:["⭐","🌙","☀️","☁️"]},"🏆 تحدي: نمط من تلات صور","🏆 Challenge: a pattern of three","3 صور بيتكرروا. كمّل المكانين الفاضيين","3 pictures repeat. Fill both empty places"),
+  MT({id: "2", k: "pat", row: ["☀️", "☀️", "🌧️", "☀️"], ans: ["☀️", "🌧️"], opts: ["☀️", "🌧️", "❄️"]},"🏆 تحدي: الجو","🏆 Challenge: the weather","كمّل المكانين الفاضيين","Fill both empty places"),
+  MT({id:"3",k:"tap",pics:["🍎","🍌","🍇","🚗"],target:"🚗"},"جديد: مين المختلف؟","New: which one is different?","3 منهم شبه بعض في حاجة. دوس على المختلف","3 of them are alike. Click the different one"),
+  MT({id: "3", k: "tap", pics: ["🐶", "🐱", "🐰", "🚲"], target: "🚲"},"تدريب: مين المختلف؟","Practice: which one is different?","تلات حيوانات وحاجة تانية. دوس على المختلف","Three animals and something else. Click the different one"),
+  MT({id: "3", k: "tap", pics: ["✏️", "🖍️", "🖊️", "🍕"], target: "🍕"},"أدوات الكتابة","Things to write with","دوس على الحاجة اللي مبنكتبش بيها","Click the thing we don't write with"),
   MT({id:"3",k:"drag",items:["🍎","🥕","🍌","🥦"],targets:[["🧺","🍎🍌"],["🥗","🥕🥦"]]},"صنّف (Classify): فاكهة وخضار","Sort: fruit and vegetables","الفاكهة في السلة 🧺، والخضار في الطبق 🥗","Fruit in the basket 🧺, vegetables in the bowl 🥗"),
-  MT({id:"4",k:"seq",frames:["🛏️","🪥","🍳","🎒","🏫"]},"صباح الخير","Good morning","رتّب صباحك من الاستيقاظ حتى المدرسة","Order your morning from waking up to school"),
-  MT({id:"4",k:"fix",frames:["🫘","💧","🌱","🌻"],sw:[1,2]},"🔧 أصلح خطأً واحدًا: البذرة","🔧 Fix one mistake: the seed","صورتان في المكان الخطأ. انقر على الأولى ثم الثانية لتبدّلهما","Two pictures are in the wrong place. Tap one, then the other, to swap them"),
-  MT({id:"4",k:"tile",pic:"🚀",n:2},"أصلح الصاروخ","Fix the rocket","أرجِع قطع الصاروخ إلى أماكنها","Put the rocket pieces back"),
-  MT({id:"4",k:"tile",pic:"🐢",n:3},"🏆 تحدٍّ: أصلح السلحفاة","🏆 Challenge: fix the turtle","9 قطع! بدّلها حتى تعود السلحفاة","9 pieces! Swap them until the turtle is back")];
+  MT({id:"4",k:"seq",frames:["🛏️","🪥","🍳","🎒","🏫"]},"صباح الخير","Good morning","رتّب صباحك من ما تصحى لحد المدرسة","Order your morning from waking up to school"),
+  MT({id:"4",k:"fix",frames:["🫘","💧","🌱","🌻"],sw:[1,2]},"🔧 صلّح غلطة واحدة: البذرة","🔧 Fix one mistake: the seed","صورتين في مكان غلط. دوس على الأولى وبعدين التانية عشان تبدّلهم","Two pictures are in the wrong place. Tap one, then the other, to swap them"),
+  MT({id:"4",k:"tile",pic:"🚀",n:2},"صلّح الصاروخ","Fix the rocket","رجّع حتت الصاروخ لأماكنها","Put the rocket pieces back"),
+  MT({id:"4",k:"tile",pic:"🐢",n:3},"🏆 تحدي: صلّح السلحفاة","🏆 Challenge: fix the turtle","9 حتت! بدّلهم لحد ما السلحفاة ترجع","9 pieces! Swap them until the turtle is back")];
 /* «ركّب البلوكات» 12 → 18 (Explorers batch 2, same plan): fix the order, then four steps from one block repeated to the 🔁 block
    (the same step three times, inside repeat, set the count, predict, fix it), and a challenge. Saved progress moves once (LV_MOVE). */
 MINI.snap=[
-  MT({id:"1",k:"pic",art:"pc",n:2},"ركّب الحاسوب (Computer)","Build the computer","اسحب كل قطعة وضعها مكانها على الصورة الباهتة","Drag each piece onto its place on the faded picture"),
-  MT({id: "1", k: "pic", art: "pc", n: 3},"تدريب: الحاسوب من 3 قطع","Practice: the computer in 3 pieces","اسحب كل قطعة إلى مكانها","Drag each piece to its place"),
-  MT({id:"1",k:"pic",art:"flower",n:3},"ركّب الوردة","Build the flower","3 قطع: الوردة فوق، والأوراق في الوسط، والساق تحت","3 pieces: petals on top, leaves in the middle, stem at the bottom"),
-  MT({id:"1",k:"pic",art:"robot",n:3},"ركّب روبو","Build Robo","الرأس، ثم الجسم، ثم الرِّجلان","Head, then body, then legs"),
-  MT({id: "1", k: "pic", art: "flower", n: 4},"تدريب: الوردة من 4 قطع","Practice: the flower in 4 pieces","انظر إلى الصورة الباهتة وركّب من أعلى إلى أسفل","Look at the faded picture and build top to bottom"),
-  MT({id: "1", k: "pic", art: "robot", n: 4},"تدريب: روبو من 4 قطع","Practice: Robo in 4 pieces","الرأس أولًا، ثم ما تحته","The head first, then what is under it"),
-  MT({id:"1",k:"pic",art:"rocket",n:4},"🏆 تحدٍّ: ركّب الصاروخ","🏆 Challenge: build the rocket","4 قطع! انظر إلى الصورة الباهتة وركّب من أعلى إلى أسفل","4 pieces! Look at the faded picture and build top to bottom"),
-  MT({id:"2",k:"snap",blocks:["bibo_east"]},"جديد: أول بلوك (Block)","New: the first block","اسحب البلوك ➡ وضعه تحت 🚩 حتى يلتصق به","Drag the ➡ block under 🚩 until it snaps"),
-  MT({id: "2", k: "snap", blocks: ["bibo_up"]},"بلوك إلى أعلى","A block up","اسحب البلوك ⬆ وضعه تحت 🚩","Drag the ⬆ block under 🚩"),
-  MT({id: "2", k: "snap", blocks: ["bibo_west"]},"جديد: إلى اليسار","New: to the left","البلوك ⬅ يحرّك روبو إلى اليسار. ضعه تحت 🚩","The ⬅ block moves Robo left. Put it under 🚩"),
-  MT({id:"2",k:"snap",blocks:["bibo_east","bibo_east"]},"بلوكان","Two blocks","ركّب البلوكين تحت 🚩 واحدًا بعد الآخر","Snap both blocks under 🚩, one after the other"),
-  MT({id:"2",k:"snap",blocks:["bibo_east","bibo_down","bibo_east"]},"ثلاثة بلوكات","Three blocks","ركّب كل البلوكات تحت 🚩","Snap all the blocks under 🚩"),
-  MT({id:"2",k:"snap",blocks:["bibo_down","bibo_east"],order:["bibo_east","bibo_down"]},"على الطريق","On the path","ركّبها بترتيب يمشي به روبو على الطريق (Sequence)","Snap them in the order that keeps Robo on the path"),
-  MT({id: "2", k: "snap", blocks: ["bibo_east", "bibo_up", "bibo_up"], order: ["bibo_up", "bibo_up", "bibo_east"]},"تدريب: إلى أعلى مرتين","Practice: up twice","ركّبها بترتيب يمشي به روبو على الطريق","Snap them in the order that keeps Robo on the path"),
-  MT({id:"2",k:"snap",blocks:["bibo_up","bibo_east","bibo_east"],order:["bibo_east","bibo_east","bibo_up"]},"الطريق","The path","ركّبها بترتيب يمشي به روبو على الطريق","Snap them in the order that keeps Robo on the path"),
-  MT({id: "2", k: "snap", blocks: ["bibo_down", "bibo_west", "bibo_west"], order: ["bibo_west", "bibo_down", "bibo_west"]},"تدريب: يسار وأسفل","Practice: left and down","ركّبها بترتيب يمشي به روبو على الطريق","Snap them in the order that keeps Robo on the path"),
-  MT({id: "2", k: "snap", blocks: ["bibo_east", "bibo_down", "bibo_up", "bibo_east"], order: ["bibo_up", "bibo_east", "bibo_down", "bibo_east"]},"الجبل ⛰️","The mountain ⛰️","روبو يصعد الجبل ثم ينزل: اتبع الطريق المرسوم","Robo climbs the mountain and comes down: follow the path on the board"),
-  MT({id: "2", k: "snap", blocks: ["bibo_down", "bibo_east", "bibo_down", "bibo_east"], order: ["bibo_east", "bibo_down", "bibo_east", "bibo_down"]},"الدَّرَج 🪜","The stairs 🪜","روبو ينزل الدرج خطوة خطوة: اتبع الطريق المرسوم","Robo goes down the stairs step by step: follow the path on the board"),
-  MT({id:"2",k:"snap",pre:true,blocks:["bibo_down","bibo_east","bibo_east"],order:["bibo_east","bibo_east","bibo_down"]},"🔧 أصلح خطأً واحدًا: الترتيب","🔧 Fix one mistake: the order","البلوكات مركّبة بترتيب خطأ. رتّبها حتى يمشي روبو على الطريق","The blocks are in the wrong order. Move them until Robo walks on the path"),
-  MT({id: "2", k: "snap", pre: true, blocks: ["bibo_west", "bibo_up", "bibo_west"], order: ["bibo_up", "bibo_west", "bibo_west"]},"🔧 أصلح خطأً واحدًا: البداية","🔧 Fix one mistake: the start","البلوك الأول في المكان الخطأ. رتّبها حتى يمشي روبو على الطريق","The first block is in the wrong place. Order them so Robo walks on the path"),
-  MT({id:"2",k:"snap",blocks:["bibo_east","bibo_down","bibo_up","bibo_east"],order:["bibo_up","bibo_east","bibo_down","bibo_east"]},"🏆 تحدٍّ: طريق طويل","🏆 Challenge: a long path","4 بلوكات بترتيب الطريق","4 blocks in the path's order"),
-  MT({id: "2", k: "snap", blocks: ["bibo_east", "bibo_east", "bibo_down", "bibo_down", "bibo_east"], order: ["bibo_east", "bibo_east", "bibo_down", "bibo_down", "bibo_east"]},"🏆 تحدٍّ: خمسة بلوكات","🏆 Challenge: five blocks","5 بلوكات بترتيب الطريق","5 blocks in the path's order"),
-  MT({id:"3",k:"snap",blocks:["bibo_east","bibo_east","bibo_east"],order:["bibo_east","bibo_east","bibo_east"]},"الخطوة نفسها 3 مرات","The same step 3 times","روبو يمشي يمينًا 3 خطوات: 3 بلوكات متشابهة","Robo goes right 3 steps: 3 blocks the same"),
-  MT({id:"3",k:"snap",blocks:["bibo_repeat","bibo_east"],inside:true},"جديد: التكرار (Repeat)","New: repeat","ضع ➡ داخل بلوك 🔁، وضع 🔁 تحت 🚩. بلوكان بدل 3!","Put ➡ inside 🔁, and 🔁 under 🚩. Two blocks instead of 3!"),
-  MT({id: "3", k: "snap", blocks: ["bibo_repeat", "bibo_east"], inside: true, n: 5, goal: ["bibo_east", "bibo_east", "bibo_east", "bibo_east", "bibo_east"]},"تدريب: خمس خطوات","Practice: five steps","اصنع الطريق بالتكرار 🔁، واكتب العدد 5","Make the path with repeat 🔁, and set it to 5"),
-  MT({id:"3",k:"snap",blocks:["bibo_repeat","bibo_down"],inside:true,n:4,goal:["bibo_down","bibo_down","bibo_down","bibo_down"]},"تدريب: كم مرة؟","Practice: how many times?","اصنع الطريق نفسه بالتكرار، واكتب العدد الصحيح في 🔁","Make the same path with repeat, and set the right number in 🔁"),
-  MT({id: "3", k: "snap", blocks: ["bibo_repeat", "bibo_up"], inside: true, n: 3, goal: ["bibo_up", "bibo_up", "bibo_up"]},"تدريب: إلى أعلى بالتكرار","Practice: up with repeat","عُدّ خطوات الطريق واكتب العدد في 🔁","Count the steps on the path and set the number in 🔁"),
-  MT({id:"3",k:"tap",stack:["🚩","🔁 5","⬆"],pics:["1️⃣","4️⃣","5️⃣"],target:"5️⃣"},"توقّع (Predict): كم خطوة؟","Predict: how many steps?","قبل التشغيل: كم خطوة سيصعد روبو؟","Before running: how many steps will Robo go up?"),
-  MT({id: "3", k: "tap", stack: ["🚩", "🔁 3", "⬅"], pics: ["2️⃣", "3️⃣", "6️⃣"], target: "3️⃣"},"توقّع: كم خطوة إلى اليسار؟","Predict: how many steps left?","قبل التشغيل: كم خطوة سيمشي روبو إلى اليسار؟","Before running: how many steps will Robo go left?"),
-  MT({id: "3", k: "snap", blocks: ["bibo_repeat", "bibo_west"], inside: true, n: 4, goal: ["bibo_west", "bibo_west", "bibo_west", "bibo_west"]},"تدريب: أربع خطوات يسارًا","Practice: four steps left","اصنع الطريق بالتكرار 🔁","Make the path with repeat 🔁"),
-  MT({id:"3",k:"snap",pre:true,blocks:["bibo_repeat","bibo_east"],inside:true},"🔧 أصلح خطأً واحدًا: خارج التكرار","🔧 Fix one mistake: outside repeat","البلوك ➡ تحت 🔁 وليس داخله. أدخِله","The ➡ block is under 🔁, not inside it. Put it in"),
-  MT({id: "3", k: "snap", blocks: ["bibo_up", "bibo_repeat", "bibo_east"], inside: true, n: 4, order: ["bibo_up", "bibo_repeat"], goal: ["bibo_up", "bibo_east", "bibo_east", "bibo_east", "bibo_east"]},"خطوة ثم تكرار","A step, then repeat","خطوة إلى أعلى، ثم 4 خطوات يمينًا بالتكرار","One step up, then 4 steps right with repeat"),
-  MT({id:"3",k:"snap",blocks:["bibo_east","bibo_repeat","bibo_down"],inside:true,n:3,order:["bibo_repeat","bibo_east"],goal:["bibo_down","bibo_down","bibo_down","bibo_east"]},"🏆 تحدٍّ: تكرار ثم خطوة","🏆 Challenge: repeat, then a step","3 خطوات إلى أسفل بالتكرار، ثم خطوة يمينًا","3 steps down with repeat, then one step right"),
+  MT({id:"1",k:"pic",art:"pc",n:2},"ركّب الكمبيوتر (Computer)","Build the computer","اسحب كل حتة وحطّها مكانها على الصورة الباهتة","Drag each piece onto its place on the faded picture"),
+  MT({id: "1", k: "pic", art: "pc", n: 3},"تدريب: الكمبيوتر من 3 حتت","Practice: the computer in 3 pieces","اسحب كل حتة لمكانها","Drag each piece to its place"),
+  MT({id:"1",k:"pic",art:"flower",n:3},"ركّب الوردة","Build the flower","3 حتت: الوردة فوق، والورق في النص، والساق تحت","3 pieces: petals on top, leaves in the middle, stem at the bottom"),
+  MT({id:"1",k:"pic",art:"robot",n:3},"ركّب روبو","Build Robo","الراس، وبعدين الجسم، وبعدين الرجلين","Head, then body, then legs"),
+  MT({id: "1", k: "pic", art: "flower", n: 4},"تدريب: الوردة من 4 حتت","Practice: the flower in 4 pieces","بص على الصورة الباهتة وركّب من فوق لتحت","Look at the faded picture and build top to bottom"),
+  MT({id: "1", k: "pic", art: "robot", n: 4},"تدريب: روبو من 4 حتت","Practice: Robo in 4 pieces","الراس الأول، وبعدين اللي تحتها","The head first, then what is under it"),
+  MT({id:"1",k:"pic",art:"rocket",n:4},"🏆 تحدٍّ: ركّب الصاروخ","🏆 Challenge: build the rocket","4 حتت! بص على الصورة الباهتة وركّب من فوق لتحت","4 pieces! Look at the faded picture and build top to bottom"),
+  MT({id:"2",k:"snap",blocks:["bibo_east"]},"جديد: أول بلوك (Block)","New: the first block","اسحب البلوك ➡ وحطّه تحت 🚩 لحد ما يلزق فيه","Drag the ➡ block under 🚩 until it snaps"),
+  MT({id: "2", k: "snap", blocks: ["bibo_up"]},"بلوك لفوق","A block up","اسحب البلوك ⬆ وحطّه تحت 🚩","Drag the ⬆ block under 🚩"),
+  MT({id: "2", k: "snap", blocks: ["bibo_west"]},"جديد: شمال","New: to the left","البلوك ⬅ بيودّي روبو شمال. حطّه تحت 🚩","The ⬅ block moves Robo left. Put it under 🚩"),
+  MT({id:"2",k:"snap",blocks:["bibo_east","bibo_east"]},"بلوكين","Two blocks","ركّب البلوكين تحت 🚩 واحد ورا التاني","Snap both blocks under 🚩, one after the other"),
+  MT({id:"2",k:"snap",blocks:["bibo_east","bibo_down","bibo_east"]},"تلات بلوكات","Three blocks","ركّب كل البلوكات تحت 🚩","Snap all the blocks under 🚩"),
+  MT({id:"2",k:"snap",blocks:["bibo_down","bibo_east"],order:["bibo_east","bibo_down"]},"على الطريق","On the path","ركّبهم بالترتيب اللي يمشّي روبو على الطريق (Sequence)","Snap them in the order that keeps Robo on the path"),
+  MT({id: "2", k: "snap", blocks: ["bibo_east", "bibo_up", "bibo_up"], order: ["bibo_up", "bibo_up", "bibo_east"]},"تدريب: لفوق مرتين","Practice: up twice","ركّبهم بالترتيب اللي يمشّي روبو على الطريق","Snap them in the order that keeps Robo on the path"),
+  MT({id:"2",k:"snap",blocks:["bibo_up","bibo_east","bibo_east"],order:["bibo_east","bibo_east","bibo_up"]},"الطريق","The path","ركّبهم بالترتيب اللي يمشّي روبو على الطريق","Snap them in the order that keeps Robo on the path"),
+  MT({id: "2", k: "snap", blocks: ["bibo_down", "bibo_west", "bibo_west"], order: ["bibo_west", "bibo_down", "bibo_west"]},"تدريب: شمال وتحت","Practice: left and down","ركّبهم بالترتيب اللي يمشّي روبو على الطريق","Snap them in the order that keeps Robo on the path"),
+  MT({id: "2", k: "snap", blocks: ["bibo_east", "bibo_down", "bibo_up", "bibo_east"], order: ["bibo_up", "bibo_east", "bibo_down", "bibo_east"]},"الجبل ⛰️","The mountain ⛰️","روبو بيطلع الجبل وبعدين ينزل: امشي على الطريق المرسوم","Robo climbs the mountain and comes down: follow the path on the board"),
+  MT({id: "2", k: "snap", blocks: ["bibo_down", "bibo_east", "bibo_down", "bibo_east"], order: ["bibo_east", "bibo_down", "bibo_east", "bibo_down"]},"السلم 🪜","The stairs 🪜","روبو بينزل السلم خطوة خطوة: امشي على الطريق المرسوم","Robo goes down the stairs step by step: follow the path on the board"),
+  MT({id:"2",k:"snap",pre:true,blocks:["bibo_down","bibo_east","bibo_east"],order:["bibo_east","bibo_east","bibo_down"]},"🔧 صلّح غلطة واحدة: الترتيب","🔧 Fix one mistake: the order","البلوكات متركّبة بترتيب غلط. رتّبهم عشان روبو يمشي على الطريق","The blocks are in the wrong order. Move them until Robo walks on the path"),
+  MT({id: "2", k: "snap", pre: true, blocks: ["bibo_west", "bibo_up", "bibo_west"], order: ["bibo_up", "bibo_west", "bibo_west"]},"🔧 صلّح غلطة واحدة: البداية","🔧 Fix one mistake: the start","أول بلوك في مكان غلط. رتّبهم عشان روبو يمشي على الطريق","The first block is in the wrong place. Order them so Robo walks on the path"),
+  MT({id:"2",k:"snap",blocks:["bibo_east","bibo_down","bibo_up","bibo_east"],order:["bibo_up","bibo_east","bibo_down","bibo_east"]},"🏆 تحدي: طريق طويل","🏆 Challenge: a long path","4 بلوكات بترتيب الطريق","4 blocks in the path's order"),
+  MT({id: "2", k: "snap", blocks: ["bibo_east", "bibo_east", "bibo_down", "bibo_down", "bibo_east"], order: ["bibo_east", "bibo_east", "bibo_down", "bibo_down", "bibo_east"]},"🏆 تحدي: خمس بلوكات","🏆 Challenge: five blocks","5 بلوكات بترتيب الطريق","5 blocks in the path's order"),
+  MT({id:"3",k:"snap",blocks:["bibo_east","bibo_east","bibo_east"],order:["bibo_east","bibo_east","bibo_east"]},"نفس الخطوة 3 مرات","The same step 3 times","روبو بيمشي يمين 3 خطوات: 3 بلوكات زي بعض","Robo goes right 3 steps: 3 blocks the same"),
+  MT({id:"3",k:"snap",blocks:["bibo_repeat","bibo_east"],inside:true},"جديد: التكرار (Repeat)","New: repeat","حط ➡ جوه بلوك 🔁، وحط 🔁 تحت 🚩. بلوكين بدل 3!","Put ➡ inside 🔁, and 🔁 under 🚩. Two blocks instead of 3!"),
+  MT({id: "3", k: "snap", blocks: ["bibo_repeat", "bibo_east"], inside: true, n: 5, goal: ["bibo_east", "bibo_east", "bibo_east", "bibo_east", "bibo_east"]},"تدريب: خمس خطوات","Practice: five steps","اعمل الطريق بالتكرار 🔁، واكتب رقم 5","Make the path with repeat 🔁, and set it to 5"),
+  MT({id:"3",k:"snap",blocks:["bibo_repeat","bibo_down"],inside:true,n:4,goal:["bibo_down","bibo_down","bibo_down","bibo_down"]},"تدريب: كام مرة؟","Practice: how many times?","اعمل نفس الطريق بالتكرار، واكتب الرقم الصح في 🔁","Make the same path with repeat, and set the right number in 🔁"),
+  MT({id: "3", k: "snap", blocks: ["bibo_repeat", "bibo_up"], inside: true, n: 3, goal: ["bibo_up", "bibo_up", "bibo_up"]},"تدريب: لفوق بالتكرار","Practice: up with repeat","عِدّ خطوات الطريق واكتب الرقم في 🔁","Count the steps on the path and set the number in 🔁"),
+  MT({id:"3",k:"tap",stack:["🚩","🔁 5","⬆"],pics:["1️⃣","4️⃣","5️⃣"],target:"5️⃣"},"توقّع (Predict): كام خطوة؟","Predict: how many steps?","قبل ما تشغّل: روبو هيطلع كام خطوة؟","Before running: how many steps will Robo go up?"),
+  MT({id: "3", k: "tap", stack: ["🚩", "🔁 3", "⬅"], pics: ["2️⃣", "3️⃣", "6️⃣"], target: "3️⃣"},"توقّع: كام خطوة شمال؟","Predict: how many steps left?","قبل ما تشغّل: روبو هيمشي كام خطوة شمال؟","Before running: how many steps will Robo go left?"),
+  MT({id: "3", k: "snap", blocks: ["bibo_repeat", "bibo_west"], inside: true, n: 4, goal: ["bibo_west", "bibo_west", "bibo_west", "bibo_west"]},"تدريب: أربع خطوات شمال","Practice: four steps left","اعمل الطريق بالتكرار 🔁","Make the path with repeat 🔁"),
+  MT({id:"3",k:"snap",pre:true,blocks:["bibo_repeat","bibo_east"],inside:true},"🔧 صلّح غلطة واحدة: برّه التكرار","🔧 Fix one mistake: outside repeat","البلوك ➡ تحت 🔁 مش جوّاه. دخّله جوّه","The ➡ block is under 🔁, not inside it. Put it in"),
+  MT({id: "3", k: "snap", blocks: ["bibo_up", "bibo_repeat", "bibo_east"], inside: true, n: 4, order: ["bibo_up", "bibo_repeat"], goal: ["bibo_up", "bibo_east", "bibo_east", "bibo_east", "bibo_east"]},"خطوة وبعدين تكرار","A step, then repeat","خطوة لفوق، وبعدين 4 خطوات يمين بالتكرار","One step up, then 4 steps right with repeat"),
+  MT({id:"3",k:"snap",blocks:["bibo_east","bibo_repeat","bibo_down"],inside:true,n:3,order:["bibo_repeat","bibo_east"],goal:["bibo_down","bibo_down","bibo_down","bibo_east"]},"🏆 تحدي: تكرار وبعدين خطوة","🏆 Challenge: repeat, then a step","3 خطوات لتحت بالتكرار، وبعدين خطوة يمين","3 steps down with repeat, then one step right"),
   // the garden in small steps (Youssef, 28 Nov 2026): one flower near, one far, two in a row, two with a turn, then the project
-  MT({id:"P",k:"lab",tool:"jr",task:"jGa"},"وردة نائمة 🌸","A sleeping flower 🌸","ألصق ➡️ تحت 🚩 وأيقِظ الوردة التي بجانب روبو","Snap ➡️ under 🚩 and wake the flower next to Robo"),
-  MT({id:"P",k:"lab",tool:"jr",task:"jGb"},"وردة بعيدة 🌻","A flower far away 🌻","عُدّ المربّعات واكتب العدد في ➡️","Count the squares and write the number in ➡️"),
-  MT({id:"P",k:"lab",tool:"jr",task:"jGc"},"وردتان 🌸🌻","Two flowers 🌸🌻","أوصِل روبو إلى الوردتين، واحدة بعد الأخرى","Take Robo to both flowers, one after the other"),
-  MT({id:"P",k:"lab",tool:"jr",task:"jGd"},"وردة يمينًا ووردة فوق 🌸🌷","A flower to the right, a flower up 🌸🌷","➡️ إلى الأولى، ثم ⬆️ إلى الثانية","➡️ to the first, then ⬆️ to the second"),
-  MT({id:"P",k:"lab",tool:"jr",task:"jG"},"مشروع: روبو في الحديقة 🌸","Project: Robo in the garden 🌸","ركّب البلوكات وأوصِل روبو إلى الوردات الثلاث لتستيقظ","Snap the blocks and take Robo to the 3 flowers so they wake up")];
+  MT({id:"P",k:"lab",tool:"jr",task:"jGa"},"وردة نايمة 🌸","A sleeping flower 🌸","لزّق ➡️ تحت 🚩 وصحّي الوردة اللي جنب روبو","Snap ➡️ under 🚩 and wake the flower next to Robo"),
+  MT({id:"P",k:"lab",tool:"jr",task:"jGb"},"وردة بعيدة 🌻","A flower far away 🌻","عِدّ المربعات واكتب الرقم في ➡️","Count the squares and write the number in ➡️"),
+  MT({id:"P",k:"lab",tool:"jr",task:"jGc"},"وردتين 🌸🌻","Two flowers 🌸🌻","ودّي روبو للوردتين، واحدة ورا التانية","Take Robo to both flowers, one after the other"),
+  MT({id:"P",k:"lab",tool:"jr",task:"jGd"},"وردة يمين ووردة فوق 🌸🌷","A flower to the right, a flower up 🌸🌷","➡️ للأولى، وبعدين ⬆️ للتانية","➡️ to the first, then ⬆️ to the second"),
+  MT({id:"P",k:"lab",tool:"jr",task:"jG"},"مشروع: روبو في الجنينة 🌸","Project: Robo in the garden 🌸","ركّب البلوكات وودّي روبو للـ٣ وردات عشان يصحوا","Snap the blocks and take Robo to the 3 flowers so they wake up")];
 /* «روبو جونيور» 11 → 30 (Explorers batch 4, same plan): three levels for every idea (do it, practise it, fix one mistake),
    sounds, messages as a lesson of their own, and two more projects. Set after QUIZ_KEEP (sjrpics is in it). */
 MINI.sjrpics=[
@@ -5101,7 +5120,9 @@ function dayGo(dn){gmClose();if(dn==="bank")bankOpen();else if(dn==="home"){show
 // the next challenge of today, after (m,i): [world,level], "bank", "home", or null when the level is not one of today's
 // the next challenge of the level's day; once that day is finished (bank question too), the first challenge of the next day
 function dayNext(m,i){try{const k=cityKey();if(!dayShow(k))return null;const d=dayOfLevel(k,m,i);if(d<0)return null;const days=daysOf(k),now=dayNow(k);
-  const left=x=>DPARTS(k).flatMap(p=>days[x][p]).find(([a,b])=>!(a===m&&b===i)&&!((prog.solved[a]||[])[b]||passed(a,b)));
+  // forward first, then back to one left behind (Youssef, 28 Nov 2026: solving 3 and pressing «next» took him back to 2, as if 3 was not done)
+  const left=x=>{const L=DPARTS(k).flatMap(p=>days[x][p]),at=L.findIndex(([a,b])=>a===m&&b===i),open=([a,b])=>!(a===m&&b===i)&&!((prog.solved[a]||[])[b]||passed(a,b));
+    return (at>=0?L.slice(at+1).find(open):null)||L.find(open)};
   const nx=left(d);if(nx)return nx;if(!bankOk(k,d))return d===now.d?"bank":"home";
   if(d+1<days.length&&d+1<=now.d){const n2=left(d+1);if(n2)return n2}return "home"}catch(e){return null}}
 /* ---------- unit test: 8–9 year olds can prove they know the mouse unit and skip it ---------- */
@@ -5146,6 +5167,16 @@ function miniCirc(st,lv){const u=(lv.tool==="3d"?"/lab/3d.html":lv.tool==="ard"?
   // the whole lab in view when it opens (Youssef, 25 Nov 2026: on a short screen only a strip of the table showed)
   setTimeout(()=>{const r=st.getBoundingClientRect();if(r.bottom>innerHeight+4&&r.top>0)window.scrollBy({top:Math.min(r.top-8,r.bottom-innerHeight+8),behavior:"smooth"})},300);
   delete st.dataset.done;const tk=st.querySelector(".circtask");tk.textContent="📋 "+tl(lv.say);
+  /* the task in one place (28 Nov 2026 review as a 6-year-old: the journey's box and the lab's box said it twice, in two different
+     sentences): once the lab has written its task, the journey's big box (read aloud) says the lab's words, and the lab's bar keeps
+     only its title and buttons (🎯 الهدف, ↺ من الأول) */
+  {const fr=st.querySelector(".circframe"),k0=mode+":"+L;let n=0;const pull=()=>{if(mode+":"+L!==k0||view!=="mini")return;let d=null;try{d=fr.contentDocument}catch(e){}
+    const sp=d&&[...d.querySelectorAll("#ptBar > span, #taskBar > span")].find(x=>x.textContent.trim()),tx=sp&&sp.textContent.trim();if(!tx){if(++n<80)setTimeout(pull,250);return}
+    const put=t2=>{if(mode+":"+L!==k0)return;tkSet("miniSay",t2);tk.textContent="📋 "+t2};put(tx);
+    // a task with steps writes the next step in the same place: follow it
+    try{new MutationObserver(()=>{const t2=sp.textContent.trim();if(t2)put(t2)}).observe(sp,{childList:true,characterData:true,subtree:true})}catch(e){}
+    if(!d.getElementById("jOneTask")){const c=d.createElement("style");c.id="jOneTask";c.textContent="#taskBar > span,#ptBar > span{display:none!important}";d.head.appendChild(c)}};
+    setTimeout(pull,800)}
   st.querySelector(".circfull").onclick=()=>circFull(st,!st.classList.contains("full"));
   st.querySelector(".circdone").onclick=()=>{if(st.dataset.done){circFull(st,false);return}tk.textContent=t().circNotYet+" "+tl(lv.say);tk.classList.remove("nudge");void tk.offsetWidth;tk.classList.add("nudge");sfx("bump")};
   // Chrome shows only a grey sad page when a frame fails (Youssef, 13 Nov 2026, Robo CAD on a laptop): the frame is ours,
@@ -5156,9 +5187,12 @@ function miniCirc(st,lv){const u=(lv.tool==="3d"?"/lab/3d.html":lv.tool==="ard"?
   fail.querySelector("button").onclick=()=>{fail.hidden=true;fr.hidden=false;tries=0;fr.src=u+"&r="+Date.now()}}
 function circFull(st,on){const b=st.querySelector(".circfull");st.classList.toggle("full",on);document.documentElement.classList.toggle("labfull",on);if(b)b.textContent=on?t().circSmall:t().circFull;
   const phone=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700;
-  try{if(on&&st.requestFullscreen&&!document.fullscreenElement)st.requestFullscreen().then(()=>{if(phone&&screen.orientation&&screen.orientation.lock)return screen.orientation.lock("landscape")}).catch(()=>{});
+  /* full screen keeps the phone the way the child holds it (Youssef, 29 Nov 2026: «لما بدوس تكبير بيختفي»: turned on its side the lab had
+     a strip 200px high); and the task shows in the lab's own bar, so the journey's strip above it goes */
+  try{const fd=st.querySelector(".circframe").contentDocument,os=fd&&fd.getElementById("jOneTask");if(os)os.disabled=on}catch(_){}
+  try{if(on&&st.requestFullscreen&&!document.fullscreenElement)st.requestFullscreen().catch(()=>{});
     else if(!on){if(screen.orientation&&screen.orientation.unlock)try{screen.orientation.unlock()}catch(_){}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}}catch(_){}
-  if(on&&phone&&!document.fullscreenEnabled)toast(t().circTurn)}
+  void phone}
 document.addEventListener("fullscreenchange",()=>{const st=document.querySelector(".ministage.full");if(st&&!document.fullscreenElement)circFull(st,false)});
 addEventListener("keydown",e=>{const st=document.querySelector(".ministage.full");if(st&&e.key==="Escape")circFull(st,false)});
 addEventListener("message",e=>{const d=e.data;if(!d||(d.type!=="robo-circ"&&d.type!=="robo-task")||e.origin!==location.origin||view!=="mini")return;const lv=(MINI[mode]||[])[L];if(lv&&(lv.k==="circ"||lv.k==="lab")&&lv.task===d.task&&d.ok){const st=$("miniStage");if(st.dataset.done)return;st.dataset.done="1";const dn=st.querySelector(".circdone");if(dn){dn.classList.add("ready");dn.textContent=t().circDoneOk}circFull(st,false);miniWin()}});
@@ -5359,34 +5393,34 @@ function miniSnap(st,lv){const en=lang==="en",inner=lv.blocks.find(b=>b!=="bibo_
   const fit=()=>{try{Blockly.svgResize(miniWs);miniWs.scroll(0,0)}catch(e){}};requestAnimationFrame(fit);setTimeout(fit,300);
   const stop=(msg)=>{robo.classList.add("bump");sfx("bump");miniSay(msg,"no");T=setTimeout(home,1300)};
   const rules=()=>{const chain=hat.getDescendants(false).slice(1);
-    if(chain.length!==lv.blocks.length)return en?"Robo got there, but use all the blocks":"وصل روبو! لكن استخدم كل البلوكات";
+    if(chain.length!==lv.blocks.length)return en?"Robo got there, but use all the blocks":"روبو وصل! بس استخدم كل البلوكات";
     if(lv.inside){const r=chain.find(b=>b.type==="bibo_repeat");if(!r||!r.getInputTargetBlock("DO"))return t().miniSnapIn}
-    if(lv.n){const r=chain.find(b=>b.type==="bibo_repeat");if(!r||+r.getFieldValue("N")!==lv.n)return en?"Count the steps on the path and put that number in 🔁":"عُدّ خطوات الطريق، واكتب العدد في 🔁"}
+    if(lv.n){const r=chain.find(b=>b.type==="bibo_repeat");if(!r||+r.getFieldValue("N")!==lv.n)return en?"Count the steps on the path and put that number in 🔁":"عِدّ خطوات الطريق، واكتب الرقم في 🔁"}
     if(lv.order){const seq=[];let b=hat.getNextBlock();while(b){seq.push(b.type);b=b.getNextBlock()}if(seq.join()!==lv.order.join())return t().miniSnapOrder}
     return ""};
-  run.onclick=()=>{if(busy)return;const mvB=snapMoves(hat.getNextBlock(),true),mv=mvB.map(m=>m.t);if(!mv.length){sfx("bump");miniSay(en?"Snap the blocks under 🚩 first":"ركّب البلوكات تحت 🚩 أولًا","no");return}
-    busy=true;run.disabled=true;miniSay(en?"Watch Robo…":"راقب روبو…");let x=0,y=0,k=0;
+  run.onclick=()=>{if(busy)return;const mvB=snapMoves(hat.getNextBlock(),true),mv=mvB.map(m=>m.t);if(!mv.length){sfx("bump");miniSay(en?"Snap the blocks under 🚩 first":"ركّب البلوكات تحت 🚩 الأول","no");return}
+    busy=true;run.disabled=true;miniSay(en?"Watch Robo…":"بص على روبو…");let x=0,y=0,k=0;
     const step=()=>{if(k>=mv.length){if(x===end[0]&&y===end[1]){const bad=rules();if(bad){stop(bad);return}sfx("gem");board.classList.add("won");miniWs.getAllBlocks(false).forEach(b=>b.setMovable(false));miniWin()}
-        else stop(en?"Robo has not reached ⭐ yet. Look at the board: what is missing?":"لم يصل روبو إلى ⭐ بعد. انظر إلى اللوحة: ماذا ينقص؟");return}
+        else stop(en?"Robo has not reached ⭐ yet. Look at the board: what is missing?":"روبو لسه موصلش ⭐. بص على اللوحة: ناقص إيه؟");return}
       const b=mv[k++],d=SNAP_D[b],nx=x+d[0],ny=y+d[1];place(x,y,b);
-      if(nx-x0<0||ny-y0<0||nx-x0>=cols||ny-y0>=rows){stop(en?"Bump! That is the edge of the board":"بوم! هذه حافة اللوحة");return}
-      if(strict&&!path.has(key(nx,ny))){x=nx;y=ny;place(x,y,b);const bad=mvB[k-1]&&mvB[k-1].b;T=setTimeout(()=>{stop(en?"Robo left the path! Check the order of the blocks":"خرج روبو من الطريق! راجع ترتيب البلوكات");
+      if(nx-x0<0||ny-y0<0||nx-x0>=cols||ny-y0>=rows){stop(en?"Bump! That is the edge of the board":"بوم! دي آخر اللوحة");return}
+      if(strict&&!path.has(key(nx,ny))){x=nx;y=ny;place(x,y,b);const bad=mvB[k-1]&&mvB[k-1].b;T=setTimeout(()=>{stop(en?"Robo left the path! Check the order of the blocks":"روبو خرج من الطريق! راجع ترتيب البلوكات");
         // «ساعدني» without solving it (Youssef, 26–27 Nov 2026): an arrow on the block where Robo left the path
-        if(bad&&window.roboSpot)setTimeout(()=>{try{bad.select()}catch(e){}const r=bad.getSvgRoot();window.roboSpot((r&&r.querySelector(".blocklyPath"))||r,en?"Here Robo left the path. Is this the right block here?":"هنا خرج روبو من الطريق. هل هذا هو البلوك الصحيح في هذا المكان؟")},500)},420);return}
+        if(bad&&window.roboSpot)setTimeout(()=>{try{bad.select()}catch(e){}const r=bad.getSvgRoot();window.roboSpot((r&&r.querySelector(".blocklyPath"))||r,en?"Here Robo left the path. Is this the right block here?":"هنا روبو خرج من الطريق. هو ده البلوك الصح هنا؟")},500)},420);return}
       x=nx;y=ny;place(x,y,b);sfx("tick");T=setTimeout(step,480)};
     T=setTimeout(step,200)};
   miniWs.addChangeListener(e=>{if(e.type===Blockly.Events.BLOCK_MOVE&&!busy){board.classList.remove("won")}});
-  miniSay(lv.order?(en?"Snap the blocks so Robo walks on the path (the squares with dots) to ⭐, then press ▶":"ركّب البلوكات عشان روبو يمشي على الطريق (المربعات اللي فيها نقطة) لحد ⭐، وبعدين دوس ▶"):(en?"Snap the blocks under 🚩 to take Robo to ⭐, then press ▶":"ركّب البلوكات تحت 🚩 لتوصل روبو إلى ⭐، ثم اضغط ▶"));
+  miniSay(lv.order?(en?"Snap the blocks so Robo walks on the path (the squares with dots) to ⭐, then press ▶":"ركّب البلوكات عشان روبو يمشي على الطريق (المربعات اللي فيها نقطة) لحد ⭐، وبعدين دوس ▶"):(en?"Snap the blocks under 🚩 to take Robo to ⭐, then press ▶":"ركّب البلوكات تحت 🚩 عشان توصّل روبو لـ ⭐، وبعدين دوس ▶"));
   if(lv.blocks.includes("bibo_repeat")&&!(prog.seen||{}).snapRep){snapRepeatIntro(st);return}
   // the first «أصلح الخطأ»: the blocks are snapped but one is wrong; run first and watch where Robo goes wrong
   if(lv.pre&&!(prog.seen||{}).snapFix&&window.roboSpot){prog.seen=prog.seen||{};prog.seen.snapFix=1;saveProg();
-    setTimeout(()=>{if(view==="mini")window.roboSpot(run,en?"The blocks are snapped, but one is in the wrong place. Press ▶ first and watch where Robo goes wrong":"البلوكات مركّبة، لكن فيها خطأ واحد. اضغط ▶ أولًا وانظر أين يخطئ روبو")},700)}
+    setTimeout(()=>{if(view==="mini")window.roboSpot(run,en?"The blocks are snapped, but one is in the wrong place. Press ▶ first and watch where Robo goes wrong":"البلوكات متركّبة، بس فيها غلطة واحدة. دوس ▶ الأول وشوف روبو بيغلط فين")},700)}
   // the first time: point at ⭐, the blocks and ▶, one after the other
   // (not on a «fix it» level: its own arrow on ▶ comes first, and «drag a block under 🚩» does not fit there)
   if(!lv.pre&&!(prog.seen||{}).snapStage&&window.roboSpot){prog.seen=prog.seen||{};prog.seen.snapStage=1;saveProg();
-    const S=[[()=>st.querySelector(".sstar"),en?"This is the star. Robo must reach it ⭐":"هذه النجمة. يجب أن يصل روبو إليها ⭐"],
-      [()=>$("miniBlockly"),en?"Drag a block and put it under 🚩 until it snaps":"اسحب بلوكًا وضعه تحت 🚩 حتى يلتصق به"],
-      [()=>run,en?"Then press ▶ and watch Robo walk":"ثم اضغط ▶ وراقب روبو وهو يمشي"]];
+    const S=[[()=>st.querySelector(".sstar"),en?"This is the star. Robo must reach it ⭐":"دي النجمة. روبو لازم يوصلها ⭐"],
+      [()=>$("miniBlockly"),en?"Drag a block and put it under 🚩 until it snaps":"اسحب بلوك وحطّه تحت 🚩 لحد ما يلزق فيه"],
+      [()=>run,en?"Then press ▶ and watch Robo walk":"وبعدين دوس ▶ وبص على روبو وهو ماشي"]];
     const go=j=>{if(j>=S.length||view!=="mini")return;const el=S[j][0]();if(el)window.roboSpot(el,S[j][1],{done:()=>setTimeout(()=>go(j+1),250)})};setTimeout(()=>go(0),700)}}
 /* block translation strip under the workspace (blocks stay English; meaning in the child's language) */
 const GRID_AR={bibo_start:"لما تدوس على العلم ابدأ",bibo_east:"روح يمين",bibo_west:"روح شمال",bibo_up:"اطلع لفوق",bibo_down:"انزل لتحت",bibo_repeat:"كرّر كذا مرة",bibo_move:"اتحرك خطوة لقدام",bibo_left:"لف شمال",bibo_right:"لف يمين"};
@@ -6156,6 +6190,12 @@ function ptStart(){const T=PTASKS[PT_ID];if(!T)return false;ptDone=false;if(wind
     if(T.pre)T.pre(api);if(T.raster)T.raster(PN.x);PN.made={};PN.did={};PN.V.sel=-1;pnRender();pnSnap(true);
     let bar=$("ptBar");if(!bar){bar=document.createElement("div");bar.id="ptBar";bar.className="ptbar";bar.innerHTML='<b></b><span></span><em></em>'+(PT_GOAL[PT_ID]?'<button class="pb ptgoalb" type="button" id="ptGoal">🎯 '+esc(L2("مثال","Example"))+'</button>':'')+'<button class="pb" type="button" id="ptReset">↺ من الأول</button>';document.querySelector("#paint .pcard").prepend(bar);$("ptReset").onclick=()=>ptStart();
       if($("ptGoal")){$("ptGoal").onclick=ptGoalWin;let seen=false;try{seen=!!localStorage.getItem("robo-goal:pnt-"+PT_ID);localStorage.setItem("robo-goal:pnt-"+PT_ID,"1")}catch(e){}if(!seen&&!/[?&]spot=1/.test(location.search))setTimeout(ptGoalWin,900)}}
+    /* the Explorers' simple painter (Youssef, 28 Nov 2026, approved design): brush, eraser, bucket, line, the shapes and ✨, move,
+       and six big colours. Layers, download, effects, background, dropper, text, pen and gradients wait behind «🧰 كل الأدوات». */
+    if(/^pk/.test(PT_ID)){let on=true;try{on=localStorage.getItem("pn-simple")!=="0"}catch(e){}document.body.classList.toggle("pn-simple",on);
+      if(!$("ptAll")){const t=document.createElement("button");t.type="button";t.className="pb";t.id="ptAll";bar.insertBefore(t,$("ptReset"));
+        const lab=()=>{t.textContent=document.body.classList.contains("pn-simple")?L2("🧰 كل الأدوات","🧰 All tools"):L2("✨ أدوات أقل","✨ Fewer tools")};lab();
+        t.onclick=()=>{const v=!document.body.classList.contains("pn-simple");document.body.classList.toggle("pn-simple",v);try{localStorage.setItem("pn-simple",v?"1":"0")}catch(e){}lab();setTimeout(()=>{try{pnFit()}catch(_){}},60)}}}
     bar.classList.remove("done");bar.querySelector("b").textContent=T.t;bar.querySelector("span").textContent=T.say;{const only=/[?&]spot=1/.test(location.search);if(only)document.body.classList.add("pt-pic");
       // the arrow on the tool waits until the example window is closed (they would cover each other)
       setTimeout(()=>{const d=$("ptGoalDlg");if(d&&!d.hidden)d.addEventListener("goalclose",()=>ptSpot(only),{once:true});else ptSpot(only)},only?700:1200)}bar.querySelector("em").textContent="";setTimeout(ptCheck,0)}});
@@ -7313,6 +7353,8 @@ function openLevel(m,i,force){clearTimeout(autoT);if(dayBlocks(m,i)){const now=d
   else{const s=ws.newBlock("bibo_start");s.initSvg();s.render();s.moveBy(40,30)}
   peeked=false;solArmed=false;fails=0;$("intro").hidden=true;renderTrStrip();
   resetRobot();setMsg(isPy()?"pyIntro":"intro","");show("play");applyText();
+  // a level inside today's plan goes back to the day, like the mini games (28 Nov 2026 review: «→ الخريطة» in the arrows world)
+  if(inDay(mode,i))$("mapBtn").textContent=L2("→ اليوم","← Today");
   // the first level of a world (and every "solved example") opens already solved
   const ex=!placing&&!BOSS_OF[m]&&!isPy()&&!(isSk()&&SKL()[i].free)&&(i===0||(isSk()&&SKL()[i].example));if(ex&&!(prog.solved[m]||[])[i]){loadSolution();setMsg("exampleMsg","")}
   if(!placing&&isSk()&&!isPy()&&SKL()[i].fix3&&SKL()[i].bug&&!(prog.solved[m]||[])[i]){loadBug();setMsg("fixMsg","")}
@@ -7352,7 +7394,10 @@ const IB_PIC={bibo_move:()=>'<span class="ibpic" dir="ltr">'+ibRow([ibR("side"),
   bibo_left:()=>'<span class="ibpic" dir="ltr">'+ibRow([ibR("side")])+'<b>↺</b>'+ibRow([ibR("back")])+'</span>',
   bibo_right:()=>'<span class="ibpic" dir="ltr">'+ibRow([ibR("side")])+'<b>↻</b>'+ibRow([ibR("front")])+'</span>',
   bibo_repeat:()=>'<span class="ibpic" dir="ltr">'+ibRow([ibR("side"),"","",""])+'<b>🔁 3</b>'+ibRow(["","","",ibR("side")])+'</span>'};
-function fillIntro(){const f=freshBlocks();$("introTitle").textContent=f.length>1?t().introMany:t().introOne;$("introBtn").textContent=t().introGo;
+// blocks the child already snapped in «ركّب البلوكات» (28 Nov 2026 review: the arrows world called 🚩 and ➡ «new» after 38 levels with them)
+function knownBlocks(){const k=new Set(),sv=(prog.solved||{}).snap||[];(MINI.snap||[]).forEach((l,i)=>{if(sv[i]&&l.k==="snap"){k.add("bibo_start");(l.blocks||[]).forEach(b=>k.add(b))}});return k}
+function fillIntro(){const f=freshBlocks(),kn=knownBlocks(),old=!isSk()&&f.length&&f.every(b=>kn.has(b));
+  $("introTitle").textContent=old?L2("فاكر البلوكات دي؟ 👋","Remember these blocks? 👋"):f.length>1?t().introMany:t().introOne;$("introBtn").textContent=old?L2("أيوه، يلا!","Yes, let's go!"):t().introGo;
   const tale=(isSk()&&SKL()[L]||{}).tale;
   $("introBody").innerHTML=(tale?'<p class="itale">'+esc(tale[lang==="ar"?0:1])+'</p>':'')+f.map(b=>{const S=SK_BLOCKS[b];
     if(PY_C[b])return '<div class="ibl">'+blockPill(b)+'<p>'+esc(lang==="ar"?PY_C[b].ar:PY_C[b].me)+'</p></div>';
