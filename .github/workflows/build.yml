@@ -220,7 +220,7 @@ jobs:
   # and a signed APK for direct download. Secrets: ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 200   # the build and tests take ~6 min; the live-update upload, paced, can take up to ~2 hours
     env:
       HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
     steps:
@@ -307,10 +307,8 @@ jobs:
       # Mac) to download without a new store version. On the public download repo's latest release: …/latest/download/ota.json
       - if: env.REL_TAG != ''
         run: node scripts/ota.mjs pack ota-out
+      # one file at a time with pauses, ota.json last (all at once hit GitHub's rate limit every night from 23 Nov 2026)
       - if: env.REL_TAG != ''
-        uses: softprops/action-gh-release@v2
-        with:
-          repository: uoimam21-ops/robo-lab-download
-          token: ${{ secrets.RELEASES_TOKEN }}
-          tag_name: ${{ env.REL_TAG }}
-          files: ota-out/*
+        timeout-minutes: 150
+        env: { GH_TOKEN: '${{ secrets.RELEASES_TOKEN }}' }
+        run: node scripts/ota-upload.mjs ota-out "$REL_TAG"
