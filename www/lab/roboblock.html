@@ -1175,7 +1175,7 @@ body.pn-simple #paint .pcols .pgrtop,body.pn-simple #paint .pcols .pmore,body.pn
 body.pn-simple #paint .pcols [data-pc]{width:44px!important;height:44px!important}
 body.pn-simple .pnTabs [data-pt2=tpl],body.pn-simple .pnTabs [data-pt2=dl],body.pn-simple .pnTabs [data-pt2=bg]{display:none!important}
 .sboard>i{background:#e7d5a6;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative}.sboard>i.pth{background:#fffbe6;box-shadow:inset 0 0 0 3px #f0a81c}.sboard>i.pth:not(:has(.sstar))::after{content:"";width:22%;height:22%;border-radius:50%;background:#f0a81c;opacity:.55}
-.sstar{font-size:calc(var(--cs,56px)*.6);animation:sstar 1.6s ease-in-out infinite}@keyframes sstar{50%{transform:scale(1.15) rotate(8deg)}}
+.sstar{font-size:calc(var(--cs,56px)*.6);animation:sstar 1.6s ease-in-out infinite}.srock{font-size:calc(var(--cs,56px)*.7);line-height:1}.sboard i.srk{background:#D9CBB0}@keyframes sstar{50%{transform:scale(1.15) rotate(8deg)}}
 .srobo{position:absolute;width:var(--cs,56px);height:var(--cs,56px);object-fit:contain;box-sizing:border-box;transition:left .4s ease,top .4s ease;pointer-events:none;z-index:2}
 .srobo.bump{animation:sbump .35s 2}@keyframes sbump{25%{translate:-5px 0}75%{translate:5px 0}}
 .sboard.won{box-shadow:0 0 0 4px #18B37E;border-radius:10px}.sboard.won .sstar{animation:sstar .5s 3}
@@ -1183,7 +1183,7 @@ body.pn-simple .pnTabs [data-pt2=tpl],body.pn-simple .pnTabs [data-pt2=dl],body.
 .snapcode{min-width:0}.srep{grid-column:1/-1;background:#FFF8E1;border:2px solid #FFC93C;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:10px;color:#2A2100}.srepT{font-size:18px}.srepPics{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}.srepCol{display:flex;flex-direction:column;align-items:center;gap:4px}.srepStk{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.srepEq{font-size:30px}.srepLoop{display:flex;flex-direction:column;background:#FFAB19;border-radius:8px;padding:4px 6px 8px;color:#fff;font-weight:800}.srepIn{padding-inline-start:14px}.srepQ{font-weight:800;margin:0;text-align:center}.srepO{display:flex;gap:8px}.srepO .btn.on{background:#18B37E;color:#fff}.srepA{display:flex;flex-direction:column;align-items:center;gap:6px}.srepA p{margin:0;font-weight:800;text-align:center}.srepGo{background:#18B37E;color:#fff}.snapsplit .miniblockly{height:100%;min-height:330px}
 @media (max-width:640px){.snapsplit{grid-template-columns:1fr}.snapsplit .miniblockly{min-height:300px}}
 @media (prefers-reduced-motion:reduce){.srobo{transition:none}.sstar{animation:none}}
-.snapgoal{display:flex;gap:10px;align-items:center;justify-content:center;font-size:28px;font-weight:800}.snapgoal small{font-size:14px;color:var(--muted)}.sgstack{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.sgstack i{font-style:normal;background:#4C97FF;color:#fff;border-radius:8px;padding:0 12px;font-size:22px;line-height:1.4}.sgstack i:first-child{background:#FFBF00}.sgstack i:has(.sgrep){background:none;padding:0}.sgrep{display:inline-flex;flex-direction:column;align-items:flex-start;background:#FFAB19;border-radius:10px;padding:2px 10px 12px;color:#fff;min-width:110px}.sgrep b{font-weight:800}.sgrep .sgin:has(>.sgrep){background:none;padding:0;box-shadow:none}.sgrep .sgin{margin-inline-start:16px;margin-top:4px;background:#4C97FF;border-radius:8px;padding:0 12px;box-shadow:0 0 0 3px rgba(255,255,255,.35)}.sgstack.code{background:#0f172a;border-radius:10px;padding:10px 14px;max-width:100%;overflow-x:auto}.sgstack.code i,.sgstack.code i:first-child{background:none;color:#e2e8f0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;padding:0;white-space:pre}
+.snapgoal{display:flex;gap:10px;align-items:center;justify-content:center;font-size:28px;font-weight:800}.snapgoal small{font-size:14px;color:var(--muted)}.sgstack{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.sgstack i{font-style:normal;background:#4C97FF;color:#fff;border-radius:8px;padding:0 12px;font-size:22px;line-height:1.4}.sgstack i:first-child{background:#FFBF00}.sgstack i:has(.sgrep){background:none;padding:0}.sgstack i.sgC{background:none;padding:0}.sgrepC{padding:2px 8px 10px 0}.sgrepC b{padding:0 12px}.sgins{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-inline-start:16px;margin-top:4px}.sgstack .sgins>i,.sgstack .sgins>i:first-child{background:#4C97FF}.sgrep{display:inline-flex;flex-direction:column;align-items:flex-start;background:#FFAB19;border-radius:10px;padding:2px 10px 12px;color:#fff;min-width:110px}.sgrep b{font-weight:800}.sgrep .sgin:has(>.sgrep){background:none;padding:0;box-shadow:none}.sgrep .sgin{margin-inline-start:16px;margin-top:4px;background:#4C97FF;border-radius:8px;padding:0 12px;box-shadow:0 0 0 3px rgba(255,255,255,.35)}.sgstack.code{background:#0f172a;border-radius:10px;padding:10px 14px;max-width:100%;overflow-x:auto}.sgstack.code i,.sgstack.code i:first-child{background:none;color:#e2e8f0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;padding:0;white-space:pre}
 
 .lread{display:flex;flex-direction:column;gap:12px}.lread .back{align-self:flex-start;text-decoration:none;font-weight:700;color:var(--accent)}
 .rdcard{background:var(--panel);border:1.5px solid var(--line);border-top:8px solid var(--wc);border-radius:22px;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:18px;max-width:860px;width:100%;align-self:center}
@@ -3669,7 +3669,9 @@ function bankOpen(){if(running)return;const lv=cityKey()==="s"?bankMakeS():cityK
   ({tap:miniTap,pop:miniPop,drag:miniDrag,seq:miniSeq,fix:miniFix,pat:miniPat})[lv.k](st,lv)}
 function bankWin(){prog.bankN=(prog.bankN||0)+1;let rf=null,nxDay=null;try{const k=cityKey();if(dayShow(k)){const now=dayNow(k),was=dayDone(k,now.d);prog.dayBank=prog.dayBank||{};prog.dayBank[k+":"+now.d]=1;dayState(k);if(!was&&dayDone(k,now.d))rf=[k,now.d];
     // the day is done: straight on to the next day's first challenge (Youssef, 28 Nov 2026: «لما بيخلص اليوم بيجيله تحديات، مش بينتقل على طول على اليوم القادم»)
-    if(dayDone(k,now.d)){const days=daysOf(k),n2=now.d+1;if(n2<days.length){nxDay=DPARTS(k).flatMap(p=>days[n2][p]).find(([a,b])=>!((prog.solved[a]||[])[b]||passed(a,b)))||null;if(nxDay)nxDay=[nxDay,n2]}}}}catch(e){}saveProg();if(rf)setTimeout(()=>reflOpen(rf[0],rf[1]),900);sfx("win");const en=lang==="en";
+    /* the next day opens at its first challenge (Youssef, 1 Dec 2026: «آخر تحدي وداني للتحدي الرابع بتاع اليوم اللي بعده»), also when
+       that one was solved before: «next» then goes on through the day */
+    if(dayDone(k,now.d)){const days=daysOf(k),n2=dayNow(k).d;if(n2>now.d&&n2<days.length){nxDay=DPARTS(k).flatMap(p=>days[n2][p])[0]||null;if(nxDay)nxDay=[nxDay,n2]}}}}catch(e){}saveProg();if(rf)setTimeout(()=>reflOpen(rf[0],rf[1]),900);sfx("win");const en=lang==="en";
   // inside the days: the big button takes him back to the day (a 6-year-old was stuck here: only «تحدٍّ آخر» and «الكورس»)
   let bDay=false;try{bDay=dayShow(cityKey())}catch(e){}
   const bk='<button class="'+(bDay&&!nxDay?'btn lprim':'chip ghost')+'" id="bankHome">'+esc(bDay?L2("→ ارجع لليوم","← Back to today"):t().miniBack)+'</button>',an='<button class="'+(bDay?'chip ghost':'btn lprim')+'" id="bankNext">🎲 '+esc(en?"Another one":"تحدٍّ آخر")+'</button>',
@@ -5176,11 +5178,13 @@ MINI.snap=[
   MT({id: "2", k: "snap", blocks: ["bibo_east", "bibo_up", "bibo_up"], order: ["bibo_up", "bibo_up", "bibo_east"]},"تدريب: لفوق مرتين","Practice: up twice","ركّبهم بالترتيب اللي يمشّي روبو على الطريق","Snap them in the order that keeps Robo on the path"),
   MT({id:"2",k:"snap",blocks:["bibo_up","bibo_east","bibo_east"],order:["bibo_east","bibo_east","bibo_up"]},"الطريق","The path","ركّبهم بالترتيب اللي يمشّي روبو على الطريق","Snap them in the order that keeps Robo on the path"),
   MT({id: "2", k: "snap", blocks: ["bibo_down", "bibo_west", "bibo_west"], order: ["bibo_west", "bibo_down", "bibo_west"]},"تدريب: شمال وتحت","Practice: left and down","ركّبهم بالترتيب اللي يمشّي روبو على الطريق","Snap them in the order that keeps Robo on the path"),
-  MT({id: "2", k: "snap", blocks: ["bibo_east", "bibo_down", "bibo_up", "bibo_east"], order: ["bibo_up", "bibo_east", "bibo_down", "bibo_east"]},"الجبل ⛰️","The mountain ⛰️","روبو بيطلع الجبل وبعدين ينزل: امشي على الطريق المرسوم","Robo climbs the mountain and comes down: follow the path on the board"),
+  // the mountain stands in the straight way (Youssef, 1 Dec 2026: «ليه مفيش الطريق المختصر»): over it is the only way to ⭐
+  MT({id: "2", k: "snap", blocks: ["bibo_east", "bibo_down", "bibo_up", "bibo_east"], order: ["bibo_up", "bibo_east", "bibo_east", "bibo_down"], rock: [[1, 0]]},"الجبل ⛰️","The mountain ⛰️","الجبل قاطع الطريق: اطلع فوقه وانزل عند النجمة","The mountain is in the way: climb over it and come down at the star"),
   MT({id: "2", k: "snap", blocks: ["bibo_down", "bibo_east", "bibo_down", "bibo_east"], order: ["bibo_east", "bibo_down", "bibo_east", "bibo_down"]},"السلم 🪜","The stairs 🪜","روبو بينزل السلم خطوة خطوة: امشي على الطريق المرسوم","Robo goes down the stairs step by step: follow the path on the board"),
   MT({id:"2",k:"snap",pre:true,blocks:["bibo_down","bibo_east","bibo_east"],order:["bibo_east","bibo_east","bibo_down"]},"🔧 صلّح غلطة واحدة: الترتيب","🔧 Fix one mistake: the order","البلوكات متركّبة بترتيب غلط. رتّبهم عشان روبو يمشي على الطريق","The blocks are in the wrong order. Move them until Robo walks on the path"),
   MT({id: "2", k: "snap", pre: true, blocks: ["bibo_west", "bibo_up", "bibo_west"], order: ["bibo_up", "bibo_west", "bibo_west"]},"🔧 صلّح غلطة واحدة: البداية","🔧 Fix one mistake: the start","أول بلوك في مكان غلط. رتّبهم عشان روبو يمشي على الطريق","The first block is in the wrong place. Order them so Robo walks on the path"),
-  MT({id:"2",k:"snap",blocks:["bibo_east","bibo_down","bibo_up","bibo_east"],order:["bibo_up","bibo_east","bibo_down","bibo_east"]},"🏆 تحدي: طريق طويل","🏆 Challenge: a long path","4 بلوكات بترتيب الطريق","4 blocks in the path's order"),
+  // its own path, not the mountain again (Youssef: «التحدي ده اتكرر»), and no shorter way to ⭐ than the dots
+  MT({id:"2",k:"snap",blocks:["bibo_up","bibo_east","bibo_up","bibo_east"],order:["bibo_east","bibo_up","bibo_up","bibo_east"]},"🏆 تحدي: طريق طويل","🏆 Challenge: a long path","4 بلوكات بترتيب الطريق","4 blocks in the path's order"),
   MT({id: "2", k: "snap", blocks: ["bibo_east", "bibo_east", "bibo_down", "bibo_down", "bibo_east"], order: ["bibo_east", "bibo_east", "bibo_down", "bibo_down", "bibo_east"]},"🏆 تحدي: خمس بلوكات","🏆 Challenge: five blocks","5 بلوكات بترتيب الطريق","5 blocks in the path's order"),
   MT({id:"3",k:"snap",blocks:["bibo_east","bibo_east","bibo_east"],order:["bibo_east","bibo_east","bibo_east"]},"نفس الخطوة 3 مرات","The same step 3 times","روبو بيمشي يمين 3 خطوات: 3 بلوكات زي بعض","Robo goes right 3 steps: 3 blocks the same"),
   MT({id:"3",k:"snap",blocks:["bibo_repeat","bibo_east"],inside:true},"جديد: التكرار (Repeat)","New: repeat","حط ➡ جوه بلوك 🔁، وحط 🔁 تحت 🚩. بلوكين بدل 3!","Put ➡ inside 🔁, and 🔁 under 🚩. Two blocks instead of 3!"),
@@ -5262,6 +5266,13 @@ const tkLook=()=>["k","j"].includes(cityKey())?"c":"b";
 const tkHl=txt=>esc(String(txt||"")).replace(/«([^»]{1,40})»/g,'<b class="kw">«$1»</b>');
 function tkSet(id,txt){document.body.dataset.tk=tkLook();const el=$(id);if(el)el.innerHTML=tkHl(txt)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".tkspk");if(!b)return;const el=$(b.dataset.spk);if(el&&typeof ttsSpeak==="function")ttsSpeak(el.textContent)});
+/* a picture of blocks: 🔁 is the yellow C-block of Scratch with the blue blocks after it inside it (Youssef, 1 Dec 2026: «التكرار خليه
+   أصفر وخلّي الأزرق بتاع الحركة جوّاه»); a stack of code lines stays as it is */
+function sgStack(lv){const L=lv.stack||[];if(lv.code)return L.map(x=>'<i>'+x+'</i>').join("");
+  const go=a=>{const r=a.findIndex(x=>/^🔁/.test(String(x)));if(r<0)return a.map(x=>'<i>'+x+'</i>').join("");
+    const inner=a.slice(r+1),ins=inner.length?'<span class="sgins">'+go(inner)+'</span>':'';
+    return a.slice(0,r).map(x=>'<i>'+x+'</i>').join("")+'<i class="sgC"><span class="sgrep sgrepC"><b>'+a[r]+'</b>'+ins+'</span></i>'};
+  return go(L)}
 function miniSay(txt,kind){$("miniMsg").className="minimsg "+(kind||"");$("miniMsg").textContent=txt}
 function miniWin(){if(mode==="bank"){bankWin();return}const m=mode,i=L,before=(prog.solved[m]||[])[i]||0,c=t();prog.solved[m][i]=2;unpass(m,i);const sk=$("miniSkip");if(sk)sk.hidden=true;gain(before?0:10,before?0:2);if(!before)award("level",m+":"+i);
   if(BOSS_OF[m]){renderLvDots();bossWin(BOSS_OF[m]);return}
@@ -5297,7 +5308,7 @@ function dayNext(m,i){try{const k=cityKey();if(!dayShow(k))return null;const d=d
   const left=x=>{const L=DPARTS(k).flatMap(p=>days[x][p]),at=L.findIndex(([a,b])=>a===m&&b===i),open=([a,b])=>!(a===m&&b===i)&&!((prog.solved[a]||[])[b]||passed(a,b));
     return (at>=0?L.slice(at+1).find(open):null)||L.find(open)};
   const nx=left(d);if(nx)return nx;if(!bankOk(k,d))return d===now.d?"bank":"home";
-  if(d+1<days.length&&d+1<=now.d){const n2=left(d+1);if(n2)return n2}return "home"}catch(e){return null}}
+  if(d+1<days.length&&d+1<=now.d){const n2=DPARTS(k).flatMap(p=>days[now.d][p])[0];if(n2)return n2}return "home"}catch(e){return null}}   // the next day from its first challenge
 /* ---------- unit test: 8–9 year olds can prove they know the mouse unit and skip it ---------- */
 const UNIT_TEST={uMouse:[["mouse",8],["mouse",16],["snap",6],["snap",20],["order",14]]};
 let utest=null;
@@ -5330,7 +5341,7 @@ function miniPic(st,lv){const a=PIC_ART[lv.art],n=lv.n,h=300/n;let left=n;
     // keyboard: Enter puts the piece in its place (for kids who can't drag yet)
     it.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();const sl=st.querySelector('.pslot[data-k="'+it.dataset.k+'"]');if(sl)place(it,sl)}})})}
 /* circuit lessons run the real simulator (lab/circuits.html) inside the lesson and report back when the circuit works */
-function miniCirc(st,lv){const u=(lv.tool==="3d"?"/lab/3d.html":lv.tool==="ard"?"/lab/arduino.html":lv.tool==="ai"?"/lab/ai.html":lv.tool==="jr"?"/lab/junior.html":lv.tool==="web"?"/lab/web.html":lv.tool==="mtg"?"/lab/montage.html":lv.tool==="app"?"/lab/apps.html":lv.tool==="pnt"?"/lab/painter.html":"/lab/circuits.html")+"?task="+lv.task+"&embed=1&tk="+tkLook();
+function miniCirc(st,lv){const u=(lv.tool==="3d"?"/lab/3d.html":lv.tool==="ard"?"/lab/arduino.html":lv.tool==="ai"?"/lab/ai.html":lv.tool==="jr"?"/lab/junior.html":lv.tool==="web"?"/lab/web.html":lv.tool==="mtg"?"/lab/montage.html":lv.tool==="app"?"/lab/apps.html":lv.tool==="pnt"?"/lab/painter.html":"/lab/circuits.html")+"?task="+lv.task+"&embed=1&tk="+tkLook()+(lv.k==="circ"&&!lv.tool&&/^مثال محلول/.test((lv.t&&lv.t.ar)||"")?"&do=self":"");   /* a solved example: shown wired in «📖 الشرح», wired by the child here */
   st.innerHTML='<div class="circfail" hidden><b>'+esc(t().circFail)+'</b><button class="btn lprim" type="button">'+esc(t().circRetry)+'</button></div><iframe class="circframe" src="'+u+'" title="'+esc(tl(lv.t))+'"'+(lv.tool==="mtg"?' allow="microphone; fullscreen"':'')+'></iframe><div class="circbar"><button class="btn lprim circfull" type="button">'+esc(t().circFull)+'</button><button class="btn circdone" type="button">'+esc(t().circDone)+'</button><p class="circtask" role="note"></p></div>';
   // (Youssef, 22 Nov 2026) «افتح المحاكي في صفحة لوحده» is gone: kids solved the task there, outside the journey, and never saw
   // the next lesson. «⛶ كبّر المعمل» is the way to a big lab, and the task (المطلوب) is always on show, also in full screen.
@@ -5386,7 +5397,7 @@ addEventListener("keydown",e=>{const st=document.querySelector(".ministage.full"
 /* only the challenge's own lab counts (Youssef, 1 Dec 2026: «بيوجهنى للدرس القادم وانا لسه محلتش»): the lesson page that opens
    before a lesson shows the same circuits running by themselves, and those pictures said «done» for the challenge under them */
 addEventListener("message",e=>{const d=e.data;if(!d||(d.type!=="robo-circ"&&d.type!=="robo-task")||e.origin!==location.origin||view!=="mini")return;
-  const fr=$("miniStage")&&$("miniStage").querySelector("iframe");if(!fr||e.source!==fr.contentWindow)return;const lv=(MINI[mode]||[])[L];if(lv&&(lv.k==="circ"||lv.k==="lab")&&lv.task===d.task&&d.ok){const st=$("miniStage");if(st.dataset.done)return;st.dataset.done="1";const dn=st.querySelector(".circdone");if(dn){dn.classList.add("ready");dn.textContent=t().circDoneOk}circFull(st,false);miniWin()}});
+  const fr=$("miniStage")&&[...$("miniStage").querySelectorAll("iframe")].find(f=>f.contentWindow===e.source);if(!fr||/[?&](pic|spot)=1/.test(fr.getAttribute("src")||""))return;/* the stage also holds the «📖 الشرح» picture (a circuit pic=1, the painter spot=1), before the lab */const lv=(MINI[mode]||[])[L];if(lv&&(lv.k==="circ"||lv.k==="lab")&&lv.task===d.task&&d.ok){const st=$("miniStage");if(st.dataset.done)return;st.dataset.done="1";const dn=st.querySelector(".circdone");if(dn){dn.classList.add("ready");dn.textContent=t().circDoneOk}circFull(st,false);miniWin()}});
 // (Youssef, 22 Nov 2026) the lab leaves full screen first: a full-screen lab hid the win pop-up with «التحدي القادم», and kids got lost there
 // «where things are on the keyboard» (Youssef, 14 Nov 2026): the child types each symbol the code needs, one at a time, with a
 // hint that says where the key is. The box takes the phone's keyboard too.
@@ -5426,7 +5437,7 @@ function arrowBoard(dir,len){const V=dir==="⬆"||dir==="⬇",n=len+1,cols=V?3:n
   nx=sx+(dir==="➡"?1:dir==="⬅"?-1:0),ny=sy+(dir==="⬇"?1:dir==="⬆"?-1:0),lk=ROBO_LOOK[dir]||ROBO_LOOK["⬇"],c=[];
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)c.push(x===sx&&y===sy?'<i class="me"><img alt="" src="'+ROBO_VIEW(lk[0])+'"'+(lk[1]?' style="transform:scaleX(-1)"':'')+'></i>':x===nx&&y===ny?'<i class="nx">'+dir+'</i>':'<i></i>');
   return '<div class="aboard'+(V?' v':'')+'" style="--c:'+cols+'" dir="ltr" aria-hidden="true">'+c.join("")+'</div>'}
-function miniTap(st,lv){st.innerHTML=(lv.stack?'<div class="snapgoal" style="flex-basis:100%"><span class="sgstack'+(lv.code?' code':'')+'" dir="ltr">'+lv.stack.map(x=>'<i>'+x+'</i>').join("")+'</span>'+(lv.board?arrowBoard(lv.board.dir,lv.board.len):'')+'</div>':'')+shuf(lv.pics).map(p=>'<button class="mpic" data-p="'+p+'" aria-label="'+p+'">'+p+'</button>').join("");
+function miniTap(st,lv){st.innerHTML=(lv.stack?'<div class="snapgoal" style="flex-basis:100%"><span class="sgstack'+(lv.code?' code':'')+'" dir="ltr">'+sgStack(lv)+'</span>'+(lv.board?arrowBoard(lv.board.dir,lv.board.len):'')+'</div>':'')+shuf(lv.pics).map(p=>'<button class="mpic" data-p="'+p+'" aria-label="'+p+'">'+p+'</button>').join("");
   st.querySelectorAll(".mpic").forEach(b=>b.onclick=()=>{if(b.dataset.p===lv.target){b.classList.add("good");st.querySelectorAll(".mpic").forEach(x=>x.disabled=true);miniWin()}else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");sfx("bump");miniSay(t().miniWrong,"no")}})}
 // double-click: two clicks (or taps) on the same picture less than half a second apart. One click alone says how.
 function miniDbl(st,lv){st.innerHTML=shuf(lv.pics).map(p=>'<button class="mpic" data-p="'+p+'" aria-label="'+p+'">'+p+'</button>').join("");let lastB=null,lastT=0;
@@ -5563,7 +5574,7 @@ function miniSnap(st,lv){const en=lang==="en",inner=lv.blocks.find(b=>b!=="bibo_
   const pts=[[0,0]];ideal.forEach(b=>{const [x,y]=pts[pts.length-1],d=SNAP_D[b];pts.push([x+d[0],y+d[1]])});
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs)-1,y0=Math.min(...ys)-1,cols=Math.max(3,Math.max(...xs)-x0+2),rows=Math.max(3,Math.max(...ys)-y0+2);
   const key=(x,y)=>x+","+y,path=new Set(pts.map(p=>key(p[0],p[1]))),end=pts[pts.length-1];
-  let cells="";for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const gx=x+x0,gy=y+y0,on=path.has(key(gx,gy));cells+='<i class="'+(strict&&on?"pth":"")+'">'+(gx===end[0]&&gy===end[1]?'<b class="sstar">⭐</b>':"")+'</i>'}
+  let cells="";for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const gx=x+x0,gy=y+y0,on=path.has(key(gx,gy));const rk=(lv.rock||[]).some(r=>r[0]===gx&&r[1]===gy);cells+='<i class="'+(strict&&on?"pth":"")+(rk?" srk":"")+'">'+(gx===end[0]&&gy===end[1]?'<b class="sstar">⭐</b>':rk?'<b class="srock" aria-label="'+(en?"mountain":"جبل")+'">⛰️</b>':"")+'</i>'}
   st.innerHTML='<div class="snapsplit"><div class="snapstage"><div class="sboard" dir="ltr" style="--c:'+cols+';--r:'+rows+'">'+cells+'<img class="srobo" alt="Robo" src="'+ROBO_VIEW("front")+'"></div>'+
     '<button type="button" class="btn srun" id="snapRun">▶ '+(en?"Run":"شغّل")+'</button></div><div class="snapcode"><div id="miniBlockly" class="miniblockly"></div></div></div>';
   const board=st.querySelector(".sboard"),robo=st.querySelector(".srobo"),run=$("snapRun");
@@ -6900,7 +6911,9 @@ function pnPenCut(o){const {W,H}=PN,cv=document.createElement("canvas");cv.width
   if(w<4||h<4){pnRender();return}const c2=document.createElement("canvas");c2.width=w;c2.height=h;c2.getContext("2d").drawImage(cv,x0,y0,w,h,0,0,w,h);
   const n={k:"img",src:"",iw:w,p:[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],nm:lang==="en"?"Cut-out":"جزء محدّد"};pnImgSet(n,c2);PN.V.add(n);PN.V.sel=PN.V.objs.indexOf(n);PN.V.ms=new Set([n]);
   PN.tool="obj";pnToolUI();pnRender();pnSnap();toast(lang==="en"?"✂️ The part you drew is now its own layer: move it, copy it or colour it":"✂️ الجزء اللي حددته بقى طبقة لوحده: حرّكه أو انسخه أو لوّنه")}
-function pnDone(){if(!PN||PN.sticky===PN.tool||PN.tool==="obj"||PN.tool==="brush"||PN.tool==="eraser")return;   // brush and eraser stay with you (Youssef, 21 Nov 2026)
+// brush and eraser stay with you (Youssef, 21 Nov 2026), and the shapes too (1 Dec 2026: «متخليهاش تروح لأداة الاختيار، تفضل على أداة الدائرة
+// لأن الطالب هيتلغبط»): a child drawing circles keeps drawing circles; «👆 اختار» is a tap away
+function pnDone(){if(!PN||PN.sticky===PN.tool||PN.tool==="obj"||PN.tool==="brush"||PN.tool==="eraser"||PN_SHAPES.includes(PN.tool))return;
   PN.tool="obj";pnToolUI();pnRender()}
 const pnShapeTool=t=>t==="obj"||t==="reshape"||PN_SHAPES.includes(t);
 const pnShadow=()=>$("pnSh").checked,pnBlur=()=>Math.max(0,Math.min(30,+$("pnBl").value||0)),pnAlpha=()=>Math.max(.05,Math.min(1,(+$("pnOp").value||100)/100)),pnGrad=()=>$("pnGr").value?{t:$("pnGr").value,c:$("pnGr2").value}:null;
@@ -7481,7 +7494,7 @@ let lockT=0;function lockedWhy(m,i){sfx("bump");if(Date.now()-lockT<3000)return;
 // (Youssef, 26 Nov 2026: «one day showed all the mouse challenges»)
 const inDay=(m,i)=>{try{const k=cityKey();return dayShow(k)&&dayOfLevel(k,m,i)>=0}catch(e){return false}};
 function dayDots(box){const k=cityKey(),d=dayOfLevel(k,mode,L),day=daysOf(k)[d],ic={robo:"🤖",games:"🎮",third:"✨"};
-  const L2s=["robo","games","third"].flatMap(p=>day[p].map(x=>[p,x[0],x[1]]));
+  const L2s=DPARTS(k).flatMap(p=>day[p].map(x=>[p,x[0],x[1]]));   // the order «next» goes in (the Explorers and the Engineers start with games)
   box.innerHTML='<span class="ddlab">'+esc(L2("يوم ","Day ")+num(d+1))+'</span>'+L2s.map(([p,m,i],n)=>{const s=(prog.solved[m]||[])[i]||passed(m,i),cur=m===mode&&i===L,ok=levelOpen(m,i)||prog.all||staffOpen();
     return '<button class="lvdot'+(s?" done":"")+(cur?" cur":"")+'" data-m="'+m+'" data-i="'+i+'"'+(ok||cur?"":" disabled")+(cur?' aria-current="step"':'')+' title="'+esc(wName(m)[0])+'">'+(s?num(n+1):ic[p])+'</button>'}).join("");
   box.querySelectorAll(".lvdot").forEach(b=>b.onclick=()=>{const m=b.dataset.m,i=+b.dataset.i;if((m!==mode||i!==L)&&!running)openLevel(m,i)})}
@@ -7549,7 +7562,15 @@ function learnTab(st,lv){const m=mode,i=L;let html=null;
   const set=on=>{if(big)circFull(st,!on);st.classList.toggle("learnOn",on);bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String((b.dataset.tab==="learn")===on)));
     if(on){const fit=()=>{const b=pane.querySelector(".lvpic.tall");if(b)b.style.setProperty("--k",b.clientWidth/900)};fit();setTimeout(fit,60)}};
   bar.onclick=e=>{const b=e.target.closest("button");if(b)set(b.dataset.tab==="learn")};
-  pane.querySelector(".lvGo").onclick=()=>{prog.lvIntro=prog.lvIntro||{};prog.lvIntro[m+":"+i]=1;saveProg();set(false);if(innerWidth<700)scrollTo({top:Math.max(0,bar.getBoundingClientRect().top+scrollY-6),behavior:"smooth"})};
+  const go=pane.querySelector(".lvGo"),goTxt=go.textContent;let tick=null;const stop=()=>{clearInterval(tick);tick=null;go.textContent=goTxt};
+  go.onclick=()=>{stop();prog.lvIntro=prog.lvIntro||{};prog.lvIntro[m+":"+i]=1;saveProg();set(false);if(innerWidth<700)scrollTo({top:Math.max(0,bar.getBoundingClientRect().top+scrollY-6),behavior:"smooth"})};
+  bar.addEventListener("click",stop);
+  /* the explanation goes on by itself (Youssef, 1 Dec 2026: «خلى الشرح اتوماتيك 5 او 10 ثوانى»): the first time, 8 seconds on «📖 الشرح»
+     with the count on the button, then the challenge. A touch on the explanation (to run its picture, open the hint) stops the count */
+  if(!seen){let n=8;go.textContent=goTxt+" ("+num(n)+")";tick=setInterval(()=>{if(!pane.isConnected||!st.classList.contains("learnOn")){stop();return}
+      n--;if(n<=0){go.click();return}go.textContent=goTxt+" ("+num(n)+")"},1000);
+    pane.addEventListener("pointerdown",e=>{if(!e.target.closest(".lvGo"))stop()},{once:true});
+    const inPic=()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==="IFRAME"&&pane.contains(a))stop()},0);addEventListener("blur",inPic)}
   set(!seen)}
 /* a lesson starts with its explanation (Youssef, 1 Dec 2026: «المحتوى مفيهوش تمهيد وشرح بالصور»): the first time a child opens a
    lesson's first challenge, the lesson page (video, what you'll do with the circuit pictures, the new blocks) opens before it; «ابدأ»
@@ -10190,7 +10211,7 @@ Object.assign(T.en,{thT:n=>"Before you start: "+n,thGo:"Got it, let's build 🚀
    one-level world "b"+world in that world's own engine (mini puzzle, circuit lab, Arduino lab, Arabic-blocks stage, Scratch,
    Python), free for everyone, opened by bossOpen after the world is finished. ---------- */
 const BOSS={sk2:"bsk2",snap:"bsnap",circ1:"bcirc1",ar:"bar",ardk:"bardk",sk9:"bsk9",circ2:"bcirc2",py:"bpy",ard:"bard"},BOSS_OF=Object.fromEntries(Object.entries(BOSS).map(([w,b])=>[b,w]));
-MINI.bsnap=[{k:"snap",blocks:["bibo_up","bibo_east","bibo_down","bibo_east","bibo_down","bibo_east"],order:["bibo_east","bibo_east","bibo_down","bibo_down","bibo_east","bibo_up"],
+MINI.bsnap=[{k:"snap",blocks:["bibo_down","bibo_east","bibo_down","bibo_east","bibo_down","bibo_east"],order:["bibo_east","bibo_east","bibo_down","bibo_down","bibo_east","bibo_down"],   /* no shorter way to ⭐ than the dots (1 Dec 2026) */
   t:TX("👾 الزعيم: طريق روبو المتلخبط","👾 The Boss: Robo's scrambled path"),say:TX("شوشرة لخبط طريق روبو! ركّب الـ ٦ بلوكات تحت 🚩 بنفس ترتيب الصورة بالظبط","Shawshara scrambled Robo's path! Snap all 6 blocks under 🚩 in exactly the picture's order")}];
 MINI.bcirc1=[{k:"circ",task:"cB",t:TX("👾 الزعيم: جرس بوابة المدينة","👾 The Boss: the town gate bell"),say:TX("مفتاح رئيسي + زرار + لمبة بمقاومتها + جرس. الزرار يشغّل اللمبة والجرس مع بعض بس لما المفتاح مقفول","Main switch + button + LED with its resistor + buzzer. The button runs the LED and buzzer together, only when the switch is on")}];
 MINI.bcirc2=[{k:"circ",task:"tB",t:TX("👾 الزعيم: إشارة المصنع","👾 The Boss: the factory signal"),say:TX("لمبتين توازي كل واحدة بمقاومتها، وزرار واحد يشغّلهم. لو لمبة اتشالت التانية تفضل منوّرة","Two LEDs in parallel, each with its resistor, one button for both. Remove one and the other stays on")}];
