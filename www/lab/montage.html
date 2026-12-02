@@ -19,15 +19,15 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <script src="/site-bar.js" defer></script>
   <script src="/spot.js" defer></script>
-  <script type="module" crossorigin src="/assets/montage-C6Qb-yAC.js"></script>
+  <script type="module" crossorigin src="/assets/montage-CcRkfRV9.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-D7HrI6pR.js">
-  <link rel="modulepreload" crossorigin href="/assets/common-BVeS0WeF.js">
+  <link rel="modulepreload" crossorigin href="/assets/common-BTfoLz4U.js">
   <link rel="modulepreload" crossorigin href="/assets/gest-5RXMxEJu.js">
   <link rel="modulepreload" crossorigin href="/assets/fonts-BTYzBcCs.js">
   <link rel="modulepreload" crossorigin href="/assets/spot-steps-C9iX8YrD.js">
   <link rel="modulepreload" crossorigin href="/assets/kbfix-DXdTXjVo.js">
-  <link rel="stylesheet" crossorigin href="/assets/montage-CYdwC8xD.css">
+  <link rel="stylesheet" crossorigin href="/assets/montage-BC09uvpa.css">
   <link rel="stylesheet" crossorigin href="/assets/lab-C-WoyC6T.css">
 </head>
 <body class="mtg">
@@ -63,6 +63,7 @@
         <div class="addRow">
           <label class="addBox"><input type="file" id="fileIn" accept="image/*,video/*,audio/*" multiple hidden><i>➕</i><span>صور وفيديو من جهازي</span></label>
           <label class="addBox camOnly"><input type="file" id="camIn" accept="image/*,video/*" capture="environment" hidden><i>📷</i><span>صوّر دلوقتي</span></label>
+          <button type="button" class="addBox" id="artBtn"><i>🎨</i><span>من روبو الرسام</span></button>
         </div>
         <p class="hint">دوس على أي صورة أو فيديو يتحط عند الخط الأحمر، أو اسحبه لتحت على الطبقة اللي عايزها.</p>
         <div class="lib" id="lib"></div>
@@ -73,6 +74,8 @@
         <div class="txtGrid" id="txtPresets"></div>
       </section>
       <section class="mpane" data-pane="shapes" hidden>
+        <button type="button" class="btn small penB" id="penBtn">✒️ القلم (Pen): ارسم شكل من عندك</button>
+        <p class="hint">أي شكل تقدر تخليه «يقص» اللي تحته، أو «يسيب اللي جواه بس»، أو «يعدّل جواه بس» (Mask)، من «الوضع» في اللوحة.</p>
         <h3>أشكال</h3><div class="shpGrid" id="shapeList"></div>
         <h3>ملصقات</h3><div class="stkGrid" id="stickerList"></div>
       </section>
@@ -97,7 +100,7 @@
   <section class="mwork" aria-label="المونتاج">
     <div class="mstage">
       <div class="screen" id="screen">
-        <div class="cvBox" id="cvBox"><canvas id="cv" aria-label="الفيديو"></canvas><div class="selBox" id="selBox" hidden><i class="hdl" data-h="s"></i><i class="hdl rot" data-h="r"></i></div></div>
+        <div class="cvBox" id="cvBox"><canvas id="cv" aria-label="الفيديو"></canvas><div class="penBar" id="penBar" hidden><b>✒️ القلم</b><button type="button" id="penUndo" title="شيل آخر نقطة">↶</button><button type="button" id="penClose" title="اقفل الشكل">⭕ اقفل</button><button type="button" class="ok" id="penOk">✓ خلّصت</button><button type="button" id="penNo" aria-label="إلغاء">✕</button></div><div class="selBox" id="selBox" hidden><i class="hdl" data-h="s"></i><i class="hdl rot" data-h="r"></i></div></div>
         <div class="seek" dir="ltr"><span id="seekT">0:00</span><input type="range" id="seekBar" min="0" max="1000" step="1" value="0" aria-label="مكان الفيديو: اسحب الإبرة"><span id="seekE">0:00</span></div>
         <div class="pctl">
           <button class="pbtn" id="toStart" title="من الأول" aria-label="من الأول">⏮</button>
@@ -196,6 +199,7 @@
   <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="emT">
     <div class="mHead"><h2 id="emT">⬇ نزّل الفيديو</h2><button class="x" id="emClose" aria-label="إغلاق">✕</button></div>
     <h3>هتنزّل إيه؟</h3><div class="chips2" id="expKind"></div>
+    <div class="expWay" id="expWayBox" hidden><h3>طريقة الحفظ</h3><div class="chips2" id="expWay"></div></div>
     <div class="expLong" id="expLong" hidden><b id="expLongT"></b><div class="chips2" id="expLen"></div></div>
     <p class="sub" id="expInfo"></p>
     <div class="bar2"><i id="expBar"></i></div>
@@ -224,6 +228,13 @@
   </div>
 </div>
 
+<div class="modal" id="artModal" hidden>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="arT">
+    <div class="mHead"><h2 id="arT">🎨 رسوماتي من روبو الرسام</h2><button class="x" id="artClose" aria-label="إغلاق">✕</button></div>
+    <p class="sub">دوس على رسمة تتحط عند الخط الأحمر.</p>
+    <div class="artGrid" id="artList"></div>
+  </div>
+</div>
 <div class="modal" id="clnModal" hidden>
   <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="cnT">
     <div class="mHead"><h2 id="cnT">🎧 نضّف الصوت</h2><button class="x" id="clnClose" aria-label="إغلاق">✕</button></div>
