@@ -27,6 +27,7 @@ contextBridge.exposeInMainWorld('roboDesktop', {
   },
   // Lessons «🖥 شغّل على الجهاز»: OS examples (fork, threads, mmap) in a real Linux (WSL2 «RoboLinux» on Windows)
   linux: {
+    features: ['ros'],                                                 // 4 Dec 2026: lang 'ros' = a real ROS 2 Jazzy run
     status: () => ipcRenderer.invoke('robo:linux-status'),            // { platform, wsl, distro, tools }
     setup: (onLog) => {                                                // one-time: WSL → Ubuntu → gcc + python3
       const h = (_e, s) => { try { onLog && onLog(String(s)); } catch (_) {} };
