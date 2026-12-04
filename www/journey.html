@@ -143,6 +143,10 @@ header .hud{flex:1 1 auto;justify-content:center;min-width:0}
 .obinput{font-family:var(--f-display);font-size:20px;font-weight:700;border:2px solid var(--line);border-radius:14px;padding:6px 14px;background:var(--bg);color:var(--ink);width:100%}
 .obset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0}
 .ages{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+.stWrap h2{margin:0 0 4px}.stSub{margin:0 0 12px;opacity:.85}.stGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stCard{border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}.stCard b{font-size:16px}.stCard .stEx{display:block;unicode-bidi:isolate;direction:ltr;text-align:center;font-size:20px;background:#fff;border-radius:12px;padding:6px;letter-spacing:.5px;color:#1B2350}.stCard p{margin:0;font-size:14px;line-height:1.6}
+@media (max-width:560px){.stGrid{grid-template-columns:1fr}}
+.cityPick .cpGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cpB{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;cursor:pointer;text-align:center}.cpB span{font-size:26px}.cpB b{font-size:14px}.cpB small{font-size:11.5px;opacity:.75;line-height:1.35}.cpB[aria-pressed="true"]{border-color:#2F6BFF;background:#EAF1FF}
+@media (max-width:420px){.cityPick .cpGrid{grid-template-columns:1fr}.cpB{flex-direction:row;text-align:start}.cpB small{margin-inline-start:auto}}
 .age{aspect-ratio:1/1;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--f-display);font-weight:800;font-size:22px;cursor:pointer;padding:0}
 .age[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#1d2b4f}
 .err{color:var(--berry);font-size:13px;font-weight:700}
@@ -1038,7 +1042,7 @@ html[data-theme=dark] .trialNote{background:linear-gradient(90deg,#4A3A10,#4A204
 .brandmark a{display:inline-flex}
 .lvdots{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-inline-start:auto}
 .lvdot{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--line);background:var(--panel);color:var(--ink);font:800 15px var(--f-display);display:grid;place-items:center;cursor:pointer;padding:0}
-.pt-embed #wrap>header{display:none}
+.pt-embed #wrap>header{display:none} .rb-embed #wrap>header{display:none}
 .ptbar{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;background:#FFF8E1;border:2px solid #FFC93C;border-radius:14px;padding:8px 14px;margin:0 0 8px}.ptbar b{font-size:19px}html[data-tk=c] .ptbar{background:#fff!important;border:4px solid #FFC93C!important;border-radius:24px!important;box-shadow:0 5px 0 #FFE08A}html[data-tk=c] .ptbar span{font-size:22px!important;color:#1d2b4f!important}html[data-tk=b] .ptbar{background:#1d2b4f!important;border:none!important;border-radius:18px!important}html[data-tk=b] .ptbar span,html[data-tk=b] .ptbar b{color:#fff!important;font-size:21px!important}.ptbar span{font-size:18px!important;font-weight:800!important;color:#2A1A00}.ptbar{background:#FFF1BF!important;border-color:#FFC93C!important;border-inline-start:8px solid #FF8A1F!important}.ptbar span{flex:1;min-width:220px;font-weight:600;font-size:14px;line-height:1.6}.ptbar em{font-style:normal;font-weight:800;color:#0E8A5F}.ptbar.done{background:#E7F8F1;border-color:#18B37E}
 .lvdot.done{background:var(--mint);border-color:var(--mint);color:#fff}.lvdot.passed{border-style:dashed;border-color:var(--sun,#FFB300)}.lvdot.passed::after{content:"⏭";font-size:9px;position:absolute;top:-6px;inset-inline-end:-4px}.lvdot{position:relative}.skipb.armed{background:#FFE7A3}#miniSkip{align-self:center;margin-top:8px}
 .lvdot.cur{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.18);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
@@ -1192,6 +1196,14 @@ body.pn-simple .pnTabs [data-pt2=tpl],body.pn-simple .pnTabs [data-pt2=dl],body.
 .rdsec h3{margin:0 0 10px;font-size:19px}.rdsec p{margin:0 0 8px;line-height:1.9;font-size:17px}
 .rdlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.rdlist li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:16px}.rdlist small{flex-basis:100%;color:var(--muted);padding-inline-start:40px}
 .rdn{width:30px;height:30px;flex:none;border-radius:50%;background:var(--tile);display:inline-grid;place-items:center;font-weight:800;font-size:14px}
+.rdideas .idea{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:center;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
+.rdideas .ipic{background:#fff;border-radius:14px;border:1px solid #E6EAF4;overflow:hidden}.rdideas .ikv{display:block;width:100%;height:auto}
+.rdideas h4{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:8px}.rdideas .inum{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--wc,#2F6BFF);color:#fff;font-size:13px}
+.rdideas p{margin:0 0 6px;line-height:1.75;font-size:15.5px}.rdideas .iex{background:#FFF8E1;border-radius:10px;padding:6px 10px;font-size:14.5px;color:#5A4300;margin:0}
+.ikflow{animation:ikf 1s linear infinite}@keyframes ikf{to{stroke-dashoffset:-28}}.ikglow{animation:ikg 1.6s ease-in-out infinite}@keyframes ikg{50%{opacity:.18}}
+.ikspin{animation:iks 1s linear infinite;transform-origin:0 0}.ikspinr{animation:iks 1s linear infinite reverse;transform-origin:0 0}@keyframes iks{to{transform:rotate(360deg)}}.ikwave{animation:ikg .6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ikflow,.ikglow,.ikspin,.ikspinr,.ikwave{animation:none}}
+@media (max-width:640px){.rdideas .idea{grid-template-columns:1fr}}
 .rdblk{display:grid;grid-template-columns:minmax(140px,auto) 1fr;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
 .rdblk p{margin:0;font-size:16px;line-height:1.8}.rdblk small{color:var(--muted)}.rdpill{display:flex;justify-content:center}
 .rdnote{background:color-mix(in srgb,var(--accent) 7%,var(--panel));border-radius:16px;padding:14px}.rdtip{background:color-mix(in srgb,var(--sun) 14%,var(--panel));border-radius:16px;padding:14px}
@@ -1413,6 +1425,7 @@ html.sbFull:not(.sbMoved) body.rb-free.hasSbar{padding-top:calc(50px + env(safe-
       <input id="suName" class="obinput" maxlength="28" autocomplete="off">
       <span class="err" id="errName" role="alert"></span>
       <fieldset class="obset"><legend class="oblabel" data-i="suAgeL"></legend><div class="ages" id="ageGrid"></div></fieldset>
+      <fieldset class="obset cityPick" id="cityPick" hidden></fieldset>
       <span class="err" id="errAge" role="alert"></span>
       <button class="btn next obgo" type="submit" data-i="suGo"></button>
       <button class="linkb suParent" id="suParent" type="button" data-i="suParent"></button>
@@ -1949,7 +1962,9 @@ const WORLD_META={arrows:{c:"#FFBF00",icon:"⬆",play:true},ar:{c:"#4C97FF",icon
 const PLACEMENT={arrows:[6,13,27],turn:[7,14,22]};
 // New blocks appear gradually: the level index where each block first shows up
 const UNLOCK={arrows:{bibo_east:0,bibo_up:1,bibo_down:4,bibo_west:4,bibo_repeat:13},turn:{bibo_move:0,bibo_left:2,bibo_right:3,bibo_repeat:17}}   // 26 Nov 2026: 10 more turn and repeat levels;
-const trackForAge=a=>a<=7?"k":a<=9?"j":a<=11?"t":"s";
+/* the city a child starts in (Youssef, 3 Dec 2026: «المستكشفين من 5 ل 9 سنوات يبدو منها، ومن 10 ل 15 سنه يبدوء من المخترعين، واكتر من 15
+   يتم تخيره»): 5–9 the Explorers, 10–15 the Inventors, older (16 = «15+» on the age grid) the city they pick when they sign up */
+const OLD_AGE=16,trackForAge=a=>a<=9?"k":a<=15?"j":(typeof prog!=="undefined"&&prog&&CITY_KEYS.includes(prog.pickCity)?prog.pickCity:"j");
 let lang="ar";try{const s=localStorage.getItem("robo-lang")||localStorage.getItem("bibo-lang");if(s==="en"||s==="ar")lang=s}catch(e){}
 // ?lang=en from the English site (Youssef, 19 Nov 2026) opens the journey in English and remembers it
 try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar"){lang=q;localStorage.setItem("bibo-lang",q);localStorage.setItem("robo-lang",q)}}catch(e){}
@@ -2110,8 +2125,9 @@ const hasPlayed=p=>(p.points||0)>0||Object.values(p.solved||{}).some(a=>Array.is
    next city on top, so they go up as fast as they can show it. A child who was given a higher city but has not played yet comes
    back to the Explorers too. Children who already play keep their city; classes and trainers keep theirs. */
 function ensurePlace(push){if(!prog.age)return;const ac=trackForAge(prog.age),fixed=prog.all||prog.allowed;
-  if(prog.place&&CITY_KEYS.includes(prog.place.c)){if(prog.place.pend&&prog.place.c!=="k"&&!fixed&&!hasPlayed(prog)&&!prog.startPick){prog.place={c:"k",pend:1};if(prog.city&&prog.city!=="k")delete prog.city;if(push)saveProg();else saveProgLocal()}return}
-  prog.place=fixed||hasPlayed(prog)?{c:ac}:ac==="k"?{c:"k"}:{c:"k",pend:1};if(push)saveProg();else saveProgLocal()}
+  // a child placed by the old rule (waiting at the Explorers for a city test) who has not played yet starts at their age's city now
+  if(prog.place&&CITY_KEYS.includes(prog.place.c)){if(prog.place.pend&&prog.place.c!==ac&&!fixed&&!hasPlayed(prog)&&!prog.startPick){prog.place={c:ac};if(prog.city&&prog.city!==ac)delete prog.city;if(push)saveProg();else saveProgLocal()}return}
+  prog.place={c:ac};if(push)saveProg();else saveProgLocal()}
 const ctTarget=()=>{if(!prog.age||prog.all||prog.allowed||!prog.place)return null;const i=CITY_KEYS.indexOf(homeCity()),nx=CITY_KEYS[i+1];
   return nx&&!cityOpen(nx)&&(CITY_KEYS.indexOf(trackForAge(prog.age))>i||(youngAt(nx)&&settleOf(nx)&&cityDone(homeCity())))?nx:null};
 /* ---------- FAST LANE (approved by Youssef, 11 Nov 2026). A child older than a city (its age city is further up) plays that city's
@@ -2277,7 +2293,9 @@ function trialEnd(){try{if(!loggedKid())return 0;const k=(kids||[]).find(x=>x.id
 function trialOn(){return trialEnd()>Date.now()}
 const trialOpen=m=>cityOfWorld(m)===TRIAL_CITY&&trialOn();
 const worldOpen=m=>{if(!WORLD_META[m]||!WORLD_META[m].play)return false;if(prog.all||staffOpen())return true;if(prog.allowed&&!prog.allowed.includes(m))return false;if(trialOpen(m))return true;if(dayWorld(m))return true;const P=specPlay(specOf(m)),i=P.indexOf(m);return i===0||(i>0&&(solvedAll(P[i-1])||!!(prog.mastered||{})[P[i-1]]||passedAll(P[i-1])))};
-const wName=m=>(WORLD_META[m].play&&t().worlds[m])||t().soonWorlds[m];
+const WARM={circR:[["تمهيد: أساسيات الدوائر","٣ أيام: المصباح والبطارية والمقاومة والمفتاح والجرس والمحرّك، من الأول بالأمثلة"],["Warm-up: circuit basics","3 days: the LED, battery, resistor, switch, buzzer and motor, from the start with examples"]],
+  qK:[["تمهيد: أسئلة التفكير","٣ أيام: الأنماط والترتيب والتكرار، كل سؤال قبله شرح ومثال"],["Warm-up: thinking questions","3 days: patterns, order and repeat, each question explained first"]]};
+const wName=m=>(WARM[m]&&typeof prog!=="undefined"&&prog&&prog.place&&newHere(cityKey())&&WARM[m][lang==="en"?1:0])||(WORLD_META[m].play&&t().worlds[m])||t().soonWorlds[m];
 // every level has a short code the books print next to each lesson (S7-4 = Scratch chapter 7, level 4)
 const WCODE={pyg:"PY3",py4:"PY4",pyai:"PYA",ard2:"R4",ardj:"R5",ardt:"R6",sjrpics:"J",web:"W",mtgk:"V1",mtgj:"V2",appj:"AP1",appt:"AP2",mtgt:"V3",mtgs:"V4",pntk:"G1",pntj:"G2",pntt:"G3",pnts:"G4",mouse:"K1",snap:"K2",order:"K3",circ1:"C1",circ2:"C2",circE:"C3",circJ:"CJ",circR:"CR",revT:"RT",revS:"RS",qK:"QK",qJ:"QJ",qT:"QT",circG:"CG",ard3:"R7",d3a:"D1",d3b:"D2",d3s:"D3",ardk:"R1",ardb:"R2",ard:"R3",ai1:"I1",ai2:"I2",ai3:"I3",ai4:"I4",arrows:"A",ar:"B",en:"E",sk2:"S5",sk6:"S6",sk7:"S7",sk8:"S8",sk9:"S9",sk10:"S10",sk11:"S11",sk12:"S12",sk13:"S13",sk14:"S14",sk15:"S15",py:"PY",py2:"PY2"};
 const lvCode=(m,i)=>(WCODE[m]||m)+"-"+(i+1);
@@ -2404,6 +2422,8 @@ addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||view!=="pla
 let freeUrlOn=false;
 // /lab/roboblock is the same page (a copy made at build time) that opens straight into Robo Block
 const RB_PATH="/lab/roboblock",onRB=()=>location.pathname.replace(/\.html$/,"").replace(/\/$/,"")===RB_PATH;
+// inside a lesson page (the course opens the lab right in the lesson, Youssef 3 Dec 2026): no site header, the lab has the whole frame
+try{if(onRB()&&window.self!==window.top)document.documentElement.classList.add("rb-embed")}catch(e){}
 function freeUrl(on){if(!on&&!freeUrlOn)return;freeUrlOn=on;if(on)document.title="روبو بلوك | Robo Egypt";try{const want=on?RB_PATH+location.hash:onRB()?"/journey"+location.hash:location.pathname+location.hash;if(location.pathname+location.search+location.hash!==want)history.replaceState(null,"",want)}catch(e){}}
 /* the first screen (Youssef, 28 Nov 2026: «نخلّي الطالب الأول يستخدم من غير حساب»): a child with no progress goes straight to
    «اسمك وسنّك» and plays; the parent's login is one link under it. A device where a parent already signed in keeps the account page. */
@@ -2634,12 +2654,16 @@ function labNext(){prog=freshProg(true);try{localStorage.removeItem("bibo-kid")}
 const genCode=()=>{const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=new Uint8Array(6);crypto.getRandomValues(r);return Array.from(r,x=>A[x%A.length]).join("")};
 // progress for one child: pull from the server (newer wins), push changes back a moment after each save
 async function pullKid(k,quiet){const {data:row}=await sb.from("progress").select("*").eq("student_id",k.id).maybeSingle();
+  let sp=null;try{const r=await sb.from("staff_places").select("c,at").eq("student_id",k.id).maybeSingle();sp=r&&!r.error?r.data:null}catch(e){}   // before migration 087: no table, nothing to apply
   let cls=null;if(k.class_id){const {data:c}=await sb.from("classes").select("*").eq("id",k.class_id).maybeSingle();cls=c}
   const keepAll=prog.all,local=(cloudKid===k.id)?prog:null;
   let P=freshProg(keepAll);if(row&&row.data&&row.data.v===2)P=Object.assign(P,remapProg(row.data));
   if(local&&local.v===2&&(local.points||0)>(P.points||0))P=Object.assign(P,local);
   remapQuiz(P);P[LV_SHIFT_TAG]=1;
   ALLW.forEach(m=>{P.solved[m]=P.solved[m]||[];P.bonus[m]=P.bonus[m]||[]});
+  /* the office moved this child to another city (set_kid_city, Youssef 3 Dec 2026: «الادمن والسكرتيره يقدرو يغيروا مدينه الطالب حسب
+     مستواه»): a newer move than the last one applied wins over whatever city this device remembers */
+  if(sp&&CITY_KEYS.includes(sp.c)){const at=Date.parse(sp.at)||0;if(at>(+P.staffSeen||0)){P.place={c:sp.c};P.city=sp.c;P.staffSeen=at}}
   P.name=k.name;P.age=k.age;P.track=trackForAge(k.age);P.all=keepAll;P.allowed=cls&&cls.worlds_open&&cls.worlds_open.length?cls.worlds_open:null;P.className=cls?cls.name:"";
   prog=P;cloudKid=k.id;setTimeout(xpqFlush,500);setTimeout(lvResync,4000);try{localStorage.setItem("bibo-kid",k.id)}catch(e){}saveProgLocal();ensurePlace(true);loadAccess(k);applyText();return !!row}
 let pushT=0;
@@ -3066,7 +3090,7 @@ const dayMin=day=>Math.max(15,Math.round((day.robo.length*5+day.games.length*4+d
 function dayHTML(k){const days=daysOf(k),now=dayNow(k),day=days[now.d],N=days.length;
   const dots=days.map((_,d)=>'<span class="dd'+(d<dayState(k).done?" ok":"")+(d===now.d?" cur":"")+'" title="'+esc(L2("يوم ","Day ")+num(d+1))+'">'+(d<dayState(k).done?"✓":num(d+1))+'</span>').join("");
   const part=p=>{const L=day[p],n=L.filter(([m,i])=>(prog.solved[m]||[])[i]||passed(m,i)).length,done=n===L.length,nx=L.find(([m,i])=>!((prog.solved[m]||[])[i]||passed(m,i)));
-    const m0=(nx||L[0]||[])[0];if(!m0)return "";const T_=DAY_REV.includes(m0)?[dayT(k,p)[0],["مراجعة","Review"]]:dayT(k,p),icon=p==="third"?WORLD_META[m0].icon:T_[0],title=p==="third"?wName(m0)[0]:L2(T_[1][0],T_[1][1]);
+    const m0=(nx||L[0]||[])[0];if(!m0)return "";const T_=DAY_REV.includes(m0)?[dayT(k,p)[0],newHere(k)?["تمهيد","Warm-up"]:["مراجعة","Review"]]:dayT(k,p),icon=p==="third"?WORLD_META[m0].icon:T_[0],title=p==="third"?wName(m0)[0]:L2(T_[1][0],T_[1][1]);
     return '<div class="dpart'+(done?" ok":"")+'" style="--wc:'+wColor(m0)+'"><span class="dpi" aria-hidden="true">'+icon+'</span><div class="dpx"><small>'+esc(L2(T_[1][0],T_[1][1]))+'</small><b>'+esc(p==="third"?title:wName(m0)[0])+'</b><span class="sub">'+esc(L2(num(n)+" من "+num(L.length)+" تحديات",n+" of "+L.length+" challenges"))+'</span></div>'+
       (done?'<span class="dok">✓</span>':vidBtn(nx)+'<button class="btn '+(p===firstP?"lprim":"ghostb dlater")+'" data-day="'+nx[0]+'" data-di="'+nx[1]+'"'+(now.wait?" disabled":"")+'>'+esc(L2("ابدأ ←","Start →"))+'</button>')+'</div>'};
   // one clear next step (28 Nov 2026 review: four equal «ابدأ» buttons): the first part not finished is the big button and is marked «التالي»
@@ -3076,7 +3100,7 @@ function dayHTML(k){const days=daysOf(k),now=dayNow(k),day=days[now.d],N=days.le
   // older than this city (the placement rule): the entry test is offered here, on top, not under all the days (28 Nov 2026 review)
   const cto=!now.all&&!prog.all&&ctTarget(),ctTop=cto?'<div class="ctTop"><span aria-hidden="true">🚪</span><div><b>'+esc(t().ctPlanT(t().cityName[cto]))+'</b><p>'+esc(t().ctPlanP(t().cityName[k]))+'</p></div><button class="btn lprim" data-ct="1">'+esc(t().ctGo)+' ←</button></div>':"";
   const te=k===TRIAL_CITY&&trialOn()?trialEnd():0,trial=te?'<p class="trialNote">🎁 '+esc(L2("هدية أسبوعين: كل تحديات المدينة مفتوحة لك لحد "+new Date(te).toLocaleDateString("ar-EG",{day:"numeric",month:"long"})+". امشي مع الأيام، أو العب أي تحدي.","A two-week gift: every challenge of the city is open until "+new Date(te).toLocaleDateString("en-GB",{day:"numeric",month:"long"})+". Follow the days, or play any challenge."))+'</p>':"";
-  return ctTop+'<section class="dayplan" aria-labelledby="dayT">'+trial+'<div class="dhead"><h2 id="dayT">🗓️ '+esc(head)+'</h2><small>'+esc((now.d<((DAY_CITIES[k].phases||[])[0]||{}).days?L2("🔁 يوم مراجعة على المدينة اللي فاتت، حوالي "+num(dayMin(day))+" دقيقة","🔁 A review day of the last city, about "+dayMin(day)+" minutes"):L2("النهارده حوالي "+num(dayMin(day))+" دقيقة","Today: about "+dayMin(day)+" minutes")))+'</small></div>'+
+  return ctTop+'<section class="dayplan" aria-labelledby="dayT">'+trial+'<div class="dhead"><h2 id="dayT">🗓️ '+esc(head)+'</h2><small>'+esc((now.d<((DAY_CITIES[k].phases||[])[0]||{}).days?(newHere(k)?L2("🧭 يوم تمهيد: بنتعلّم الأساسيات من الأول بالأمثلة، حوالي "+num(dayMin(day))+" دقيقة","🧭 A warm-up day: the basics from the start, with examples, about "+dayMin(day)+" minutes"):L2("🔁 يوم مراجعة على المدينة اللي فاتت، حوالي "+num(dayMin(day))+" دقيقة","🔁 A review day of the last city, about "+dayMin(day)+" minutes")):L2("النهارده حوالي "+num(dayMin(day))+" دقيقة","Today: about "+dayMin(day)+" minutes")))+'</small></div>'+
     '<div class="ddots" aria-label="'+esc(L2("الأيام","Days"))+'">'+dots+'</div><div class="dparts">'+(now.all?"":DPARTS(k).map(part).join("")+bankPart(k,now.d,now.wait,!firstP))+'</div></section>'}
 function bankPart(k,d,wait,next){const ok=bankOk(k,d);
   return '<div class="dpart'+(ok?" ok":"")+'" style="--wc:#E0457B"><span class="dpi" aria-hidden="true">🎲</span><div class="dpx"><small>'+esc(L2("مراجعة","Review"))+'</small><b>'+esc(L2("بنك التحديات","Challenge bank"))+'</b><span class="sub">'+esc(L2("تحدٍّ واحد مما تعلّمته","One challenge from what you learned"))+'</span></div>'+
@@ -3085,7 +3109,7 @@ function bankPart(k,d,wait,next){const ok=bankOk(k,d);
 // a lesson's explanation (🎬 video / 📖 reading, set in admin › lessons) shows beside the lesson's first challenge
 function lessonVid(m,i){const ls=lessonsOf(m).find(x=>x.idx[0]===i);return ls&&(cityKey()!=="k"||(LESSON_OVR[m+"|"+ls.k]||{}).video)?extrasHTML(m,ls,"pre"):""}
 function daysPlanHTML(k){const days=daysOf(k),now=dayNow(k),st=dayState(k),staff=!dayOn(k);
-  const row=(day,p)=>{const L=day[p];if(!L.length)return "";const m0=L[0][0],ws=[...new Set(L.map(x=>x[0]))],dT=DAY_REV.includes(m0)?[dayT(k,p)[0],["مراجعة","Review"]]:dayT(k,p);
+  const row=(day,p)=>{const L=day[p];if(!L.length)return "";const m0=L[0][0],ws=[...new Set(L.map(x=>x[0]))],dT=DAY_REV.includes(m0)?[dayT(k,p)[0],newHere(k)?["تمهيد","Warm-up"]:["مراجعة","Review"]]:dayT(k,p);
     return '<div class="srow"><span class="sico" aria-hidden="true">'+(p==="third"?WORLD_META[m0].icon:dayT(k,p)[0])+'</span><span class="sname">'+esc(L2(dT[1][0],dT[1][1]))+'<br><small class="sub">'+esc(ws.map(m=>wName(m)[0]).join(" · "))+'</small></span>'+
       '<div class="bubbles">'+L.map(([m,i])=>{prog.solved[m]=prog.solved[m]||[];return lessonVid(m,i)+bubble(m,i,nextOf(m),titlesOf(m))}).join("")+'</div></div>'};
   const bankRow=(d,later)=>{const ok=bankOk(k,d);return '<div class="srow"><span class="sico" aria-hidden="true">🎲</span><span class="sname">'+esc(L2("مراجعة","Review"))+'<br><small class="sub">'+esc(L2("بنك التحديات: تحدٍّ واحد","Challenge bank: one challenge"))+'</small></span><div class="bubbles">'+
@@ -3099,8 +3123,22 @@ function daysPlanHTML(k){const days=daysOf(k),now=dayNow(k),st=dayState(k),staff
   // only yesterday, today and tomorrow on show; the rest folded (28 Nov 2026 review: 23–60 day cards made a 6000-px page on a phone)
   const near=d=>staff||(d>=now.d-1&&d<=now.d+1),shown=items.filter((_,d)=>near(d)).join(""),rest=items.filter((_,d)=>!near(d)).join("");
   const itemsHTML=shown+(rest?'<details class="alldays"><summary>'+esc(L2("📅 شوف كل الأيام ("+num(days.length)+")","📅 See all days ("+days.length+")"))+'</summary><div class="dplist">'+rest+'</div></details>':"");
-  return '<section class="hplan" id="hplan"><div class="cathead"><h2>'+esc("🏙️ "+L2("أيام ","Days of ")+(t().cityName[k]||""))+'</h2><p class="sub">'+esc(((DAY_CITIES[k]||{}).desc&&L2(DAY_CITIES[k].desc[0],DAY_CITIES[k].desc[1]))||L2("كل يوم فيه روبوتكس وبرمجة ألعاب وإبداع ومراجعة من بنك التحديات. أول ما تخلّص يوم، اللي بعده يفتح.","Each day has robotics, game coding, something creative and a review from the challenge bank. The next day opens as soon as you finish one."))+'</p></div><div class="dplist">'+itemsHTML+'</div><div class="legend">'+t().covLegend.map(x=>"<span>"+x+"</span>").join("")+'</div></section>'}
-function renderHome(){if(!prog.startPick&&kidAccess.paid&&typeof startPickSoon==="function")startPickSoon();
+  return '<section class="hplan" id="hplan"><div class="cathead"><h2>'+esc("🏙️ "+L2("أيام ","Days of ")+(t().cityName[k]||""))+'</h2><p class="sub">'+esc(((DAY_CITIES[k]||{}).desc&&(newHere(k)?L2(DAY_CITIES[k].desc[0],DAY_CITIES[k].desc[1]).replace(/^أول ٣ أيام مراجعة على [^.]*\./,"أول ٣ أيام تمهيد: الأساسيات من الأول بالأمثلة.").replace(/^The first 3 days review [^.]*\./,"The first 3 days are a warm-up: the basics from the start, with examples."):L2(DAY_CITIES[k].desc[0],DAY_CITIES[k].desc[1])))||L2("كل يوم فيه روبوتكس وبرمجة ألعاب وإبداع ومراجعة من بنك التحديات. أول ما تخلّص يوم، اللي بعده يفتح.","Each day has robotics, game coding, something creative and a review from the challenge bank. The next day opens as soon as you finish one."))+'</p></div><div class="dplist">'+itemsHTML+'</div><div class="legend">'+t().covLegend.map(x=>"<span>"+x+"</span>").join("")+'</div></section>'}
+/* a child older than 15 who came from a parent's account (no city picked at sign-up) picks the city to start in, once, before
+   playing (Youssef, 3 Dec 2026) */
+function oldPick(){if(!prog.age||prog.age<=15||prog.pickCity||prog.all||prog.allowed||hasPlayed(prog)||!$("gm").hidden)return;
+  gmOpen('<div class="cityPick"><h2 style="margin:0 0 6px">'+esc(L2("تحب تبدأ من أنهي مدينة؟","Which town do you want to start in?"))+'</h2><p style="margin:0 0 12px;opacity:.8">'+esc(L2("إنت أكبر من ١٥ سنة، فتقدر تختار. تقدر تزور المدن اللي قبلها بعدين.","You are over 15, so you choose. You can visit the earlier towns later."))+'</p><div class="cpGrid">'+["j","t","s"].map(c=>'<button type="button" class="cpB" data-c="'+c+'"><span aria-hidden="true">'+CITY_ICON[c]+'</span><b>'+esc(t().cityName[c])+'</b><small>'+esc(L2({j:"بلوكات وأردوينو وذكاء اصطناعي",t:"مشاريع أكبر وأردوينو أصعب",s:"بايثون وكود حقيقي"}[c],{j:"Blocks, Arduino and AI",t:"Bigger projects, harder Arduino",s:"Python and real code"}[c]))+'</small></button>').join("")+'</div></div>',true);
+  $("gmCard").querySelectorAll(".cpB").forEach(b=>b.onclick=()=>{prog.pickCity=b.dataset.c;prog.track=trackForAge(prog.age);delete prog.place;delete prog.city;ensurePlace(false);saveProg();gmClose();renderHome()})}
+/* the first visit of a child who starts in this city: what they will meet, from the start, with an example each (Youssef, 3 Dec 2026) */
+function startHere(){const k=cityKey();prog.seen=prog.seen||{};if(!prog.place||prog.all||!dayOn(k)||!newHere(k)||prog.seen["start_"+k]||!$("gm").hidden)return;
+  const C=[["⚡",L2("الدايرة الكهربية","An electric circuit"),'<span class="stEx">🔋 ➜ 〰️ ➜ 💡 ➜ 〰️ ➜ 🔋</span>',L2("الكهربا بتخرج من + البطارية، وتعدّي في السلك والمصباح، وترجع لـ −. الطريق ده اسمه «دايرة مقفولة»، ولو اتقطع في أي حتة المصباح يطفي.","Current leaves the battery's +, goes through the wire and the LED, and comes back to −. That path is a «closed circuit»; cut it anywhere and the LED goes off.")],
+    ["🧩",L2("البرنامج","A program"),'<span class="stEx">🚩 ➜ ➡️ ➜ ➡️ ➜ ⬆️</span>',L2("البرنامج أوامر بالترتيب. لما تدوس 🚩 الكمبيوتر بينفّذها واحدة ورا التانية: هنا روبو يمشي خطوتين يمين وبعدين يطلع لفوق.","A program is orders in a row. Press 🚩 and the computer does them one after the other: here Robo walks two steps right, then up.")],
+    ["🔁",L2("التكرار","Repeat"),'<span class="stEx">🔁 3 × [ ➡️ ] = ➡️ ➡️ ➡️</span>',L2("بدل ما تكتب نفس الأمر كذا مرة، حطه جوه «كرّر» وقول كام مرة.","Instead of the same order again and again, put it inside «repeat» and say how many times.")],
+    ["📅",L2("كل يوم","Every day"),'<span class="stEx">🤖 ٣–٤ + 🎮 ٣–٤ + 🎲</span>',L2("كل يوم ٣–٤ تحديات روبوتكس و٣–٤ تحديات ألعاب، من السهل للصعب. كل تحدي فيه «📖 الشرح» بالصور قبل «🎨 التحدي»، ولو احتجت دوس «💡 ساعدني».","Every day 3–4 robotics and 3–4 game challenges, easy to hard. Each has «📖 the explanation» with pictures before «🎨 the challenge», and «💡 Help me» when you need it.")]];
+  gmOpen('<div class="stWrap"><h2>🧭 '+esc(L2("بنبدأ من الأول","We start from the beginning"))+'</h2><p class="stSub">'+esc(L2("أول ٣ أيام في "+t().cityName[k]+" تمهيد: بنتعلّم الأساسيات خطوة خطوة بالأمثلة. شوف الأربع حاجات دول:","The first 3 days in "+t().cityName[k]+" are a warm-up: the basics step by step, with examples. Here are four things:"))+'</p><div class="stGrid">'+
+    C.map(([i,h,ex,p])=>'<div class="stCard"><b><span aria-hidden="true">'+i+'</span> '+esc(h)+'</b>'+ex+'<p>'+esc(p)+'</p></div>').join("")+'</div><div class="gmacts"><button class="btn lprim big" type="button" id="stGo">'+esc(L2("يلا نبدأ اليوم الأول 🚀","Let's start day 1 🚀"))+'</button></div></div>',true);
+  $("stGo").onclick=()=>{prog.seen["start_"+k]=1;saveProg();gmClose();renderHome()}}
+function renderHome(){setTimeout(oldPick,300);setTimeout(startHere,700);if(!prog.startPick&&kidAccess.paid&&typeof startPickSoon==="function")startPickSoon();
   const side=prog.side==="robo"?"robo":"games";
   $("sGames").textContent=t().sideGames;$("sRobo").textContent=t().sideRobo;
   $("sGames").setAttribute("aria-selected",side==="games");$("sRobo").setAttribute("aria-selected",side==="robo");
@@ -3996,12 +4034,274 @@ function rdPic(lv){if(!lv||typeof lv!=="object")return "";
   if(lv.k==="circ"&&!lv.tool)return '<div class="rdpic"><iframe loading="lazy" title="circuit" src="/lab/circuits.html?task='+esc(lv.task)+'&embed=1&pic=1"></iframe></div>';
   const P=(lv.frames||lv.pics||lv.items||lv.row||(lv.pic?[lv.pic]:null)||[]).slice(0,6);
   return P.length?'<div class="rdemo" aria-hidden="true">'+P.map(x=>'<span>'+esc(x)+'</span>').join(lv.k==="seq"?"<i>→</i>":"")+'</div>':""}
+/* ===== «📚 الفكرة بالصور» (Youssef, 3 Dec 2026: «محتوى مدينه المخترعين بافتراض الطالب معندهوش خلفيه مش اكنه درس قبل كده، عاوز
+   محتوى متدرج بشرح صور مع امثله توضحيه اكتر»). At the top of a lesson's page: one card per new idea, from zero and in order, each
+   with a drawn picture (simple circuits, the Arduino, the AI steps) and a worked example. The pictures are small SVGs drawn here:
+   a battery on the left, the parts along the top, the wire back; when the circuit works the wire carries moving dots (the current)
+   and the LED glows. ===== */
+const IK={
+  // a closed or open loop: parts along the top, the battery on the left. o: {v:"3V", on:true|false, cut:true (a gap in the bottom wire), rev:true (battery the other way)}
+  loop(parts,o){o=o||{};const W=240,H=140,X0=34,X1=214,Y0=34,Y1=112,n=parts.length,on=!!o.on,id="ik"+(IK.n=(IK.n||0)+1);
+    const xs=parts.map((p,i)=>X0+28+(i+.5)*((X1-X0-28)/n));
+    let s='<svg viewBox="0 0 '+W+' '+H+'" class="ikv" role="img"><title>'+esc(o.alt||"")+'</title>';
+    const wire=d=>'<path d="'+d+'" fill="none" stroke="#2B3A67" stroke-width="3" stroke-linecap="round"/>'+(on?'<path d="'+d+'" fill="none" stroke="#FFC93C" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" class="ikflow"/>':'');
+    // top wire from the battery's + up and along, bottom wire back to −
+    s+=wire("M"+X0+" "+(Y0+30)+" V"+Y0+" H"+X1+" V"+Y1+(o.cut?" H"+(X0+90)+" M"+(X0+70)+" "+Y1:"")+" H"+X0+" V"+(Y0+50));
+    if(o.cut)s+='<text x="'+(X0+80)+'" y="'+(Y1+16)+'" text-anchor="middle" font-size="12" fill="#E5484D" font-weight="800">✂️</text>';
+    s+=IK.bat(X0,Y0+40,o.v||"3V",o.rev);
+    parts.forEach((p,i)=>{s+=IK.part(p,xs[i],Y0,on)});
+    return s+'</svg>'},
+  bat(x,y,v,rev){const big=v==="9V";return '<g transform="translate('+(x-13)+','+(y-22)+')"><rect width="26" height="44" rx="5" fill="'+(big?"#1B2350":"#9AA3B5")+'"/><rect x="0" y="0" width="26" height="12" rx="5" fill="'+(big?"#FFB300":"#E5484D")+'"/>'+
+    '<text x="13" y="31" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">'+v+'</text><text x="-7" y="8" font-size="13" font-weight="900" fill="#E5484D">'+(rev?"−":"+")+'</text><text x="-7" y="44" font-size="13" font-weight="900" fill="#2B3A67">'+(rev?"+":"−")+'</text></g>'},
+  part(p,x,y,on){const k=p.k||p,c=p.c||"#E5484D";
+    if(k==="led"){const lit=on&&!p.off&&!p.boom,br=p.dim?.45:1;return '<g transform="translate('+x+','+y+')">'+(lit?'<circle r="'+(p.dim?13:20)+'" cy="-10" fill="'+c+'" opacity="'+(.35*br)+'" class="ikglow"/>':'')+
+      '<path d="M-9 0 V-16 A9 9 0 0 1 9 -16 V0 Z" fill="'+(lit?c:"#D9DEE8")+'" stroke="'+c+'" stroke-width="2" opacity="'+(lit?br+.0:1)+'"/><rect x="-11" y="-1" width="22" height="4" rx="1" fill="'+c+'"/>'+
+      (p.boom?'<text y="-26" text-anchor="middle" font-size="18">💥</text>':'')+(p.legs?'<path d="M-5 3 V12 M5 3 V8" stroke="#8A93A8" stroke-width="2"/><text x="-30" y="24" font-size="10" font-weight="800" fill="#E5484D" text-anchor="middle">+ الطويلة</text><text x="30" y="24" font-size="10" font-weight="800" fill="#2B3A67" text-anchor="middle">− القصيرة</text>':'')+'</g>'}
+    if(k==="res")return '<g transform="translate('+x+','+y+')"><rect x="-16" y="-6" width="32" height="12" rx="6" fill="#E9C99A" stroke="#8A6A3A"/><rect x="-8" y="-6" width="3" height="12" fill="#8A4B1E"/><rect x="-1" y="-6" width="3" height="12" fill="#1B2350"/><rect x="6" y="-6" width="3" height="12" fill="#E5484D"/>'+(p.v?'<text y="-12" text-anchor="middle" font-size="10" font-weight="800" fill="#7A5B00">'+p.v+'</text>':'')+'</g>';
+    if(k==="sw")return '<g transform="translate('+x+','+y+')"><rect x="-18" y="-5" width="36" height="10" fill="#F3F5FC"/><circle cx="-12" r="3.5" fill="#2B3A67"/><circle cx="12" r="3.5" fill="#2B3A67"/><path d="M-12 0 L'+(p.closed?"12 0":"9 -13")+'" stroke="#2B3A67" stroke-width="3.5" stroke-linecap="round"/><text y="20" text-anchor="middle" font-size="9.5" font-weight="800" fill="'+(p.closed?"#15803D":"#E5484D")+'">'+(p.closed?"مقفول":"مفتوح")+'</text></g>';
+    if(k==="btn")return '<g transform="translate('+x+','+y+')"><rect x="-18" y="-5" width="36" height="10" fill="#F3F5FC"/><circle cx="-12" r="3.5" fill="#2B3A67"/><circle cx="12" r="3.5" fill="#2B3A67"/><rect x="-12" y="'+(p.down?-4:-14)+'" width="24" height="5" rx="2" fill="#E5484D"/><rect x="-2" y="'+(p.down?-14:-24)+'" width="4" height="10" fill="#E5484D"/>'+(p.down?'<text y="-18" text-anchor="middle" font-size="12">👇</text>':'')+'</g>';
+    if(k==="buz")return '<g transform="translate('+x+','+y+')"><circle r="11" fill="#1B2350"/><circle r="3" fill="#5B6584"/>'+(on&&!p.off?'<path d="M14 -8 Q19 0 14 8 M19 -12 Q26 0 19 12" fill="none" stroke="#5B3DF5" stroke-width="2" class="ikwave"/>':'')+'</g>';
+    if(k==="mot")return '<g transform="translate('+x+','+y+')"><circle r="12" fill="#9AA3B5" stroke="#5B6584" stroke-width="2"/><g class="'+(on&&!p.off?(p.rev?"ikspinr":"ikspin"):"")+'"><path d="M0 0 L0 -18 M0 0 L15 9 M0 0 L-15 9" stroke="#2F6BFF" stroke-width="5" stroke-linecap="round"/></g><circle r="3" fill="#1B2350"/>'+(on&&!p.off?'<text y="28" text-anchor="middle" font-size="11">'+(p.rev?"↺":"↻")+'</text>':'')+'</g>';
+    if(k==="pot")return '<g transform="translate('+x+','+y+')"><circle r="12" fill="#5B6584"/><circle r="8" fill="#9AA3B5"/><path d="M0 0 L'+(p.lo?"-6 -6":"6 -6")+'" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text y="24" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5B6584">'+(p.lo?"قليل":"كتير")+'</text></g>';
+    if(k==="meter")return '<g transform="translate('+x+','+y+')"><rect x="-17" y="-16" width="34" height="30" rx="5" fill="#FFC93C" stroke="#7A5B00"/><rect x="-12" y="-11" width="24" height="12" rx="2" fill="#E8F7EA"/><text y="-1.5" text-anchor="middle" font-size="9" font-weight="800" fill="#15803D">'+(p.v||"3.0")+'</text><text y="11" text-anchor="middle" font-size="8" font-weight="800" fill="#7A5B00">V</text></g>';
+    return ""},
+  // parallel: each LED on its own branch between the top and bottom wires; o.sw = a switch on the main wire, before the branches
+  par(cols,o){o=o||{};const on=o.on!==false,n=cols.length,xs=cols.map((c,i)=>130+i*(80/Math.max(1,n-1)));
+    const wire=d=>'<path d="'+d+'" fill="none" stroke="#2B3A67" stroke-width="3" stroke-linecap="round"/>'+(on?'<path d="'+d+'" fill="none" stroke="#FFC93C" stroke-width="3" stroke-dasharray="2 12" class="ikflow"/>':'');
+    let s='<svg viewBox="0 0 240 140" class="ikv" role="img"><title>'+esc(o.alt||"")+'</title>'+wire("M34 64 V30 H"+xs[n-1])+wire("M"+xs[n-1]+" 112 H34 V84");
+    xs.forEach((x,i)=>{s+=wire("M"+x+" 30 V112")+IK.part({k:"led",c:cols[i]},x,62,on)});
+    if(o.sw)s+=IK.part({k:"sw",closed:on},84,30,on);
+    return s+IK.bat(34,74,o.v||"3V")+'</svg>'},
+  // the Arduino with numbered pins and what each pin drives: pins [[13,"led","#E5484D",on], [2,"btn"]…]
+  ard(pins,o){o=o||{};let s='<svg viewBox="0 0 240 140" class="ikv" role="img"><title>'+esc(o.alt||"")+'</title><rect x="18" y="30" width="110" height="80" rx="8" fill="#0F7E8C"/><text x="73" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Arduino</text>'+
+    '<rect x="26" y="38" width="94" height="8" rx="2" fill="#1B2350"/>';
+    pins.forEach(([n,k,c,on],i)=>{const px=36+i*26,yy=26+i*0;s+='<text x="'+px+'" y="'+(yy+2)+'" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1B2350">'+n+'</text>';
+      const tx=160+(i%2)*36,ty=44+Math.floor(i/2)*44;s+='<path d="M'+px+' 42 V'+(16)+' H'+(px)+' M'+px+' 16 C'+px+' 8,'+tx+' 8,'+tx+' '+(ty-18)+'" fill="none" stroke="'+(on?"#FFB300":"#2B3A67")+'" stroke-width="2.5"'+(on?' stroke-dasharray="3 6" class="ikflow"':'')+'/>';
+      s+=IK.part({k,c,off:!on,down:on},tx,ty,on);
+      s+='<text x="'+tx+'" y="'+(ty+(k==="led"?18:28))+'" text-anchor="middle" font-size="9.5" font-weight="800" fill="'+(on?"#15803D":"#8A93A8")+'">'+(k==="btn"||k==="touch"?(on?"1":"0"):(on?"HIGH":"LOW"))+'</text>'});
+    return s+'</svg>'},
+  // a row of boxes with arrows (steps in time or a process): items [[emoji,label],…]
+  flow(items,o){o=o||{};const n=items.length,w=Math.min(64,220/n);let s='<svg viewBox="0 0 240 140" class="ikv" role="img"><title>'+esc(o.alt||"")+'</title>';
+    const st=n>1?(220-w)/(n-1):0;   // right to left: the first step on the right
+    items.forEach(([e,l,hl],i)=>{const cx=n>1?230-w/2-i*st:120;s+='<rect x="'+(cx-w/2)+'" y="34" width="'+w+'" height="62" rx="12" fill="'+(hl?"#FFF3CC":"#F3F5FC")+'" stroke="'+(hl?"#FFB300":"#D9DEE8")+'" stroke-width="2"/><text x="'+cx+'" y="70" text-anchor="middle" font-size="24">'+e+'</text><text x="'+cx+'" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#1B2350">'+esc(l)+'</text>';
+      if(i<n-1)s+='<text x="'+(cx-st/2)+'" y="70" text-anchor="middle" font-size="14" fill="#5B3DF5" font-weight="900">←</text>'});
+    return s+'</svg>'}};
+/* the ideas, lesson by lesson: [emoji, title, text, picture, example] (Arabic; English in the same slots after «|») */
+const IC=(i,t,p,pic,ex)=>({i,t,p,pic,ex});
+const IDEAS={
+ circJ:[
+  // L1 the wire, the buzzer, the motor, 9 V, the resistor
+  ()=>[IC("⚡","الكهربا والدايرة المقفولة","الكهربا بتخرج من طرف + في البطارية، وتمشي في السلك، وتعدّي في المصباح، وترجع لطرف −. لازم الطريق يبقى «مقفول» من غير قطع، وساعتها المصباح ينوّر.",
+      IK.loop([{k:"led"}],{on:true,alt:"بطارية ومصباح منوّر"}),"مثال: النقط الصفرا اللي ماشية في السلك هي الكهربا. هنا الطريق مقفول، فالمصباح منوّر."),
+    IC("✂️","لو الطريق اتقطع","لو شلت أي سلك أو اتفك من مكانه، الكهربا مش هتلاقي طريق ترجع بيه، فكل حاجة تقف.",
+      IK.loop([{k:"led"}],{on:false,cut:true,alt:"دايرة مقطوعة والمصباح مطفي"}),"مثال: في أول تحدي هتمسح السلك 🗑 (المصباح يطفي)، وبعدين توصّله تاني (ينوّر)."),
+    IC("💡","رجلين المصباح (LED)","المصباح ليه رِجل طويلة (+) بتتوصّل ناحية + البطارية، ورِجل قصيرة (−) بتتوصّل ناحية −. لو اتقلب مش هينوّر.",
+      IK.loop([{k:"led",legs:1}],{on:true,alt:"المصباح ورجليه"}),"مثال: الرِّجل الطويلة على السلك الأحمر، والقصيرة على السلك الأسود."),
+    IC("🔔","الجرس والمحرّك","أي حاجة بتشتغل بالكهربا بتتوصّل بنفس الطريقة: + للـ+ و− للـ−. الجرس بيرنّ، والمحرّك بيلف. لو قلبت أسلاك المحرّك، يلف بالعكس.",
+      IK.loop([{k:"buz"},{k:"mot"}],{on:true,alt:"جرس ومحرك شغالين"}),"مثال: الجرس بيرنّ 🔔، والمروحة على المحرّك بتلف ↻. اقلب أسلاك المحرّك وهتلاقيها بتلف ↺."),
+    IC("🔋","الفولت (V): قوة الدفع","رقم الفولت هو قوة دفع البطارية للكهربا. بطارية 3V كفاية للمصباح، لكن 9V قوية عليه، فيتحرق 💥 لو اتوصّل لوحده.",
+      IK.loop([{k:"led",boom:1}],{on:false,v:"9V",alt:"مصباح على 9 فولت اتحرق"}),"مثال: مصباح على بطارية 9V من غير حاجة تهدّيها = 💥."),
+    IC("〰️","المقاومة (Resistor) بتحمي","المقاومة قطعة صغيرة بتقلّل الكهربا اللي بتعدّي. لو حطيتها في الطريق قبل المصباح، المصباح ينوّر على 9V من غير ما يتحرق.",
+      IK.loop([{k:"res",v:"470Ω"},{k:"led"}],{on:true,v:"9V",alt:"مقاومة ومصباح على 9 فولت"}),"مثال: بطارية 9V ← مقاومة ← مصباح ← ترجع للبطارية. المصباح منوّر وسليم.")],
+  // L2 the resistor's value
+  ()=>[IC("🔢","قيمة المقاومة بالأوم (Ω)","كل مقاومة مكتوب عليها رقم بالأوم (Ω). الرقم الكبير بيقلّل الكهربا أكتر، فالمصباح ينوّر أضعف. الرقم الصغير بيسيب كهربا أكتر، فينوّر أقوى.",
+      IK.loop([{k:"res",v:"2200Ω"},{k:"led",dim:1}],{on:true,v:"9V",alt:"مقاومة كبيرة ومصباح ضعيف"}),"مثال: 2200Ω = نور ضعيف، و470Ω = نور قوي."),
+    IC("💥","المقاومة الصغيرة أوي","لو المقاومة صغيرة أوي (زي 10Ω)، كأنها مش موجودة، والمصباح يتحرق زي ما يكون من غير مقاومة.",
+      IK.loop([{k:"res",v:"10Ω"},{k:"led",boom:1}],{on:false,v:"9V",alt:"مقاومة صغيرة جدا والمصباح اتحرق"}),"مثال: على 9V، استخدم 330Ω أو أكبر عشان تحمي المصباح."),
+    IC("🔄","المصباح المقلوب","لو رجلين المصباح اتعكسوا (القصيرة ناحية +)، الكهربا مبتعدّيش فيه، فيفضل مطفي حتى لو كل حاجة تانية صح.",
+      IK.loop([{k:"res",v:"470Ω"},{k:"led",off:1}],{on:false,v:"9V",alt:"مصباح مقلوب مطفي"}),"مثال: في تحدي «أصلح خطأ واحد» دوّر على المصباح المقلوب، واقلبه.")],
+  // L3 the switch and the button
+  ()=>[IC("🎚️","المفتاح (Switch)","المفتاح بيفتح ويقفل الطريق. «مقفول» = الطريق كامل والمصباح ينوّر، و«مفتوح» = فيه قطع والمصباح يطفي. وبيفضل على وضعه لحد ما تغيّره.",
+      IK.loop([{k:"sw",closed:1},{k:"res",v:"330Ω"},{k:"led"}],{on:true,alt:"مفتاح مقفول والمصباح منوّر"}),"مثال: زي مفتاح النور اللي في الأوضة: تقفله ينوّر، تفتحه يطفي."),
+    IC("👆","الزرار (Push button)","الزرار بيقفل الطريق طول ما انت دايس عليه بس. أول ما تشيل صباعك، الطريق يتفتح والمصباح يطفي.",
+      IK.loop([{k:"btn",down:1},{k:"res",v:"330Ω"},{k:"led"}],{on:true,alt:"زرار مضغوط والمصباح منوّر"}),"مثال: زي جرس الباب: يرنّ طول ما انت دايس."),
+    IC("🔀","زرارين مع بعض","زرارين جنب بعض في طريقين = أي واحد فيهم يشغّل (أو). زرار ومفتاح ورا بعض في طريق واحد = لازم الاتنين مع بعض (و).",
+      IK.loop([{k:"sw",closed:1},{k:"btn",down:1},{k:"led"}],{on:true,alt:"مفتاح وزرار ورا بعض"}),"مثال: المفتاح مقفول والزرار مضغوط ← المصباح ينوّر. لو واحد بس منهم، يفضل مطفي.")],
+  // L4 the buzzer with a button, an alarm, the motor with a switch
+  ()=>[IC("🚨","الإنذار: زرار وجرس","نفس دايرة المصباح، بس بدل المصباح بنحط جرس. الزرار يقفل الطريق فالجرس يرنّ.",
+      IK.loop([{k:"btn",down:1},{k:"buz"}],{on:true,alt:"زرار وجرس"}),"مثال: جرس الباب = بطارية ← زرار ← جرس ← ترجع."),
+    IC("🪥","المحرّك بمفتاح","المحرّك بيلف أي حاجة: مروحة أو فرشة سنان. بالمفتاح تشغّله وتطفيه.",
+      IK.loop([{k:"sw",closed:1},{k:"mot"}],{on:true,alt:"مفتاح ومحرك"}),"مثال: فرشة سنان كهربا = بطارية ← مفتاح ← محرّك."),
+    IC("🔍","«الجرس ساكت» ليه؟","لو حاجة مش شغّالة، امشي على الطريق بصباعك من + لحد −: دوّر على سلك ناقص، أو مفتاح مفتوح، أو قطعة مقلوبة.",
+      IK.loop([{k:"sw"},{k:"buz"}],{on:false,alt:"مفتاح مفتوح والجرس ساكت"}),"مثال: هنا المفتاح «مفتوح»، فالجرس ساكت. اقفله ويرنّ.")],
+  // L5 the potentiometer
+  ()=>[IC("🎛️","المقاومة المتغيّرة (Potentiometer)","مقاومة ليها مفتاح بيلف. لما تلفه بتغيّر قيمتها، فتتحكم في الكهربا: نور أقوى أو أضعف، ومروحة أسرع أو أبطأ.",
+      IK.loop([{k:"pot",lo:1},{k:"led",dim:1}],{on:true,alt:"مقاومة متغيرة والمصباح ضعيف"}),"مثال: زي زرار الصوت في الراديو: تلفه يعلى أو يوطى."),
+    IC("🌀","سرعة المروحة","حط المقاومة المتغيّرة قبل المحرّك: لفّها ناحية «قليل» والمروحة تبطّأ، وناحية «كتير» تسرع.",
+      IK.loop([{k:"pot"},{k:"mot"}],{on:true,alt:"مقاومة متغيرة ومحرك"}),"مثال: مشروع «مروحة بسرعتين» = بطارية ← مقاومة متغيّرة ← محرّك.")],
+  // L6 series and parallel
+  ()=>[IC("➖","على التوالي (Series): طريق واحد","مصباحين ورا بعض في نفس الطريق. الكهربا بتعدّي في الاتنين، فكل واحد ينوّر أضعف، ولو واحد اتشال التاني يطفي.",
+      IK.loop([{k:"led",dim:1},{k:"led",dim:1,c:"#2F6BFF"}],{on:true,alt:"مصباحين على التوالي ونورهم ضعيف"}),"مثال: زي زينة رمضان القديمة: لمبة واحدة تبوظ، الكل يطفي."),
+    IC("🟰","على التوازي (Parallel): طريقين","كل مصباح ليه طريقه لوحده للبطارية. الاتنين بينوّروا قوي، ولو واحد اتشال التاني يفضل منوّر.",
+      IK.par(["#E5484D","#2F6BFF"],{alt:"مصباحين على التوازي"}),
+      "مثال: نور البيت متوصّل توازي: تطفي أوضة، والباقي يفضل منوّر."),
+    IC("🔢","3 مصابيح ومفتاح واحد","تقدر تحط مفتاح واحد في الطريق الرئيسي (قبل ما الطرق تتفرّع) فيتحكم في كل المصابيح مرة واحدة.",
+      IK.par(["#E5484D","#16A34A","#2F6BFF"],{sw:1,alt:"مفتاح وثلاث مصابيح على التوازي"}),"مثال: مفتاح واحد يشغّل نور الأوضة كلها.")],
+  // L7 the voltmeter and the breadboard
+  ()=>[IC("📟","الفولتميتر بيقيس الفولت","جهاز بنحطه على طرفين البطارية: السلك الأحمر على + والأسود على −، ويكتب لنا الفولت.",
+      IK.loop([{k:"meter",v:"3.0"}],{on:false,alt:"فولتميتر على بطارية"}),"مثال: بطارية 3V يكتب 3.0، وبطارية 9V يكتب 9.0."),
+    IC("🧱","البريد بورد (Breadboard)","لوحة فيها خروم، وكل 5 خروم في صف واحد متوصّلين ببعض من جوه. بدل ما نلف الأسلاك، بنحط رجلين القطع في الخروم.",
+      '<svg viewBox="0 0 240 140" class="ikv" role="img"><title>بريد بورد</title><rect x="20" y="20" width="200" height="100" rx="8" fill="#F3F5FC" stroke="#D9DEE8" stroke-width="2"/>'+[0,1,2,3,4,5,6,7,8,9].map(c=>[0,1,2,3,4].map(r=>'<circle cx="'+(40+c*18)+'" cy="'+(36+r*16)+'" r="3.5" fill="'+(c===3?"#2F6BFF":"#9AA3B5")+'"/>').join("")).join("")+'<rect x="88" y="28" width="16" height="82" rx="8" fill="none" stroke="#2F6BFF" stroke-width="2"/><text x="150" y="132" font-size="10" font-weight="800" fill="#2F6BFF" text-anchor="middle">الصف ده كله متوصّل</text></svg>',
+      "مثال: رِجل المصباح في خرم وسلك في خرم تاني في نفس الصف = متوصّلين.")],
+  // L8 projects
+  ()=>[IC("🏆","المشروع = أفكار اتعلمتها مع بعض","كل مشروع بيجمع حاجات اتعلمتها: بطارية + مفتاح أو زرار + مقاومة + مصباح أو جرس. فكّر الأول: إيه اللي يشغّل؟ وإيه اللي يحمي؟",
+      IK.loop([{k:"btn",down:1},{k:"res",v:"330Ω"},{k:"led",c:"#F5C542"}],{on:true,alt:"كشاف بزرار"}),"مثال: الكشّاف = بطارية ← زرار ← مقاومة ← مصباح أبيض. ينوّر طول ما انت دايس."),
+    IC("🌙","مصباح النوم وجرس الباب","مصباح النوم = مفتاح (يفضل منوّر)، وجرس الباب = زرار (يرنّ وانت دايس بس).",
+      IK.loop([{k:"sw",closed:1},{k:"res",v:"1000Ω"},{k:"led",dim:1,c:"#F5C542"}],{on:true,alt:"مصباح النوم"}),"مثال: مقاومة أكبر = نور أهدى، ودي مناسبة لمصباح النوم.")],
+ ],
+};
+// more pictures: the servo's angle, the IR beam, the PIR, the Serial monitor, the Arduino wired to an LED, the AI's examples
+Object.assign(IK,{
+  svg:(alt,body)=>'<svg viewBox="0 0 240 140" class="ikv" role="img"><title>'+esc(alt||"")+'</title>'+body+'</svg>',
+  servo(a,o){o=o||{};const r=a*Math.PI/180,x=120-Math.cos(r)*70,y=110-Math.sin(r)*70;
+    return IK.svg(o.alt,'<path d="M50 110 A70 70 0 0 1 190 110" fill="none" stroke="#D9DEE8" stroke-width="2" stroke-dasharray="4 4"/>'+[0,90,180].map(d=>{const rr=d*Math.PI/180;return '<text x="'+(120-Math.cos(rr)*86)+'" y="'+(116-Math.sin(rr)*86)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8A93A8">'+d+'°</text>'}).join("")+
+      '<rect x="98" y="104" width="44" height="26" rx="5" fill="#2F6BFF"/><path d="M120 110 L'+x.toFixed(1)+' '+y.toFixed(1)+'" stroke="#FFB300" stroke-width="9" stroke-linecap="round"/><circle cx="120" cy="110" r="7" fill="#fff" stroke="#1B2350" stroke-width="2"/>'+
+      '<text x="120" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#1B2350">servo '+a+'</text>')},
+  ir(near,o){o=o||{};return IK.svg(o.alt,'<rect x="20" y="52" width="40" height="36" rx="6" fill="#1B2350"/><circle cx="52" cy="62" r="6" fill="#9AA3B5"/><circle cx="52" cy="78" r="6" fill="#5B6584"/><text x="40" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="#1B2350">IR</text>'+
+    '<path d="M60 62 H'+(near?122:220)+'" stroke="#E5484D" stroke-width="2.5" stroke-dasharray="5 5" class="ikflow"/>'+(near?'<path d="M122 78 H60" stroke="#E5484D" stroke-width="2.5" stroke-dasharray="5 5" class="ikflow"/><rect x="124" y="44" width="40" height="52" rx="6" fill="#FFC93C"/><text x="144" y="76" text-anchor="middle" font-size="18">📦</text>':'')+
+    '<text x="200" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="'+(near?"#15803D":"#8A93A8")+'">'+(near?"فيه حاجة ← 1":"مفيش ← 0")+'</text>')},
+  pir(seen,o){o=o||{};return IK.svg(o.alt,'<circle cx="40" cy="70" r="20" fill="#F3F5FC" stroke="#9AA3B5" stroke-width="2"/><circle cx="40" cy="70" r="12" fill="#fff" stroke="#D9DEE8"/><text x="40" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#1B2350">PIR</text>'+
+    '<path d="M60 70 L200 28 M60 70 L200 112" stroke="#9AA3B5" stroke-width="1.5" stroke-dasharray="4 4"/>'+(seen?'<text x="160" y="80" text-anchor="middle" font-size="34">🚶</text>':'')+
+    '<text x="200" y="134" text-anchor="middle" font-size="12" font-weight="800" fill="'+(seen?"#15803D":"#8A93A8")+'">'+(seen?"حد اتحرك ← 1":"مفيش حركة ← 0")+'</text>')},
+  serial(lines,o){o=o||{};return IK.svg(o.alt,'<rect x="20" y="16" width="200" height="110" rx="10" fill="#0E1730"/><text x="32" y="34" direction="ltr" font-size="10" font-weight="800" fill="#7EE2A8">Serial Monitor</text>'+lines.map((l,i)=>'<text x="32" y="'+(56+i*18)+'" direction="ltr" font-size="13" font-family="monospace" fill="#E8EEFF">'+esc(l)+'</text>').join(""))},
+  // the Arduino's pin → resistor → LED → GND
+  ardLed(pin,on,o){o=o||{};const d="M78 40 H120 M152 40 H200 V108 H78";return IK.svg(o.alt,'<rect x="10" y="26" width="68" height="92" rx="8" fill="#0F7E8C"/><text x="44" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Arduino</text>'+
+    '<text x="70" y="44" direction="ltr" text-anchor="end" font-size="11" font-weight="800" fill="#fff">'+pin+'</text><text x="70" y="112" direction="ltr" text-anchor="end" font-size="10" font-weight="800" fill="#fff">GND</text>'+
+    '<path d="'+d+'" fill="none" stroke="#2B3A67" stroke-width="3"/>'+(on?'<path d="'+d+'" fill="none" stroke="#FFC93C" stroke-width="3" stroke-dasharray="2 12" class="ikflow"/>':'')+IK.part({k:"res",v:"220Ω"},136,40,on)+IK.part({k:"led"},200,62,on)+
+    '<text x="140" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="'+(on?"#15803D":"#8A93A8")+'">'+(on?"HIGH ← ينوّر":"LOW ← مطفي")+'</text>')},
+  // the AI: examples in two (or more) boxes
+  classes(groups,o){o=o||{};const n=groups.length,w=200/n;return IK.svg(o.alt,groups.map(([name,items],i)=>{const x=20+i*w;return '<rect x="'+(x+4)+'" y="16" width="'+(w-8)+'" height="108" rx="12" fill="#F3F5FC" stroke="#D9DEE8" stroke-width="2"/><text x="'+(x+w/2)+'" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#1B2350">'+esc(name)+'</text>'+
+    items.map((e,j)=>'<text x="'+(x+18+(j%3)*((w-24)/3))+'" y="'+(68+Math.floor(j/3)*30)+'" font-size="20">'+e+'</text>').join("")}).join(""))}});
+IDEAS.ardk=[
+  ()=>[IC("🤖","الأردوينو: كمبيوتر صغير","الأردوينو لوحة فيها كمبيوتر صغير. إنت بتكتب له برنامج بالبلوكات، وهو بيشغّل القطع اللي متوصّلة بيه: مصباح، جرس، موتور…",
+      IK.ard([[13,"led","#E5484D",true]],{alt:"أردوينو ومصباح على 13"}),"مثال: البرنامج يقول «نوّر 13»، فالمصباح اللي على 13 ينوّر."),
+    IC("🔢","المنفذ (Pin) = رقم الخرم","كل قطعة متوصّلة في خرم ليه رقم. البلوك لازم يقول نفس الرقم، وإلا الأمر يروح لخرم تاني.",
+      IK.ard([[13,"led","#E5484D",true],[12,"led","#16A34A",false]],{alt:"مصباحين على 13 و12"}),"مثال: الأحمر على 13 والأخضر على 12. «نوّر 12» = الأخضر بس."),
+    IC("💡","HIGH = نوّر، LOW = اطفي","digitalWrite بيبعت للمنفذ: HIGH يعني «ابعت كهربا» فالمصباح ينوّر، وLOW يعني «اقفل» فيطفي.",
+      IK.ardLed(13,true,{alt:"المنفذ 13 HIGH والمصباح منور"}),"مثال: digitalWrite 13 HIGH ← المصباح على 13 ينوّر."),
+    IC("⏱️","delay = استنى","delay بيخلي الأردوينو يستنى قبل الأمر اللي بعده. الرقم بالمللي ثانية: 1000 = ثانية واحدة، و500 = نص ثانية.",
+      IK.flow([["💡","HIGH",1],["⏱️","1000"],["⚫","LOW"],["⏱️","1000"]],{alt:"نور واستنى واطفي واستنى"}),"مثال: نوّر ← استنى ثانية ← اطفي ← استنى ثانية = المصباح يومض."),
+    IC("🔁","loop = يكرّر على طول","البلوكات اللي جوه «كرّر على طول» (loop) بتشتغل وتتعاد من الأول من غير ما تقف.",
+      IK.flow([["🔁","loop",1],["💡","HIGH"],["⏱️","wait"],["⚫","LOW"],["⏱️","wait"]],{alt:"loop يكرر الوميض"}),"مثال: الوميض بيفضل شغّال لحد ما تدوس ⏹.")],
+  ()=>[IC("🔌","توصيل المصباح بنفسك","من المنفذ ← مقاومة ← الرِّجل الطويلة للمصباح، والرِّجل القصيرة ← GND (السالب). المقاومة بتحمي المصباح زي ما اتعلمنا في الدواير.",
+      IK.ardLed(13,true,{alt:"أردوينو ومقاومة ومصباح"}),"مثال: منفذ 13 ← 220Ω ← مصباح ← GND."),
+    IC("↔️","مصباحين بالتبادل","واحد ينوّر والتاني يطفي، وبعدين العكس. كل مصباح على منفذ.",
+      IK.flow([["🔴","13 HIGH · 12 LOW",1],["⏱️","500"],["🟢","13 LOW · 12 HIGH"],["⏱️","500"]],{alt:"تبادل"}),"مثال: زي نور الإسعاف اللي بيتبادل."),
+    IC("🚦","إشارة المرور","3 مصابيح على 3 منافذ، كل واحد ينوّر في دوره ويستنى.",
+      IK.ard([[11,"led","#16A34A",true],[12,"led","#F5C542",false],[13,"led","#E5484D",false]],{alt:"إشارة المرور"}),"مثال: أخضر 3 ثواني ← أصفر ثانية ← أحمر 3 ثواني ← وتتعاد.")],
+  ()=>[IC("👆","الزرار = مدخل (Input)","لحد دلوقتي الأردوينو كان بيبعت (Output). الزرار العكس: الأردوينو بيقرأه بـ digitalRead: مضغوط = 1، مش مضغوط = 0.",
+      IK.ard([[2,"btn","#E5484D",true],[13,"led","#E5484D",true]],{alt:"زرار على 2 ومصباح على 13"}),"مثال: digitalRead 2 = 1 ← الزرار متضغوط."),
+    IC("🤔","لو (if) … وإلا (else)","بلوك «لو» بيسأل سؤال: لو الإجابة أيوه يعمل حاجة، وإلا يعمل حاجة تانية.",
+      IK.flow([["👆","مضغوط؟",1],["💡","أيوه: نوّر"],["⚫","لأ: اطفي"]],{alt:"لو وإلا"}),"مثال: لو الزرار متضغوط ← نوّر 13، وإلا ← اطفي 13."),
+    IC("🎵","tone = نغمة","بلوك tone بيخلي الجرس (Buzzer) يعزف نغمة. الرقم هو النغمة: كل ما يكبر الصوت يرفع.",
+      IK.flow([["🎵","262 دو",1],["🎵","294 ري"],["🎵","330 مي"],["🎵","349 فا"]],{alt:"نغمات"}),"مثال: tone 262 ← استنى ← tone 294 ← استنى = أول لحن.")],
+  ()=>[IC("🦾","المؤازر (Servo) بيلف لزاوية","موتور صغير بيلف لزاوية بالظبط من 0 لحد 180 درجة ويقف عندها.",
+      IK.servo(90,{alt:"servo على 90"}),"مثال: servo 90 = الدراع في النص، وservo 0 = على جنب."),
+    IC("🚪","باب بزرار","نجمع الزرار مع المؤازر: لو الزرار متضغوط ← افتح (90)، استنى، اقفل (0).",
+      IK.flow([["👆","زرار",1],["🚪","servo 90"],["⏱️","2000"],["🔒","servo 0"]],{alt:"باب بزرار"}),"مثال: زي باب الجراج اللي بيفتح بريموت.")],
+  ()=>[IC("🏆","المشروع بيجمع اللي اتعلمته","روبوت بيلوّح = مؤازر رايح جاي في loop. صندوق موسيقى = زرار ← لحن بالـ tone.",
+      IK.servo(150,{alt:"روبوت بيلوح"}),"مثال: servo 30 ← استنى ← servo 150 ← استنى ← وتتعاد = إيد بتلوّح 👋.")],
+];
+IDEAS.ardj=[
+  ()=>[IC("👆","حساس اللمس (Touch)","حساس بيحس بصباعك: وانت لامسه يدّي 1 (HIGH)، ولما تشيل صباعك يدّي 0 (LOW). بنقرأه بـ digitalRead زي الزرار.",
+      IK.ard([[2,"btn","#E5484D",true],[13,"led","#E5484D",true]],{alt:"حساس لمس ومصباح"}),"مثال: لو حساس اللمس = 1 ← شغّل الجرس.")],
+  ()=>[IC("💬","الأردوينو بيكتب لك (Serial)","Serial print بيخلي الأردوينو يكتب أرقام وكلام على شاشة «Serial Monitor». كده تشوف الحساس بيقرأ إيه.",
+      IK.serial(["Touch: 0","Touch: 1","Touch: 1","IR: 0"],{alt:"شاشة السيريال"}),"مثال: Serial print (digitalRead 2) ← تشوف 0 و1 وهي بتتغير."),
+    IC("👀","حساس العوائق (IR)","بيبعت نور مش باين لقدّام. لو فيه حاجة قريبة، النور يرتد ويرجع للحساس، فيدّي 1.",
+      IK.ir(true,{alt:"حساس IR وعائق قدامه"}),"مثال: إنذار اللص: لو IR = 1 ← الجرس يرن."),
+    IC("🔄","مقلوب ولا لأ؟","بعض الحساسات بتدّي 0 لما تشوف حاجة و1 لما مفيش. لو الإنذار شغّال بالعكس، بدّل الشرط أو الرقم.",
+      IK.ir(false,{alt:"حساس IR ومفيش حاجة قدامه"}),"مثال: في «أصلح خطأ واحد» الإنذار مقلوب: غيّر = 1 لـ = 0.")],
+  ()=>[IC("🚶","حساس الحركة (PIR)","بيحس بحركة الناس (من حرارة جسمهم) لحد كام متر. لو حد اتحرك يدّي 1.",
+      IK.pir(true,{alt:"حساس حركة وشخص ماشي"}),"مثال: نور السلّم: لو PIR = 1 ← نوّر واستنى 5 ثواني ← اطفي.")],
+  ()=>[IC("📐","زوايا المؤازر","المؤازر بيروح لأي زاوية من 0 لـ 180. ممكن تحركه خطوة خطوة عشان الحركة تبقى ناعمة.",
+      IK.servo(45,{alt:"servo على 45"}),"مثال: مسّاحة العربية: servo 30 ← servo 150 ← وتتعاد."),
+    IC("🚪","الباب الآلي","حساس + مؤازر: الحساس يشوف حد ← المؤازر يفتح الباب ← يستنى ← يقفل.",
+      IK.flow([["👀","IR = 1",1],["🚪","servo 90"],["⏱️","3000"],["🔒","servo 0"]],{alt:"باب آلي"}),"مثال: زي باب المول اللي بيفتح لوحده.")],
+  ()=>[IC("🏙️","مشروع المدينة الذكية","البوابة الذكية = حساس + مؤازر + مصباح: لما عربية تقرّب، النور الأخضر ينوّر والبوابة تفتح.",
+      IK.ard([[2,"btn","#E5484D",true],[9,"mot","#2F6BFF",true],[13,"led","#16A34A",true]],{alt:"حساس ومؤازر ومصباح"}),"مثال: صندوق الكنز = لمس ← المؤازر يفتح الغطا ← نغمة.")],
+];
+IDEAS.ai1=[
+  ()=>[IC("🧠","الذكاء الاصطناعي بيتعلم من الأمثلة","بدل ما نكتب أوامر، بنوري الروبوت أمثلة كتير، وهو يتعلم يفرق بنفسه.",
+      IK.flow([["✏️","أمثلة",1],["🧠","تدريب"],["🧪","اختبار"]],{alt:"أمثلة ثم تدريب ثم اختبار"}),"مثال: ترسم 5 شموس و5 أقمار، تدوس «درّب»، وبعدين ترسم شمس جديدة فيقول «شمس»."),
+    IC("🗂️","الفئات (Classes)","كل نوع ليه صندوق اسمه «فئة». بنحط في كل صندوق أمثلة من نوعه بس.",
+      IK.classes([["☀️ شمس",["☀️","🌞","☀️","🌞","☀️"]],["🌙 قمر",["🌙","🌛","🌙","🌜","🌙"]]],{alt:"فئة الشمس وفئة القمر"}),"مثال: فئة «شمس» فيها رسومات شموس، وفئة «قمر» فيها أقمار."),
+    IC("🧪","الاختبار والنسبة","بعد التدريب، ارسم حاجة جديدة. الروبوت يقول فئتها ومتأكد قد إيه (النسبة).",
+      IK.flow([["🌞","رسمة جديدة",1],["🧠","يفكّر"],["✅","شمس 92%"]],{alt:"اختبار"}),"مثال: «شمس 92%» = متأكد أوي. «شمس 55%» = محتار، علّمه أكتر.")],
+  ()=>[IC("➕","أمثلة أكتر = أذكى","كل ما تدّيله أمثلة أكتر ومختلفة، كل ما يخمّن صح أكتر.",
+      IK.classes([["🔺",["🔺","🔺","🔺","🔺","🔺","🔺"]],["⬛",["⬛","⬛","⬛","⬛","⬛","⬛"]],["⚪",["⚪","⚪","⚪","⚪","⚪","⚪"]]],{alt:"ثلاث فئات"}),"مثال: 3 أشكال، كل واحد 6 أمثلة أو أكتر."),
+    IC("⚠️","مثال في المكان الغلط","لو حطيت رسمة دايرة في صندوق المثلث، الروبوت يتلخبط ويغلط.",
+      IK.classes([["🔺",["🔺","🔺","⚪","🔺"]],["⚪",["⚪","⚪","⚪"]]],{alt:"دايرة في فئة المثلث بالغلط"}),"مثال: شيل الدايرة من صندوق المثلث، ودرّب تاني.")],
+  ()=>[IC("💬","الشات بوت (Chatbot)","برنامج بيرد عليك. بنعلّمه: لو السؤال فيه كلمة معيّنة ← يرد برد معيّن.",
+      IK.flow([["❓","سؤال",1],["🔎","يدوّر على كلمة"],["💬","الرد"]],{alt:"الشات بوت"}),"مثال: لو السؤال فيه «اسمك» ← يرد «أنا روبو».")],
+  ()=>[IC("🏆","مشروعك: علّم الروبوت حاجة من عندك","اختار 2 أو 3 فئات، ارسم لكل واحدة 8 أمثلة على الأقل، درّب، واختبر برسومات جديدة.",
+      IK.classes([["🍎",["🍎","🍏","🍎","🍏"]],["🍌",["🍌","🍌","🍌","🍌"]]],{alt:"فئات من عندك"}),"مثال: تفاحة ولا موزة؟ أو قطة ولا سمكة؟")],
+];
+// the games' first ideas: a program in order, the stage, x and y, repeat, the pen, random, if
+Object.assign(IK,{
+  // a small grid with Robo's path: moves "RRU" (R right, L left, U up, D down) from cell [c,r]
+  grid(start,moves,o){o=o||{};const S=22,C=8,Rw=5,x0=32,y0=14;let s='';for(let c=0;c<C;c++)for(let r=0;r<Rw;r++)s+='<rect x="'+(x0+c*S)+'" y="'+(y0+r*S)+'" width="'+S+'" height="'+S+'" fill="'+((c+r)%2?"#EEF2FB":"#F7F9FE")+'" stroke="#E1E7F7"/>';
+    let [c,r]=start;const pts=[[c,r]];for(const m of moves){if(m==="R")c++;if(m==="L")c--;if(m==="U")r--;if(m==="D")r++;pts.push([c,r])}
+    const P=([c,r])=>(x0+c*S+S/2)+" "+(y0+r*S+S/2);
+    s+='<path d="M'+pts.map(P).join(" L")+'" fill="none" stroke="#5B3DF5" stroke-width="3" stroke-dasharray="5 4"/>';
+    if(o.goal)s+='<text x="'+(x0+o.goal[0]*S+S/2)+'" y="'+(y0+o.goal[1]*S+S/2+6)+'" text-anchor="middle" font-size="16">'+(o.ge||"⭐")+'</text>';
+    s+='<text x="'+(x0+start[0]*S+S/2)+'" y="'+(y0+start[1]*S+S/2+6)+'" text-anchor="middle" font-size="16">🤖</text>';
+    return IK.svg(o.alt,s+(o.code?'<text x="120" y="134" text-anchor="middle" font-size="11" font-weight="800" fill="#1B2350">'+esc(o.code)+'</text>':''))},
+  xy(o){o=o||{};let s='<rect x="20" y="10" width="200" height="120" rx="8" fill="#F7F9FE" stroke="#D9DEE8"/><path d="M20 70 H220 M120 10 V130" stroke="#9AA3B5" stroke-width="1.5"/>'+
+    '<text x="214" y="64" direction="ltr" text-anchor="end" font-size="10" font-weight="800" fill="#5B6584">x</text><text x="126" y="22" direction="ltr" font-size="10" font-weight="800" fill="#5B6584">y</text><text x="124" y="82" direction="ltr" font-size="9" fill="#5B6584">0,0</text>';
+    if(o.at){const [x,y]=o.at,px=120+x/240*100,py=70-y/180*60;s+='<path d="M'+px+' 70 V'+py+' M120 '+py+' H'+px+'" stroke="#FFB300" stroke-width="1.5" stroke-dasharray="3 3"/><text x="'+px+'" y="'+(py+6)+'" text-anchor="middle" font-size="16">🤖</text><text x="'+px+'" y="'+(py-12)+'" direction="ltr" text-anchor="middle" font-size="10" font-weight="800" fill="#1B2350">x:'+x+' y:'+y+'</text>'}
+    return IK.svg(o.alt,s)},
+  poly(n,o){o=o||{};const R=44,cx=120,cy=72,pts=[...Array(n+1)].map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return (cx+R*Math.cos(a)).toFixed(1)+" "+(cy+R*Math.sin(a)).toFixed(1)});
+    return IK.svg(o.alt,'<path d="M'+pts.join(" L")+'" fill="none" stroke="'+(o.c||"#E5484D")+'" stroke-width="4" stroke-linejoin="round"/>'+(o.code?'<text x="120" y="134" direction="ltr" text-anchor="middle" font-size="11" font-weight="800" fill="#1B2350">'+esc(o.code)+'</text>':''))}});
+IDEAS.ar=[
+  ()=>[IC("🧩","البرنامج = أوامر بالترتيب","البرنامج قايمة أوامر. الكمبيوتر بينفّذها واحد ورا التاني من فوق لتحت، بالظبط زي ما رصّيتها.",
+      IK.grid([1,3],"RRU",{goal:[3,2],code:"🚩 ← اتحرك ← اتحرك ← لف شمال ← اتحرك",alt:"روبو يمشي لنجمة"}),"مثال: عشان روبو يوصل للنجمة: خطوتين لقدام، يلف شمال، خطوة."),
+    IC("🚩","بلوك البداية","البرنامج بيبدأ من بلوك «لما تدوس على العلم». أي بلوك مش لازق تحته مش هيشتغل.",
+      IK.flow([["🚩","ابدأ",1],["⬆️","اتحرك"],["↺","لف شمال"],["⬆️","اتحرك"]],{alt:"العلم وتحته الأوامر"}),"مثال: لو سبت بلوك لوحده بعيد، روبو مش هيعمله."),
+    IC("↺","اللف بيغيّر الاتجاه","«اتحرك» بيمشّي روبو في الاتجاه اللي باصص له. «لف» بيغيّر الاتجاه بس وهو واقف مكانه.",
+      IK.grid([1,2],"RRDD",{goal:[3,4],code:"اتحرك ×2 ← لف يمين ← اتحرك ×2",alt:"روبو يلف ويكمل"}),"مثال: بعد «لف يمين»، نفس «اتحرك» يمشّيه لتحت بدل قدام.")],
+];
+IDEAS.sk2=[
+  ()=>[IC("🎭","سكرتش: المسرح والكائن","المسرح هو المكان اللي بيحصل فيه البرنامج، والكائن (Sprite) هو الشخصية اللي بتتحرك فيه، زي روبو.",
+      IK.xy({at:[0,0],alt:"المسرح وروبو في النص"}),"مثال: روبو واقف في نص المسرح، وبنحرّكه بالبلوكات."),
+    IC("➡️","move و turn","move بيمشّي الكائن في اتجاهه بعدد خطوات. turn بيلفّه بالدرجات: 90 = ربع لفة.",
+      IK.poly(4,{code:"move 100 · turn 90 (×4)",alt:"مربع"}),"مثال: move 100 ثم turn 90، وتكررها 4 مرات = مربع."),
+    IC("🧭","point in direction","بيوجّه الكائن لاتجاه بالظبط: 90 يمين، −90 شمال، 0 فوق، 180 تحت.",
+      IK.flow([["➡️","90",1],["⬅️","-90"],["⬆️","0"],["⬇️","180"]],{alt:"الاتجاهات"}),"مثال: point in direction 90 ← move ← يمشي لليمين.")],
+  ()=>[IC("💬","say وعند النقر","say بيخلي الكائن يتكلم في فقاعة. وبلوك «عندما تنقر على الكائن» بيشغّل البلوكات لما حد يدوس عليه.",
+      IK.flow([["👆","دوس على روبو",1],["💬","say أهلًا"]],{alt:"دوس فيتكلم"}),"مثال: تدوس على روبو ← يقول «أهلًا!».")],
+  ()=>[IC("📍","الإحداثيات x وy","كل مكان على المسرح ليه رقمين: x (يمين وشمال) وy (فوق وتحت). النص = 0،0. يمين = x موجب، شمال = x سالب.",
+      IK.xy({at:[120,60],alt:"روبو عند x 120 و y 60"}),"مثال: go to x:120 y:60 ← روبو يروح يمين وفوق."),
+    IC("🛷","glide = اتزحلق","glide بيودّي الكائن لمكان بس بالراحة في عدد ثواني، بدل ما ينط مرة واحدة.",
+      IK.xy({at:[-80,-40],alt:"روبو يتزحلق"}),"مثال: glide 2 secs to x:−80 y:−40 ← يتزحلق لتحت وشمال في ثانيتين.")],
+  ()=>[IC("⏱️","wait = استنى","wait بيوقف البرنامج شوية قبل البلوك اللي بعده، عشان نلحق نشوف.",
+      IK.flow([["💬","say صباح الخير",1],["⏱️","wait 1"],["➡️","move"]],{alt:"قول واستنى وامشي"}),"مثال: say ثم wait 1 ثم say تانية = حوار.")],
+];
+IDEAS.sk7=[
+  ()=>[IC("🔁","repeat = كرّر","بدل ما تكتب نفس البلوكات كذا مرة، حطها جوه repeat واكتب العدد.",
+      IK.poly(4,{code:"repeat 4 [ move 100 · turn 90 ]",alt:"مربع بالتكرار"}),"مثال: repeat 4 = مربع بـ 3 بلوكات بس بدل 8."),
+    IC("♾️","forever = كرّر على طول","forever بيكرّر اللي جواه من غير ما يقف، لحد ما تدوس ⏹.",
+      IK.flow([["♾️","forever",1],["💃","next costume"],["⏱️","wait"]],{alt:"رقص للأبد"}),"مثال: روبو يرقص على طول.")],
+  ,,
+  ()=>[IC("✏️","القلم (Pen)","pen down = القلم نازل، فالكائن يرسم وهو ماشي. pen up = القلم طالع، يمشي من غير رسم.",
+      IK.poly(6,{c:"#2F6BFF",code:"pen down · repeat 6 [ move 60 · turn 60 ]",alt:"سداسي"}),"مثال: سداسي = 6 أضلاع، ولفة 360 ÷ 6 = 60.")],
+];
+IDEAS.sk8=[
+  ,
+  ()=>[IC("🎲","pick random = رقم عشوائي","pick random 1 to 6 بيختار رقم من 1 لـ 6 كل مرة مختلف، زي الزهر.",
+      IK.flow([["🎲","1 to 6",1],["❓","?"],["4️⃣","مثلًا 4"]],{alt:"زهر"}),"مثال: say (pick random 1 to 6) ← روبو يقول رقم مختلف كل مرة.")],
+  ,,,,,,
+  ()=>[IC("🤔","لو (If)","«لو» بيسأل سؤال. لو الإجابة أيوه، يعمل اللي جواه. لو لأ، يعدّيه.",
+      IK.flow([["🧱","لمس الحافة؟",1],["↩️","أيوه: ارجع"],["➡️","لأ: كمّل"]],{alt:"لو لمس الحافة يرجع"}),"مثال: forever [ move 5 · لو لمس الحافة ← لف 180 ].")],
+];
+const ideasHTML=(m,li)=>{const f=IDEAS[m]&&IDEAS[m][li];if(!f)return "";let cs;try{cs=f()}catch(e){console.warn(e);return ""}
+  return '<section class="rdsec rdideas"><h3>📚 '+esc(L2("الفكرة بالصور","The idea in pictures"))+'</h3>'+cs.map((c,j)=>'<div class="idea"><div class="ipic">'+c.pic+'</div><div class="itx"><h4><span class="inum">'+num(j+1)+'</span><span aria-hidden="true">'+c.i+'</span> '+esc(c.t)+'</h4><p>'+esc(c.p)+'</p><p class="iex">'+esc(c.ex)+'</p></div></div>').join("")+'</section>'};
 async function openRead(k){const {m,ls}=lessonByKey(k),o=LESSON_OVR[k]||{},c=t();rdKey=k;show("lread");const el=$("lread");
   const li=lessonsOf(m).findIndex(x=>x.k===ls.k),tt=titlesOf(m)||[],fr=withMode(m,()=>lessonFresh(m,ls).map(b=>({b,pill:blockPill(b),tr:trOf(b)||(lang==="ar"&&!PY_C[b]?GRID_AR[b]:""),mean:meanOf(b)})));
   const doList=ls.idx.map(i=>{const lv=levelsOf(m)[i],k2=lvKind(m,i);return '<li><span class="rdn">'+(k2==="ex"?"👀":k2==="fix"?"🔧":k2==="proj"?"🏆":num(i+1))+'</span>'+esc(tt[i]||t().level(num(i+1)))+(MINI[m]&&lv.say?'<small>'+esc(tl(lv.say))+'</small>':'')+rdPic(lv)+'</li>'}).join("");
   el.innerHTML='<button class="linkb back" id="rdBack">'+esc(c.rdBack)+'</button>'+
    '<article class="rdcard" style="--wc:'+wColor(m)+'"><header class="rdhead"><span class="world-icon" aria-hidden="true">'+WORLD_META[m].icon+'</span><div><small>'+esc(wName(m)[0])+'</small><h2>'+esc(lessonName(ls,li+1))+(tt[ls.idx[0]]?': '+esc(tt[ls.idx[0]]):'')+'</h2></div></header>'+
    (o.video?'<section class="rdsec"><h3>'+esc(c.rdVideo)+'</h3><div id="rdVid"><p class="sub">…</p></div></section>':'')+
+   ideasHTML(m,li)+
    '<section class="rdsec"><h3>'+esc(fr.length?c.rdLearn:c.rdDo)+'</h3><ol class="rdlist">'+doList+'</ol></section>'+
    (fr.length?'<section class="rdsec"><h3>'+esc(m==="py"||m==="py2"||m==="pyg"||m==="pyai"||m==="py4"?c.rdNewPy:c.rdNew)+'</h3>'+fr.map(f=>'<div class="rdblk"><div class="rdpill">'+f.pill+'</div><div><p>'+esc(f.mean)+'</p>'+(f.tr?'<small>'+esc(c.rdTr)+' <b>'+esc(f.tr)+'</b></small>':'')+'</div></div>').join("")+'</section>':'')+
    (o.text?'<section class="rdsec rdnote"><h3>'+esc(c.rdNote)+'</h3>'+String(o.text).split(/\n\s*\n/).map(p=>'<p>'+esc(p).replace(/\n/g,"<br>")+'</p>').join("")+'</section>':'')+
@@ -4461,6 +4761,11 @@ MINI.circR=[
   CL("k7","3","مراجعة: المحرّك (Motor)","Review: the motor","مروحة بمفتاح","A fan with a switch"),
   CL("kP2","P","مراجعة: مشروع غرفة روبو","Review: Project Robo's room","مصباح بمفتاح، وجرس بزر، وبطارية واحدة","An LED with a switch, a buzzer with a button, one battery")];
 MINI.circR.forEach(l=>l.gems=[]);
+// a child starting in the Inventors' City (no Explorers' play) begins with the solved example (the LED on a battery, wired by them,
+// with «📖 الشرح» showing it first) instead of «predict», which needs the idea already known (Youssef, 3 Dec 2026)
+{const l0=MINI.circR[0],T0=l0.task,S0=l0.say,N0=l0.t;Object.defineProperties(l0,{task:{get:()=>newHere("j")?"e1":T0},
+  say:{get:()=>newHere("j")?TX("شوف في «📖 الشرح» إزاي الكهربا بتخرج من + وتعدّي في المصباح وترجع لـ −، وبعدين صِل نفس الدايرة بنفسك","See in «📖 the explanation» how the current leaves +, goes through the LED and comes back to −, then wire the same circuit yourself"):S0},
+  t:{get:()=>newHere("j")?TX("مثال محلول: مصباح على بطارية","Solved example: an LED on a battery"):N0}})}
 /* ---------- «لعبة الدايرة» (circG; Youssef, 30 Nov 2026: «لمستخدمين الهاتف نحطلهم المكونات ويوصلوه مع بعض بدون المعمل وكانها
    لعبه… في البداية لحد ما يتعودوا ويفهموا ال concept», for every device): the first days of the Explorers' robotics. Big parts and big
    glowing dots, no tools around them: tap a dot then another (or drag from one to the other) and a wire joins them; tap a wire to
@@ -5249,7 +5554,10 @@ MINI.sjrpics=[
   JR("jRace","مشروع: سباق الحيوانات 🏁","Project: the animal race 🏁","واحد أسرع من الآخر بـ 🚶","One faster than the other with 🚶","P")];
 Object.keys(MINI).forEach(m=>MINI[m].forEach(l=>l.gems=[]));
 let miniWs=null,miniSt=null,miniTimer=0;
-const tl=o=>o?(o[lang]||o.ar):"";
+/* a child who starts in this city (Youssef, 3 Dec 2026: «اشرح مدينه المخترعين من الاول وبامثله من الاول لان فى طلاب دى هتكون اول
+   بدايتهم»): nothing played in the city before it, so its first 3 days are a warm-up from the start, not a review. */
+const newHere=k=>{const i=CITY_KEYS.indexOf(k);if(i<1||prog.all)return false;const pw=cityWorlds(CITY_KEYS[i-1]).filter(m=>!/^(qK|qJ|qT|revT|revS|circR)$/.test(m));return !pw.some(m=>((prog.solved||{})[m]||[]).some(Boolean))};
+const tl=o=>{const v=o?(o[lang]||o.ar):"";return typeof v==="string"&&(v.startsWith("مراجعة")||v.startsWith("Review"))&&typeof prog!=="undefined"&&prog&&prog.place&&newHere(cityKey())?v.replace(/^مراجعة/,"تمهيد").replace(/^Review/,"Warm-up"):v};
 function openMini(m,i){const lv=MINI[m][i],c=t();show("mini");
   $("miniTitle").textContent=wName(m)[0]+" · "+tl(lv.t);$("miniCrumb").textContent=t().level(num(i+1))+" / "+num(MINI[m].length);
   $("miniBack").textContent=inDay(m,i)?L2("→ اليوم","← Today"):c.miniBack;$("miniBack").onclick=()=>{if(hoc){hocExit();return}utest=null;if(inDay(m,i))homeCourse=null;show("home");renderHome()};
@@ -5688,14 +5996,20 @@ function renderPlan(){
 }
 $("ctBoxGo").onclick=()=>{show("home");renderHome();ctStart()};
 let pickedAge=0;
-function renderAges(){$("ageGrid").innerHTML=[5,6,7,8,9,10,11,12,13,14,15].map(a=>'<button type="button" class="age" data-a="'+a+'" aria-pressed="'+(a===pickedAge)+'">'+num(a)+(a===15?"+":"")+'</button>').join("");
-  $("ageGrid").querySelectorAll(".age").forEach(b=>b.onclick=()=>{pickedAge=+b.dataset.a;$("errAge").textContent="";renderAges();$("ageGrid").querySelector('[data-a="'+pickedAge+'"]').focus()})}
+let pickedCity="";
+function renderAges(){$("ageGrid").innerHTML=[5,6,7,8,9,10,11,12,13,14,15,OLD_AGE].map(a=>'<button type="button" class="age" data-a="'+a+'" aria-pressed="'+(a===pickedAge)+'"'+(a===OLD_AGE?' aria-label="'+esc(L2("أكبر من ١٥","Over 15"))+'"':"")+'>'+(a===OLD_AGE?num(15)+"+":num(a))+'</button>').join("");
+  $("ageGrid").querySelectorAll(".age").forEach(b=>b.onclick=()=>{pickedAge=+b.dataset.a;$("errAge").textContent="";renderAges();$("ageGrid").querySelector('[data-a="'+pickedAge+'"]').focus()});
+  // older than 15: they pick the city to start in
+  const cp=$("cityPick");cp.hidden=pickedAge!==OLD_AGE;
+  if(!cp.hidden)cp.innerHTML='<legend class="oblabel">'+esc(L2("تحب تبدأ من أنهي مدينة؟","Which town do you want to start in?"))+'</legend><div class="cpGrid">'+["j","t","s"].map(c=>'<button type="button" class="cpB" data-c="'+c+'" aria-pressed="'+(c===pickedCity)+'"><span aria-hidden="true">'+CITY_ICON[c]+'</span><b>'+esc(t().cityName[c])+'</b><small>'+esc(L2({j:"بلوكات وأردوينو وذكاء اصطناعي",t:"مشاريع أكبر وأردوينو أصعب",s:"بايثون وكود حقيقي"}[c],{j:"Blocks, Arduino and AI",t:"Bigger projects, harder Arduino",s:"Python and real code"}[c]))+'</small></button>').join("")+'</div>';
+  cp.querySelectorAll(".cpB").forEach(b=>b.onclick=()=>{pickedCity=b.dataset.c;$("errAge").textContent="";renderAges()})}
 $("suName").addEventListener("input",()=>{$("errName").textContent=""});
 $("suForm").addEventListener("submit",e=>{e.preventDefault();const nm=$("suName").value.trim().slice(0,28);let bad=false;
   if(!nm){$("errName").textContent=t().errName;bad=true}
   if(!pickedAge){$("errAge").textContent=t().errAge;bad=true}
+  else if(pickedAge===OLD_AGE&&!pickedCity){$("errAge").textContent=L2("اختار المدينة اللي تبدأ منها","Pick the town to start in");bad=true}
   if(bad){(!nm?$("suName"):$("ageGrid").querySelector(".age")).focus();return}
-  prog.name=nm;prog.age=pickedAge;prog.track=trackForAge(pickedAge);ensurePlace(false);saveProg();applyText();show("home");renderHome();window.scrollTo(0,0)});   // straight to day 1 (28 Nov 2026): the plan screen's button was under the fold
+  prog.name=nm;prog.age=pickedAge;if(pickedAge===OLD_AGE)prog.pickCity=pickedCity;else delete prog.pickCity;prog.track=trackForAge(pickedAge);delete prog.place;ensurePlace(false);saveProg();applyText();show("home");renderHome();window.scrollTo(0,0)});   // straight to day 1 (28 Nov 2026): the plan screen's button was under the fold
 $("planGo").onclick=()=>{$("placeRes").hidden=true;show("home");renderHome()};
 $("sGames").onclick=()=>{prog.side="games";saveProg();renderHome()};
 $("sRobo").onclick=()=>{prog.side="robo";saveProg();renderHome()};
@@ -7916,7 +8230,7 @@ const SK_BLOCKS={
  sc_instrument:{cat:"mu",en:"set instrument to (1 Piano)",arb:"خلّي الآلة (1 بيانو)",ar:"بيختار الآلة اللي النوتات هتتعزف بيها: بيانو، جيتار، فلوت، أو صندوق موسيقى.",me:"Picks the instrument the notes play on: piano, guitar, flute or music box."},
  sc_key:{cat:"ev",hat:1,en:"when (space) key pressed",arb:"لما تدوس على زرار (المسافة)",ar:"بلوك بداية: البلوكات اللي تحته بتشتغل لما تدوس الزرار ده في الكيبورد. كل زرار ممكن يبقى له برنامج لوحده.",me:"A start block: the blocks under it run when you press that key. Each key can have its own script."},
  sc_if:{cat:"co",c:1,en:"if < > then",arb:"لو < > يبقى",ar:"بيسأل سؤال جوه الشكل السداسي. لو الإجابة «أيوه» يشغّل البلوكات اللي جواه، ولو «لأ» يعدّيها. بنحطه جوه forever عشان يفضل يسأل على طول.",me:"Asks the question in the hexagon slot. If the answer is yes, the blocks inside run; if no, they are skipped. Put it inside forever so it keeps asking."},
- sc_touching:{cat:"se",out:"Boolean",en:"touching (edge)?",arb:"لامس (الحافة)؟",ar:"سؤال إجابته أيوه أو لأ: هل روبو لامس الحافة، أو الماوس، أو حاجة تانية؟ شكله سداسي، وبيتحط جوه if.",me:"A yes/no question: is Robo touching the edge, the mouse, or something else? It's a hexagon and goes inside if."},
+ sc_touching:{cat:"se",out:"Boolean",en:"touching (edge)?",arb:"لامس (الحافة)؟",ar:"سؤال إجابته نعم أو لا: هل تلمس الشخصية الحافة، أو الماوس، أو شخصية أخرى، أو شيئًا في المشهد؟ شكله سداسي، ويوضع داخل if.",me:"A yes/no question: is this character touching the edge, the mouse, another character, or something in the scene? It's a hexagon and goes inside if."},
  sc_keyp:{cat:"se",out:"Boolean",en:"key (space) pressed?",arb:"زرار (المسافة) مدسوس؟",ar:"سؤال: هل الزرار ده مدسوس دلوقتي؟ مع forever و if بيعمل حركة ناعمة طول ما انت ضاغط.",me:"A question: is this key being held right now? With forever and if it gives smooth movement while you hold it."},
  sc_change_x:{cat:"mo",en:"change x by (10)",arb:"غيّر x بمقدار (10)",ar:"روبو يتحرك يمين أو شمال من غير ما يلف: رقم موجب يمين، وسالب شمال.",me:"Robo moves right or left without turning: positive goes right, negative goes left."},
  sc_change_y:{cat:"mo",en:"change y by (10)",arb:"غيّر y بمقدار (10)",ar:"روبو يتحرك فوق أو تحت: رقم موجب لفوق، وسالب لتحت.",me:"Robo moves up or down: positive goes up, negative goes down."},
@@ -8350,7 +8664,10 @@ const SND_DD=()=>({type:"field_dropdown",name:"S",options:()=>{const L=SND_ALL.m
    sc_drum:[{type:"field_dropdown",name:"D",options:[["(1) Snare Drum","1"],["(2) Bass Drum","2"],["(3) Side Stick","3"],["(4) Crash Cymbal","4"]]},inp("B","Number")],
    sc_note:[inp("N","Number"),inp("B","Number")],sc_instrument:[{type:"field_dropdown",name:"I",options:[["(1) Piano","1"],["(4) Guitar","4"],["(12) Flute","12"],["(17) Music Box","17"]]}],
    sc_key:[dd("K",["space","a","b","d","1","2","left arrow","right arrow","up arrow","down arrow"])],
-   sc_if:[inp("COND","Boolean")],sc_until:[inp("COND","Boolean")],sc_touching:[dd("T",["edge","mouse-pointer","Heart","Apple","Car","Gem"])],sc_keyp:[dd("K",["space","a","b","d","1","2","left arrow","right arrow","up arrow","down arrow"])],
+   sc_if:[inp("COND","Boolean")],sc_until:[inp("COND","Boolean")],sc_touching:[{type:"field_dropdown",name:"T",options:()=>{const O=[["edge","edge"],["mouse-pointer","mouse-pointer"]],seen=new Set(["edge","mouse-pointer"]),add=(l,v)=>{if(!seen.has(v)){seen.add(v);O.push([l,v])}};
+     // the characters first (Scratch's «touching (Cat)»; all of them, so a hidden sprite's script keeps its choice), then the scene's things
+     try{if(actors.length>1)actors.forEach(a=>{add(a.id==="robo"?(lang==="ar"?"روبو":"Robo"):Array.isArray(a.name)?a.name[lang==="ar"?0:1]:String(a.name||a.emoji||a.id),a.id)})}catch(e){}
+     ["Heart","Apple","Car","Gem"].forEach(k=>add(k,k));try{((SKL()[L]||{}).scene?.items||[]).forEach(it=>it.kind&&add(it.kind,it.kind))}catch(e){}return O}}],sc_keyp:[dd("K",["space","a","b","d","1","2","left arrow","right arrow","up arrow","down arrow"])],
    sc_change_x:[inp("N","Number")],sc_change_y:[inp("N","Number")],sc_goto_mouse:[dd("P",["mouse-pointer"])],sc_point_mouse:[dd("P",["mouse-pointer"])],sc_setx:[inp("X","Number")],
    sc_setvar:[VAR_DD(),inp("N")],sc_changevar:[VAR_DD(),inp("N","Number")],sc_var:[VAR_DD()],sc_eq:[inp("A"),inp("B")],sc_or:[inp("A","Boolean"),inp("B","Boolean")],
    sc_waituntil:[inp("COND","Boolean")],sc_ask:[inp("T")],sc_join:[inp("A"),inp("B")],sc_add:[inp("A","Number"),inp("B","Number")],sc_sub:[inp("A","Number"),inp("B","Number")],sc_div:[inp("A","Number"),inp("B","Number")],sc_mod:[inp("A","Number"),inp("B","Number")],sc_round:[inp("A","Number")],sc_letter:[inp("A","Number"),inp("B")],sc_len:[inp("A")],
@@ -10706,7 +11023,14 @@ function skLayerMove(how,n){const me=sk.cur||sk,L=[sk].concat(sk.actors||[]);if(
   ord.splice(j,0,me);ord.forEach((o,k)=>skLive(o).z=k);sk.layered=(sk.layered||0)+1}
 function skTouch(t){const r=44*sk.size/100;if(t==="edge")return Math.abs(sk.x)>=EDGE.x-1||Math.abs(sk.y)>=EDGE.y-1;
   if(t==="mouse-pointer")return !!skMouse&&Math.hypot(skMouse.x-sk.x,skMouse.y-sk.y)<r;
+  if(t==="robo"||(sk.actors||[]).some(a=>a.id===t))return skTouchSprite(t);
   return skTouchingItems(t).length>0}
+// touching another character (or any of its clones): both shown, and closer than their two sizes together
+function skTouchSprite(id){if(sk.hidden)return false;const me=sk.cur||null,r=44*sk.size/100;
+  const main=id==="robo"?(sk.cur?sk.mainSpr:null):(sk.actors||[]).find(a=>a.id===id);
+  const L=[];if(id==="robo"){if(sk.cur)L.push(sk.mainSpr)}else if(main&&me!==main)L.push(main);
+  (sk.clones||[]).forEach(cl=>{if(cl.parent===id&&cl!==me)L.push(cl)});
+  return L.some(o=>o&&!o.hidden&&Math.hypot(o.x-sk.x,o.y-sk.y)<(r+44*(o.size||100)/100)*.8)}
 function skBool(b,name){return skBoolBlk(b.getInputTargetBlock(name))}
 function skBoolBlk(t){if(!t)return false;
   if(t.type==="sc_touching"){const k=t.getFieldValue("T"),v=skTouch(k);if(v&&k!=="edge"&&k!=="mouse-pointer"){sk.sensed[k]=(sk.sensed[k]||0)+1;skTouchingItems(k).forEach(it=>it.sensedNow=true)}return v}
