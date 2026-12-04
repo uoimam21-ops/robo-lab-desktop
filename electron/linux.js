@@ -120,9 +120,32 @@ async function pyNeeds(code, onOut) {
   return null;
 }
 
+// ROS 2 Jazzy (robotics book Part 10, 4 Dec 2026): installed into RoboLinux the first time a «🤖 ROS 2 الحقيقي» example runs
+// (~700 MB from packages.ros.org), then every run sources /opt/ros/jazzy. turtlesim opens a window when Windows has WSLg.
+const ROS_SETUP = '/opt/ros/jazzy/setup.bash';
+const ROS_INSTALL = [
+  'export DEBIAN_FRONTEND=noninteractive',
+  'apt-get update -q && apt-get install -y -q curl gnupg lsb-release software-properties-common',
+  'add-apt-repository -y universe',
+  'curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg',
+  'echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu noble main" > /etc/apt/sources.list.d/ros2.list',
+  'apt-get update -q && apt-get install -y -q ros-jazzy-ros-base ros-jazzy-turtlesim ros-jazzy-rosbag2-storage-mcap python3-numpy',
+].join(' && ');
+async function rosReady(onOut) {
+  const has = await (WIN ? sh('wsl.exe', ['-d', DISTRO, '--', 'test', '-f', ROS_SETUP]) : sh('test', ['-f', ROS_SETUP]));
+  if (has.code === 0) return null;
+  if (!WIN) return 'ROS 2 Jazzy مش متثبّت على الجهاز ده: ثبّته من docs.ros.org (Ubuntu 24.04)، وبعدين جرّب تاني.';
+  onOut('⏳ أول مرة: بنثبّت ROS 2 Jazzy في RoboLinux (حوالي 700 ميجا، مرة واحدة بس، ممكن ياخد 10–20 دقيقة)…\n', true);
+  const r = await sh('wsl.exe', ['-d', DISTRO, '-u', 'root', '--', 'bash', '-c', ROS_INSTALL], { timeout: 60 * 60000 });
+  if (r.code !== 0) return 'مقدرناش نثبّت ROS 2: ' + (r.err || r.out).trim().split('\n').slice(-2).join(' ');
+  onOut('✓ ROS 2 اتثبّت\n', true);
+  return null;
+}
+
 let RUNNING = null;
 async function run({ lang, code }, onOut) {
-  if (lang !== 'c' && lang !== 'java' && lang !== 'bash') { const bad = await pyNeeds(code, onOut); if (bad) return { ok: false, msg: bad }; }
+  if (lang === 'ros') { const bad = await rosReady(onOut); if (bad) return { ok: false, msg: bad }; }
+  else if (lang !== 'c' && lang !== 'java' && lang !== 'bash') { const bad = await pyNeeds(code, onOut); if (bad) return { ok: false, msg: bad }; }
   return new Promise((resolve) => {
     const b64 = Buffer.from(String(code || ''), 'utf8').toString('base64');
     let file, build;
@@ -136,6 +159,9 @@ async function run({ lang, code }, onOut) {
       file = 'main.sh';
       const tools = /\b(ruff|radon|mypy)\b/.test(String(code)) ? 'export PATH="$HOME/.local/bin:$PATH"; command -v ruff >/dev/null && command -v radon >/dev/null && command -v mypy >/dev/null || pip3 install -q --user --break-system-packages ruff radon mypy >&2; ' : '';
       build = tools + 'export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=Sara GIT_AUTHOR_EMAIL=sara@academy.test GIT_COMMITTER_NAME=Sara GIT_COMMITTER_EMAIL=sara@academy.test GIT_AUTHOR_DATE="1794470400 +0200" GIT_COMMITTER_DATE="1794470400 +0200"; bash main.sh';
+    } else if (lang === 'ros') {
+      // a real ROS 2 run: no screen (WSL without WSLg) → turtlesim draws off-screen; leftovers are stopped at the end
+      file = 'main.py'; build = 'source ' + ROS_SETUP + '; python3 -u main.py; rc2=$?; pkill -f turtlesim_node 2>/dev/null; (exit $rc2)';
     } else {
       file = 'main.py'; build = 'python3 -u main.py';   // libraries a lesson imports are installed before (pyNeeds)
     }
@@ -143,7 +169,8 @@ async function run({ lang, code }, onOut) {
     const [cmd, args] = WIN ? ['wsl.exe', ['-d', DISTRO, '--', 'bash', '-s']] : ['bash', ['-s']];
     let p; try { p = spawn(cmd, args, { windowsHide: true, env: (() => { const e = Object.assign({}, process.env); delete e.JAVA_TOOL_OPTIONS; return e; })() }); } catch (e) { return resolve({ ok: false, msg: String(e) }); }
     RUNNING = p;
-    const t = setTimeout(() => { try { p.kill(); } catch (_) {} onOut('\n⏹ وقّفناه بعد 30 ثانية\n', true); }, 30000);
+    const LIMIT = lang === 'ros' ? 240 : 30;   // the ROS experiments drive turtlesim for a minute or two
+    const t = setTimeout(() => { try { p.kill(); } catch (_) {} onOut('\n⏹ وقّفناه بعد ' + LIMIT + ' ثانية\n', true); }, LIMIT * 1000);
     p.stdout.on('data', (d) => onOut(d.toString('utf8'), false));
     p.stderr.on('data', (d) => onOut(d.toString('utf8'), true));
     p.on('close', async (code2) => {
@@ -163,7 +190,7 @@ async function run({ lang, code }, onOut) {
 function setupIpc() {
   ipcMain.handle('robo:linux-status', () => status());
   ipcMain.handle('robo:linux-setup', (e) => setup((s) => { try { e.sender.send('robo:linux-log', s); } catch (_) {} }));
-  ipcMain.handle('robo:linux-run', (e, opts) => run({ lang: opts && ['c', 'java', 'bash'].includes(opts.lang) ? opts.lang : 'python', code: opts && opts.code }, (s, err) => { try { e.sender.send('robo:linux-out', { s, err }); } catch (_) {} }));
+  ipcMain.handle('robo:linux-run', (e, opts) => run({ lang: opts && ['c', 'java', 'bash', 'ros'].includes(opts.lang) ? opts.lang : 'python', code: opts && opts.code }, (s, err) => { try { e.sender.send('robo:linux-out', { s, err }); } catch (_) {} }));
   ipcMain.handle('robo:linux-stop', () => { if (RUNNING) { try { RUNNING.kill(); } catch (_) {} } return true; });
 }
 
