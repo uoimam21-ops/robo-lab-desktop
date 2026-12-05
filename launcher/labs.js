@@ -11,6 +11,7 @@ window.ROBO_LABS = [
   ['/lab/ai.html', 'v2/ai', 'مختبر الذكاء الاصطناعي', 'درّب الكمبيوتر ليفرّق بين الرسومات والصور والجمل، واصنع روبوت محادثة.', '#7A2FE0', 'AI Lab', 'Teach the computer to tell drawings, pictures and sentences apart, and make a chatbot.'],
   ['/lab/circuits.html', 'v2/circuits', 'روبو سيركتس', 'بطاريات ومصابيح ومقاومات ومكثفات وترانزستور. شاهد التيار وهو يسري.', '#C2410C', 'Robo Circuits', 'Batteries, bulbs, resistors, capacitors and transistors. Watch the current flow.'],
   ['/lab/arduino.html', 'v2/maker', 'روبو ميكر', 'الأردوينو والروبوتات: وصّل وبرمج بالبلوكات أو بالكود.', '#0B8A60', 'Robo Maker', 'Arduino and robots: wire them and program with blocks or code.'],
+  ['/lab/controller.html', 'v2/controller', 'روبو كنترولر', 'تحكّم في الأردوينو من الموبايل بالبلوتوث: عربية، جيم باد، لمبة، ألوان، ترمينال، وأوامر بالصوت.', '#5B3DF5', 'Robo Controller', 'Drive your Arduino from the phone over Bluetooth: a car, a gamepad, a lamp, colours, a terminal and voice commands.'],
   ['/lab/3d.html', 'v2/cad', 'روبو كاد', 'صمّم أشكالًا ثلاثية الأبعاد بالمليمتر، وصدّر ملف STL للطباعة.', '#1E5BD8', 'Robo CAD', 'Design 3D shapes in millimetres and export an STL file to print.'],
   ['/lab/web.html', 'v2/web', 'روبو ويب', 'صمّم مواقع بـ HTML و CSS و JavaScript.', '#1A8A34', 'Robo Web', 'Build websites with HTML, CSS and JavaScript.'],
   ['/lab/python.html', 'v2/python', 'روبو بايثون', 'اكتب كود Python واصنع برامج وألعابًا.', '#2557C9', 'Robo Python', 'Write Python code and make programs and games.'],
