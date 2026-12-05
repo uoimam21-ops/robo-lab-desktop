@@ -20,6 +20,7 @@ import java.util.Map;
 
 public class MainActivity extends BridgeActivity {
     private OtaUpdater ota;
+    private RoboBT bt;   // Robo Controller: classic Bluetooth to the Arduino (RoboBT.java)
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -66,6 +67,8 @@ public class MainActivity extends BridgeActivity {
 
         ota.checkLater();
         bridge.getWebView().addJavascriptInterface(new RoboInput(), "RoboInput");
+        bt = new RoboBT(this, bridge.getWebView());
+        bridge.getWebView().addJavascriptInterface(bt, "RoboBT");
 
         // Saving files (Youssef, 20 Nov 2026): the WebView ignores <a download> links to files the page made, so Robo Montage's
         // video and every lab's «save» did nothing. robo_save.js catches them before each page's own code runs, and RoboSave
@@ -97,5 +100,23 @@ public class MainActivity extends BridgeActivity {
                 Toast.makeText(MainActivity.this, "اضغط «رجوع» مرة أخرى للخروج", Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(code, perms, res);
+        if (bt != null) bt.onPermission(code, res);
+    }
+
+    @Override
+    protected void onActivityResult(int code, int res, Intent data) {
+        super.onActivityResult(code, res, data);
+        if (bt != null) bt.onResult(code, res, data);
+    }
+
+    @Override
+    public void onDestroy() {
+        if (bt != null) bt.hangUp();
+        super.onDestroy();
     }
 }
