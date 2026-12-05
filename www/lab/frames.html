@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>روبو فريمز: الإطارات والدوران والدراع بإيدك | Robo Egypt</title>
+<meta name="description" content="روبو فريمز: معمل تفاعلي لرياضيات الحركة. حرّك وضع الروبوت في 2D، ولف طيارة بزوايا Euler وشوف الـ gimbal lock، وجرّب الـ quaternion، وابني سلسلة إطارات map ← odom ← base_link ← camera، وحرّك دراع بمفصلين بالـ inverse kinematics.">
+<link rel="canonical" href="https://roboegypt.com/lab/frames">
+<meta name="theme-color" content="#0F1426">
+<link rel="icon" type="image/svg+xml" href="/assets/labs/frames-logo.svg">
+<script src="/site-bar.js" defer></script>
+  <script type="module" crossorigin src="/assets/frames-Bi-ntg0w.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/OrbitControls-bvEIIdDm.js">
+  <link rel="stylesheet" crossorigin href="/assets/frames-eOyiqBKW.css">
+  <link rel="stylesheet" crossorigin href="/assets/lab-C-WoyC6T.css">
+</head>
+<body class="frBody">
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Robo Egypt — الرئيسية"><img src="/assets/logo-header.png" alt="Robo Egypt" width="742" height="160"></a>
+    <nav class="crumbs" aria-label="مسار الصفحة"><a href="/lab/">روبو لاب</a><span aria-hidden="true">‹</span><b dir="ltr">Robo Frames</b></nav>
+    <a class="btn ghost small" href="/learn/robotics/11">الجزء 11: رياضيات الحركة</a>
+  </div>
+</header>
+
+<main class="fr" id="fr">
+  <nav class="frBar" aria-label="المعامل">
+    <span class="frBrand"><img src="/assets/labs/frames-logo.svg" alt="" width="34" height="34"><b dir="ltr">Robo Frames</b></span>
+    <div class="frTabs" role="tablist">
+      <button role="tab" data-m="2d">📍 إطارين في 2D</button>
+      <button role="tab" data-m="euler">✈️ زوايا Euler</button>
+      <button role="tab" data-m="quat">🌀 Quaternion</button>
+      <button role="tab" data-m="chain">🔗 سلسلة إطارات</button>
+      <button role="tab" data-m="arm">🦾 الدراع</button>
+    </div>
+  </nav>
+  <div class="frGrid">
+    <section class="frView" aria-label="العرض">
+      <canvas id="cv2" class="vc"></canvas>
+      <div id="three" class="vc" hidden></div>
+      <div class="hint" id="hint"></div>
+      <div class="warn" id="warn" hidden></div>
+    </section>
+    <aside class="frSide" aria-label="التحكم">
+      <h2 id="mTitle"></h2>
+      <p class="mNote" id="mNote"></p>
+      <div id="ctl"></div>
+      <div class="readout" id="out" dir="ltr"></div>
+      <a class="lessonLink" id="lesson" href="/learn/robotics/11">📖 الدرس</a>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

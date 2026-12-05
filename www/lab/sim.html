@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>روبو سيم: محاكي روبوتات بـ ROS 2 أونلاين | Robo Egypt</title>
+<meta name="description" content="روبو سيم: محاكي روبوتات في المتصفح وجواه ROS 2 (rclpy): LiDAR و IMU و odometry و TF، وتيرمنال ros2، و RViz و rqt_graph و rqt_plot، وعرض 2D و 3D، ومحرر عوالم. من غير تسطيب.">
+<link rel="canonical" href="https://roboegypt.com/lab/sim">
+<meta name="theme-color" content="#0F1426">
+<link rel="icon" type="image/svg+xml" href="/assets/labs/sim-logo.svg">
+<script src="/site-bar.js" defer></script>
+  <script type="module" crossorigin src="/assets/sim-BYsoncMh.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/OrbitControls-bvEIIdDm.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-3AuamFDQ.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-B5iul0fB.js">
+  <link rel="modulepreload" crossorigin href="/assets/py-editor-xJd9gkNH.js">
+  <link rel="stylesheet" crossorigin href="/assets/sim-a42mFqzX.css">
+  <link rel="stylesheet" crossorigin href="/assets/lab-C-WoyC6T.css">
+</head>
+<body class="simBody">
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Robo Egypt — الرئيسية"><img src="/assets/logo-header.png" alt="Robo Egypt" width="742" height="160"></a>
+    <nav class="crumbs" aria-label="مسار الصفحة"><a href="/lab/">روبو لاب</a><span aria-hidden="true">‹</span><b dir="ltr">Robo Sim</b></nav>
+    <a class="btn ghost small" href="/learn/robotics">رحلة مهندس الروبوتات</a>
+  </div>
+</header>
+
+<main class="sim" id="sim">
+  <section class="simBar" aria-label="أدوات المحاكي">
+    <span class="simBrand"><img src="/assets/labs/sim-logo.svg" alt="" width="34" height="34"><b dir="ltr">Robo Sim</b></span>
+    <button class="btn run" id="runBtn" disabled title="شغّل العالم والـ nodes (Ctrl + Enter)">▶ <span>شغّل</span></button>
+    <button class="btn stop" id="stopBtn" disabled>■ <span>إيقاف</span></button>
+    <button class="sb" id="pauseBtn" disabled title="وقّف الوقت (pause)">⏸</button>
+    <button class="sb" id="stepBtn" disabled title="خطوة 0.1 ثانية">⏭</button>
+    <label class="sl" title="Real-time factor: سرعة الوقت المتحاكي">RTF <select id="rtf"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>5</option></select></label>
+    <span class="sep"></span>
+    <label class="sl">🌍 <select id="worldSel"></select></label>
+    <label class="sl">🤖 <select id="robotSel"><option value="burger">Burger (LDS 3.5 م)</option><option value="fast">Fast (LiDAR 8 م)</option><option value="mecanum">Mecanum (4 عجل، يمشي جنب)</option></select></label>
+    <button class="sb exBtn" id="exBtn" title="أمثلة جاهزة">📚 أمثلة جاهزة</button>
+    <span class="grow"></span>
+    <span class="clock" id="clock" dir="ltr">t = 0.00 s</span>
+    <span class="stat" id="status">بيحمّل بايثون و ROS…</span>
+  </section>
+
+  <div class="sgrid">
+    <section class="spane code" aria-label="الكود">
+      <div class="ftabs" id="ftabs" dir="ltr"></div>
+      <div id="editor" class="editor" dir="ltr"></div>
+    </section>
+
+    <section class="spane view" aria-label="العرض">
+      <div class="vtabs" role="tablist">
+        <button role="tab" data-v="world" aria-selected="true">🌍 العالم</button>
+        <button role="tab" data-v="rviz">🧭 RViz</button>
+        <button role="tab" data-v="graph">🕸 rqt_graph</button>
+        <button role="tab" data-v="plot">📈 rqt_plot</button>
+        <span class="grow"></span>
+        <span class="vopt" id="optWorld"><button class="sb" id="dimBtn" title="2D / 3D">3D</button><button class="sb" id="editBtn" title="عدّل العالم">✏️ عدّل</button></span>
+      </div>
+      <div class="vbody" id="vbody" tabindex="0">
+        <canvas id="cvWorld" class="vc"></canvas>
+        <div id="three" class="vc" hidden></div>
+        <canvas id="cvRviz" class="vc" hidden></canvas>
+        <div id="graphBox" class="vc graph" hidden></div>
+        <div id="plotBox" class="vc plot" hidden><form id="plotForm" dir="ltr"><input id="plotIn" placeholder="/odom/twist/twist/linear/x" list="plotList"><datalist id="plotList"></datalist><button class="sb">＋</button></form><canvas id="cvPlot"></canvas></div>
+        <div class="hud" id="hud" dir="ltr"></div>
+        <div class="rvizOpts" id="rvizOpts" hidden dir="ltr"></div>
+        <div class="edTools" id="edTools" hidden></div>
+        <div class="teleop" id="teleop" title="حرّك الروبوت (بيبعت /cmd_vel زي teleop_twist_keyboard). الكيبورد: W A S D X">
+          <button data-k="w">▲</button><button data-k="a">◀</button><button data-k="s">■</button><button data-k="d">▶</button><button data-k="x">▼</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="spane bottom" aria-label="التيرمنال">
+      <div class="btabs" role="tablist">
+        <button role="tab" data-b="term" aria-selected="true">⌨️ تيرمنال ros2</button>
+        <button role="tab" data-b="out">🖥 الـ output</button>
+        <span class="grow"></span>
+        <button class="sb" id="clrBtn" title="امسح">🧹</button>
+      </div>
+      <div class="bbody">
+        <div id="termBox" class="term" dir="ltr"><pre id="termOut"></pre><form id="termForm"><span>$</span><input id="termIn" autocomplete="off" spellcheck="false" placeholder="ros2 topic list"></form></div>
+        <pre id="out" class="term" dir="ltr" hidden></pre>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog class="exDlg" id="exDlg">
+  <div class="exHead"><h2>📚 أمثلة جاهزة</h2><span class="grow"></span><button class="sb" id="exClose" aria-label="اقفل">✕</button></div>
+  <p class="exNote">كل مثال = ملفات بايثون (كل ملف برنامج ROS 2) وعالم. دوس على مثال، وبعدين ▶ شغّل. الكود بتاعك اللي في المحرر هيتبدّل.</p>
+  <div class="exGrid" id="exGrid"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
