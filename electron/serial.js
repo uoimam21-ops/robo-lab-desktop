@@ -3,6 +3,8 @@
 // ports; Electron shows nothing unless the app answers «select-serial-port», so the child gets a small list here.
 const { session, dialog, BrowserWindow } = require('electron');
 
+const VID = { '2341': 'أردوينو', '2a03': 'أردوينو', '1a86': 'CH340 (أردوينو صيني)', '0403': 'FTDI', '10c4': 'CP210x (ESP32)', '303a': 'ESP32' };
+
 function setup() {
   const s = session.defaultSession;
   s.on('select-serial-port', (event, ports, wc, callback) => {
@@ -14,10 +16,17 @@ function setup() {
         .finally(() => callback(''));
       return;
     }
-    const names = ports.map((p) => (p.displayName || p.portName || 'COM') + (p.portName && p.displayName ? '  (' + p.portName + ')' : ''));
-    dialog.showMessageBox(win, { type: 'question', title: 'روبو كنترولر', message: 'اختار الأردوينو', detail: 'الـ HC-05 بيظهر باسم «Standard Serial over Bluetooth link».',
-      buttons: [...names, 'إلغاء'], cancelId: names.length, noLink: true })
-      .then((r) => callback(r.response < ports.length ? ports[r.response].portId : ''))
+    // which one is the Arduino? (Youssef, 6 Dec 2026): the USB cable ones first, with the chip behind them; Bluetooth after
+    const list = ports.map((p) => {
+      const vid = (p.vendorId || '').toLowerCase().replace(/^0x/, ''), nm = (p.displayName || '') + ' ' + (p.portName || '');
+      const usb = !!vid, bt = !usb && /bluetooth|rfcomm/i.test(nm), chip = VID[vid] || '';
+      const name = (usb ? '🔌 USB' + (chip ? ' · ' + chip : '') : bt ? '📶 بلوتوث' : 'مش USB') + ' — ' + (p.portName || p.displayName || 'COM');
+      return { p, rank: usb ? (chip ? 0 : 1) : bt ? 2 : 3, name };
+    }).sort((a, b) => a.rank - b.rank);
+    const names = list.map((x) => x.name);
+    dialog.showMessageBox(win, { type: 'question', title: 'روبو كنترولر', message: 'اختار الأردوينو', detail: '🔌 = كابل USB (غالبًا الأردوينو). والـ HC-05 بيظهر 📶 بلوتوث.',
+      buttons: [...names, 'إلغاء'], cancelId: names.length, defaultId: 0, noLink: true })
+      .then((r) => callback(r.response < list.length ? list[r.response].p.portId : ''))
       .catch(() => callback(''));
   });
   s.setDevicePermissionHandler((d) => d.deviceType === 'serial');

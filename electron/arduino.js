@@ -55,7 +55,9 @@ function cli(args, onLine, ms, cfg) {
     const p = spawn(exe, [...args, '--config-file', cfg || configPath()], { windowsHide: true });
     let out = '', done = false;
     const end = (r) => { if (done) return; done = true; clearTimeout(t); resolve(r); };
-    const t = ms ? setTimeout(() => { try { p.kill('SIGKILL'); } catch (_) {} end({ code: -2, out: out + '\n[timeout]', timeout: true }); }, ms) : null;
+    // Windows: kill the whole tree, or the serial-discovery / avrdude child keeps the port and every later try hangs until the app restarts
+    const kill = () => { try { if (process.platform === 'win32') spawn('taskkill', ['/pid', String(p.pid), '/T', '/F'], { windowsHide: true }); else p.kill('SIGKILL'); } catch (_) {} };
+    const t = ms ? setTimeout(() => { kill(); end({ code: -2, out: out + '\n[timeout]', timeout: true }); }, ms) : null;
     const feed = (d) => { const s = d.toString(); out += s; if (onLine) s.split(/\r?\n/).filter(Boolean).forEach(onLine); };
     p.stdout.on('data', feed); p.stderr.on('data', feed);
     p.on('error', (e) => end({ code: -1, out: String(e) }));
@@ -64,7 +66,9 @@ function cli(args, onLine, ms, cfg) {
 }
 
 async function ports() {
-  const r = await cli(['board', 'list', '--format', 'json']);
+  // a Bluetooth COM port (a paired phone or HC-05) can keep «board list» waiting for ever: give up after 15 s (Youssef, 6 Dec 2026)
+  const r = await cli(['board', 'list', '--discovery-timeout', '2s', '--format', 'json'], null, 15e3);
+  if (r.timeout) return { ok: false, stuck: true, ports: [] };
   let list = [];
   try { const j = JSON.parse(r.out); list = Array.isArray(j) ? j : j.detected_ports || []; } catch (_) { return { ok: false, ports: [] }; }
   return {
@@ -74,6 +78,7 @@ async function ports() {
       label: x.port.label || x.port.address,
       board: (x.matching_boards && x.matching_boards[0] && x.matching_boards[0].name) || '',
       usb: (x.port.properties && (x.port.properties.vid || '') + ':' + (x.port.properties.pid || '')) || '',
+      kind: x.port.protocol_label || '',   // «Serial Port (USB)» for a cable
     })),
   };
 }
