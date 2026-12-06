@@ -19,15 +19,15 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <script src="/site-bar.js" defer></script>
   <script src="/spot.js" defer></script>
-  <script type="module" crossorigin src="/assets/montage-B-3KOkG3.js"></script>
+  <script type="module" crossorigin src="/assets/montage-BbNgDLck.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-D7HrI6pR.js">
   <link rel="modulepreload" crossorigin href="/assets/common-DfMtswF3.js">
-  <link rel="modulepreload" crossorigin href="/assets/gest-5RXMxEJu.js">
+  <link rel="modulepreload" crossorigin href="/assets/gest-C55zHO3v.js">
   <link rel="modulepreload" crossorigin href="/assets/fonts-BTYzBcCs.js">
   <link rel="modulepreload" crossorigin href="/assets/spot-steps-C9iX8YrD.js">
   <link rel="modulepreload" crossorigin href="/assets/kbfix-DXdTXjVo.js">
-  <link rel="stylesheet" crossorigin href="/assets/montage-BC09uvpa.css">
+  <link rel="stylesheet" crossorigin href="/assets/montage-DJpQ2Wxe.css">
   <link rel="stylesheet" crossorigin href="/assets/lab-C-WoyC6T.css">
 </head>
 <body class="mtg">
@@ -187,6 +187,13 @@
       <b>👂 اسمع تسجيلك وظبّطه، ولما يعجبك دوس «تمام»</b>
       <div class="row"><button class="btn run small" data-ra="play" id="recPlay">▶ اسمع</button><button class="btn ghost small" data-ra="undo" id="recUndo" disabled>↶ رجّع آخر تعديل</button></div>
       <div class="rgrp"><span>تظبيط</span><button class="btn ghost small" data-ra="clean">🎧 نضّف الصوت</button><button class="btn ghost small" data-ra="sil">🤫 شيل السكتات</button><button class="btn ghost small" data-ra="loud">🔊 علّي الصوت</button></div>
+      <details class="recSet" id="recSet"><summary>🎚 قوة التظبيط</summary>
+        <label><span>🔇 الضوضاء</span><input type="range" min="0" max="100" step="5" data-rs="noise"><b></b></label>
+        <label><span>🗣 وضوح الكلام</span><input type="range" min="0" max="100" step="5" data-rs="clear"><b></b></label>
+        <label><span>〰️ الهمهمة</span><input type="range" min="0" max="100" step="5" data-rs="hum"><b></b></label>
+        <label><span>🔊 علوّ الصوت</span><input type="range" min="0" max="100" step="5" data-rs="level"><b></b></label>
+        <small>حرّكها، وبعدين دوس «🎧 نضّف» أو «🔊 علّي» تاني. «↶ رجّع» يرجّع اللي قبله.</small>
+      </details>
       <div class="rgrp"><span>تأثير</span><span class="rfx" id="recFxs"></span></div>
       <div class="bar2"><i id="recBar"></i></div>
       <p class="sub" id="recEd" role="status" aria-live="polite"></p>

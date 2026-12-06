@@ -681,6 +681,8 @@ body[data-tk=b] .tkcard small{color:#b9c6ea;font-size:14px;font-weight:700}
 .msi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--bg);font-weight:700;font-size:14px;min-height:52px}
 .msi:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.msi .mic{font-size:24px}.msi small{display:block;font-weight:600;color:var(--muted);font-size:12px}
 .msi.ok{border-color:var(--mint)}.msi.sent{border-color:var(--sun)}.msi.redo{border-color:var(--berry)}.msi.now{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}.msi.lock{opacity:.5;cursor:default}
+/* academy homework from the trainer (088) */
+.msi.hw{border-color:var(--accent);border-style:dashed}.mshw{margin:6px 0 10px;padding:8px 12px;border-radius:12px;border:2px dashed var(--accent);font-weight:700}
 .msph{max-width:100%;max-height:260px;border-radius:14px;display:block;margin:6px auto}.msfb{border-radius:14px;padding:10px 12px;font-weight:700}.msfb.ok{background:color-mix(in srgb,var(--mint) 18%,var(--panel))}.msfb.redo{background:color-mix(in srgb,var(--berry) 14%,var(--panel))}.msfb.sent{background:color-mix(in srgb,var(--sun) 20%,var(--panel))}
 .bank{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.bank.hot{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 25%,transparent)}.bank h2{margin:0;font-size:20px}.bank p{margin:4px 0 0}
 .pinfo{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--bg)}.pinfo div{display:flex;gap:8px;align-items:baseline}.pinfo dt{color:var(--muted);font-weight:700;font-size:14px}.pinfo dd{margin:0;font-weight:800}
@@ -990,6 +992,12 @@ html[data-theme=dark] .trialNote{background:linear-gradient(90deg,#4A3A10,#4A204
 .pctx[hidden]{display:none}.pctx button,.pctx .pccol{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:42px;height:42px;padding:0 4px;border-radius:10px;font-size:16px;line-height:1}
 .pctx small{font-size:10px;font-weight:700;opacity:.85}.pctx button:hover,.pctx .pccol:hover{background:rgba(255,255,255,.14)}.pctx button.on{background:#FFC93C;color:#1B2350}
 .pctx button:disabled{display:none}.pctx button,.pctx .pccol{min-width:38px!important;height:40px!important}.pcsep{width:1px;background:rgba(255,255,255,.2);margin:4px 2px}
+/* the bar over a picked shape, smaller and fitting any screen (Youssef, 5 Dec 2026: «لما بحدد عناصر الأدوات اللي بتظهر فوق بيكون حجمها كبير،
+   خليها responsive»): icons only on a computer (the name shows on hover), and on a narrow screen it goes to two short rows, never cut */
+.pctx{padding:3px!important;border-radius:12px!important;width:max-content!important;right:auto!important;max-width:calc(100% - 12px)!important;flex-wrap:wrap!important;overflow:visible!important;justify-content:center}
+.pctx button,.pctx .pccol{min-width:32px!important;height:32px!important;font-size:15px!important;padding:0 3px!important;border-radius:8px!important}
+.pctx small{display:none}.pctx .pcsep{margin:3px 1px}
+@media (max-width:700px){.pctx button,.pctx .pccol{min-width:31px!important;height:34px!important;font-size:16px!important;padding:0 2px!important}.pctx .pcsep{display:none}}
 .pctxt{display:flex;align-items:center;gap:2px}.pctxt[hidden]{display:none}.pctx select{height:32px;border-radius:9px;border:0;font:700 13px inherit;max-width:130px}
 .pccol input{width:26px;height:20px;border:0;padding:0;background:none;cursor:pointer}
 .ptxedit{position:absolute;z-index:5;font:700 18px inherit;border:2px solid #5b3df5;border-radius:10px;padding:4px 8px;min-width:120px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.2)}
@@ -3567,24 +3575,31 @@ const MISSIONS={k:[
   ["💬","مشاعر الجمل","How sentences feel","اكتب 10 جمل عن يومك، وضع بجانب كل جملة 😊 أو 😞. ضع خطًّا تحت الكلمة التي حدّدت الشعور. هل توجد جملة يخطئ فيها برنامج بسيط؟ لماذا؟","Write 10 sentences about your day and mark each one 😊 or 😞. Underline the word that decided the feeling. Is there a sentence a simple program would get wrong? Why?"],
   ["🌦","صمّم محطة الطقس","Design the weather station","ارسم محطة الطقس: الأردوينو، والحساس DHT على الطرف 2، والشاشة LCD. واكتب القاعدة التي تحفظ أعلى حرارة: لو الحرارة الآن أكبر من max… إذن…","Draw the weather station: the Arduino, the DHT sensor on pin 2 and the LCD. Write the rule that keeps the highest temperature: if the temperature now is bigger than max… then…"],
   ["🎓","مشروع التخرّج: محطة الطقس","Final project: the weather station","أنهِ مشروع «محطة الطقس» في «مشاريع أردوينو»، واكتب على ورقة كيف يعمل: الحساس، والشاشة، وكيف يحفظ أعلى حرارة. صوّر الشاشة والورقة، واعرض مشروعك على أهلك.","Finish the weather station project in Arduino projects, and write on paper how it works: the sensor, the screen and how it keeps the highest temperature. Photograph the screen and the paper, and show your family."]]};
-let msub={},msubKid=null;
+let msub={},msubKid=null,mhw={};
 const msOf=n=>(msub[cityKey()]||{})[n];
+/* academy homework (Youssef, 5 Dec 2026): the trainer marks «homework: mission n» on a session in the academy app, and the bridge
+   writes it to academy_homework (migration 088). The newest one of the last 3 weeks shows here as «homework from your trainer»
+   and opens even if it isn't the next mission in order or the week hasn't passed. */
+const MHW_DAYS=21,msHw=()=>mhw[cityKey()]||0;
 const MS_GAP=6*864e5,msWait=n=>{if(n<=1)return 0;const p=msOf(n-1);if(!p)return -1;return Math.max(0,Math.ceil((Date.parse(p.created_at||0)+MS_GAP-Date.now())/864e5))};
 function loadMissions(force){if(!sb||!sbUser||!cloudKid)return;if(msubKid===cloudKid&&!force)return;msubKid=cloudKid;
+  mhw={};sb.from("academy_homework").select("city,n,set_at").eq("student_id",cloudKid).gte("set_at",new Date(Date.now()-MHW_DAYS*864e5).toISOString()).order("set_at",{ascending:false}).limit(10)
+    .then(({data,error})=>{if(error)return;(data||[]).forEach(r=>{if(!mhw[r.city])mhw[r.city]=r.n});if(data&&data.length&&view==="home")renderHome()});
   sb.from("mission_submissions").select("city,n,status,feedback,photo,note,created_at").eq("student_id",cloudKid).then(({data,error})=>{if(error)return;msub={};(data||[]).forEach(r=>{(msub[r.city]=msub[r.city]||{})[r.n]=r});if(view==="home")renderHome()})}
 function missionsHTML(){const k=cityKey(),L=MISSIONS[k];if(!L)return"";loadMissions();const en=lang==="en",done=L.filter((_,i)=>msOf(i+1)).length;
-  const now=L.findIndex((_,i)=>!msOf(i+1)),wait=now>=0?msWait(now+1):0;
+  const now=L.findIndex((_,i)=>!msOf(i+1)),wait=now>=0?msWait(now+1):0,hw=msHw();
   return '<section class="missions" aria-labelledby="msT"><h2 id="msT">🗓️ '+esc(en?"Weekly missions":"مهام الأسبوع")+' <small class="sub">· '+num(done)+' / '+num(L.length)+'</small></h2>'+
-    '<p class="sub">'+esc(en?"One mission a week, done at home away from the screen. Send a photo and your trainer answers.":"مهمة كل أسبوع تعملها في البيت بعيدًا عن الشاشة. أرسل صورة، ومدرّبك يردّ عليك.")+'</p><div class="mslist">'+
-    L.map((m,i)=>{const r=msOf(i+1),open=i===now&&wait<=0,st=r?r.status:open?"now":"lock";
-      const lab=r?(r.status==="ok"?(en?"✓ Reviewed":"✓ تمّت المراجعة"):r.status==="redo"?(en?"↺ Try again":"↺ أعِدها"):(en?"⏳ Sent":"⏳ أُرسلت")):open?(en?"This week":"هذا الأسبوع"):i===now&&wait>0?"🔒 "+(en?"in "+num(wait)+" d":"بعد "+num(wait)+" يوم"):"🔒";
+    '<p class="sub">'+esc(en?"One mission a week, done at home away from the screen. Send a photo and your trainer answers.":"مهمة كل أسبوع تعملها في البيت بعيدًا عن الشاشة. أرسل صورة، ومدرّبك يردّ عليك.")+'</p>'+(hw&&L[hw-1]?'<p class="mshw" role="status">📌 '+esc(en?"Homework from your trainer: mission "+num(hw)+" · "+L[hw-1][2]:"واجب من مدرّبك: المهمة "+num(hw)+" · "+L[hw-1][1])+(msOf(hw)?" ✓":"")+'</p>':"")+'<div class="mslist">'+
+    L.map((m,i)=>{const r=msOf(i+1),isHw=hw===i+1,open=(i===now&&wait<=0)||isHw,st=(r?r.status:open?"now":"lock")+(isHw?" hw":"");
+      const lab=isHw&&!r?(en?"📌 Homework":"📌 الواجب"):r?(r.status==="ok"?(en?"✓ Reviewed":"✓ تمّت المراجعة"):r.status==="redo"?(en?"↺ Try again":"↺ أعِدها"):(en?"⏳ Sent":"⏳ أُرسلت")):open?(en?"This week":"هذا الأسبوع"):i===now&&wait>0?"🔒 "+(en?"in "+num(wait)+" d":"بعد "+num(wait)+" يوم"):"🔒";
       return '<button class="msi '+st+'" data-mission="'+(i+1)+'"'+(open||r?'':' aria-disabled="true"')+'><span class="mic" aria-hidden="true">'+m[0]+'</span><span>'+num(i+1)+'. '+esc(en?m[2]:m[1])+'<small>'+esc(lab)+'</small></span></button>'}).join("")+'</div></section>'}
 async function shrinkPhoto(f){const url=URL.createObjectURL(f);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
   const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
   return await new Promise(res=>c.toBlob(b=>res(b),"image/jpeg",.82))}finally{URL.revokeObjectURL(url)}}
 async function missionOpen(n){const k=cityKey(),L=MISSIONS[k],m=L&&L[n-1],en=lang==="en";if(!m)return;const r=msOf(n),now=L.findIndex((_,i)=>!msOf(i+1));
-  if(!r&&now>=0&&n-1>now){toast(esc(en?"Finish the mission before this one first 🙂":"أنهِ المهمة التي قبلها أولًا 🙂"));return}
-  if(!r&&msWait(n)>0){toast(esc(en?"One mission a week: this one opens in "+num(msWait(n))+" days 🗓️":"مهمة كل أسبوع: هذه تُفتح بعد "+num(msWait(n))+" يوم 🗓️"));return}
+  const isHw=msHw()===n;
+  if(!r&&!isHw&&now>=0&&n-1>now){toast(esc(en?"Finish the mission before this one first 🙂":"أنهِ المهمة التي قبلها أولًا 🙂"));return}
+  if(!r&&!isHw&&msWait(n)>0){toast(esc(en?"One mission a week: this one opens in "+num(msWait(n))+" days 🗓️":"مهمة كل أسبوع: هذه تُفتح بعد "+num(msWait(n))+" يوم 🗓️"));return}
   const fb=r?'<div class="msfb '+r.status+'" role="status">'+esc(r.status==="ok"?(en?"✓ Your trainer says: ":"✓ مدرّبك يقول: "):r.status==="redo"?(en?"↺ Try again: ":"↺ أعِدها: "):(en?"⏳ Sent. Your trainer will answer soon.":"⏳ أُرسلت. سيردّ مدرّبك قريبًا."))+(r.feedback?esc(r.feedback):"")+'</div><img class="msph" id="msPh" alt="'+esc(en?"Your photo":"صورتك")+'" hidden>':"";
   const can=!!(sb&&sbUser&&cloudKid);
   gmOpen('<span class="robo-art" data-mood="happy" style="width:80px" aria-hidden="true"></span><h2>'+m[0]+' '+esc(en?m[2]:m[1])+'</h2><p class="sub">'+esc(en?m[4]:m[3])+'</p>'+fb+
@@ -3983,7 +3998,9 @@ function gmOpen(html,wide){const g=$("gm");$("gmCard").className="pop-card gm-ca
 /* the Explorers (5–7) don't read yet (28 Nov 2026 review: «من غير قراءة» but the cards were paragraphs): every card gets a big 🔊 and
    reads itself once when it opens, unless the sound is off */
 const gmYoung=()=>{try{return cityKey()==="k"||(prog.age||9)<=7}catch(e){return false}};
-function gmText(){const c=$("gmCard").cloneNode(true);c.querySelectorAll("button,.gmacts,.gmVoice,input,select").forEach(x=>x.remove());return c.textContent.replace(/[«»]/g,"").replace(/\s+/g," ").trim()}
+/* a card can say one sentence of its own (data-say) instead of reading itself: «رسوماتي» and «مشاريعي» read every name, date and
+   emoji in the list (Youssef, 5 Dec 2026: «رسوماتي ومشاريعي لما بتتنطق بتكون غريبة»). Emoji are never read out. */
+function gmText(){const sy=$("gmCard").querySelector("[data-say]");if(sy)return sy.dataset.say;const c=$("gmCard").cloneNode(true);c.querySelectorAll("button,.gmacts,.gmVoice,input,select").forEach(x=>x.remove());return c.textContent.replace(/[«»]/g,"").replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]/gu,"").replace(/\s+/g," ").trim()}
 function gmSpeak(){const tx=gmText();if(!tx)return;gmHush();if(tx.length<=200)ttsSpeak(tx,"man",lang);else ttsDevice(tx,"man",lang)}
 function gmHush(){try{if(ttsAz.au)ttsAz.au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
 function gmVoice(){if(!gmYoung())return;const b=document.createElement("button");b.type="button";b.className="gmVoice";b.textContent="🔊";b.setAttribute("aria-label",L2("اسمع","Listen"));b.onclick=gmSpeak;$("gmCard").prepend(b);if(!muted)setTimeout(gmSpeak,350)}
@@ -6174,7 +6191,7 @@ let freeAutoT=0;function freeAuto(){if(!isFree()||running)return;clearTimeout(fr
 addEventListener("pagehide",()=>{if(isFree()&&freeHasWork())freeSave(false)});
 function freeNew(){if(running)return;freeSave(false);const st=freeStore();st.cur=null;freePut(st);freeLoad(null);$("frName").value=t().freeName+" "+num(st.list.length+1)}
 function freeMine(){if(running)return;freeSave(false);const st=freeStore(),c=t();
-  gmOpen('<h2>'+esc(c.freeMine)+'</h2><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 10px"><button class="btn next" data-fexp>⬇ احفظ على الجهاز</button><button class="btn ghost" data-fimp>⬆ افتح من الجهاز</button></div><div style="display:flex;flex-direction:column;gap:8px;text-align:start">'+(st.list.map(p=>'<div style="display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:8px 12px"><b style="flex:1" dir="auto">'+esc(p.name)+'</b><span class="sub">'+(p.actors||[]).map(a=>a.id==="robo"?"🤖":a.emoji).join("")+'</span><button class="btn lprim" data-fo="'+p.id+'">'+esc(c.freeOpen)+'</button><button class="chip ghost" data-fd="'+p.id+'">🗑</button></div>').join("")||'<p class="sub">'+esc(c.freeEmpty)+'</p>')+'</div>');
+  gmOpen('<h2 data-say="'+esc(L2("دي مشاريعك. دوس افتح على المشروع اللي عاوزه.","These are your projects. Tap Open on the one you want."))+'">'+esc(c.freeMine)+'</h2><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 10px"><button class="btn next" data-fexp>⬇ احفظ على الجهاز</button><button class="btn ghost" data-fimp>⬆ افتح من الجهاز</button></div><div style="display:flex;flex-direction:column;gap:8px;text-align:start">'+(st.list.map(p=>'<div style="display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:8px 12px"><b style="flex:1" dir="auto">'+esc(p.name)+'</b><span class="sub">'+(p.actors||[]).map(a=>a.id==="robo"?"🤖":a.emoji).join("")+'</span><button class="btn lprim" data-fo="'+p.id+'">'+esc(c.freeOpen)+'</button><button class="chip ghost" data-fd="'+p.id+'">🗑</button></div>').join("")||'<p class="sub">'+esc(c.freeEmpty)+'</p>')+'</div>');
   $("gmCard").querySelector("[data-fexp]").onclick=freeExport;$("gmCard").querySelector("[data-fimp]").onclick=freeImport;
   $("gmCard").querySelectorAll("[data-fo]").forEach(b=>b.onclick=()=>{const s2=freeStore();s2.cur=b.dataset.fo;freePut(s2);gmClose();freeLoad(s2.list.find(x=>x.id===s2.cur))});
   $("gmCard").querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="?";return}const s2=freeStore();s2.list=s2.list.filter(x=>x.id!==b.dataset.fd);if(s2.cur===b.dataset.fd)s2.cur=null;freePut(s2);freeMine()})}
@@ -6492,7 +6509,7 @@ const rpAuto=()=>{if(PT_ID)return;clearTimeout(rpT);rpT=setTimeout(()=>{if(onRP(
 function rpOpen(p){const st=rpStore();st.cur=p?p.id:null;rpPut(st);rpName=p?p.name:(lang==="en"?"My drawing "+(st.list.length+1):"رسمتي "+num(st.list.length+1));
   openPaint({kind:"art",title:"🎨 روبو الرسام",oldWhite:!!(p&&p.img&&!p.bg),bg:p&&p.bg||"#ffffff",w:p&&p.w||640,h:p&&p.h||480,src:p&&p.img||null,objs:p&&p.objs||null,onSave:()=>{},onOpen:()=>{$("rpName").value=rpName;rpSizeSync()}})}
 function rpMine(){rpSave(false);const st=rpStore();
-  gmOpen('<h2>🖼 رسوماتي</h2><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 10px"><button class="btn next" data-rexp>⬇ احفظ على الجهاز</button><button class="btn ghost" data-rimp>⬆ افتح من الجهاز</button></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;text-align:start">'+
+  gmOpen('<h2 data-say="'+esc(L2("دي رسوماتك. دوس افتح على الرسمة اللي عاوزها.","These are your drawings. Tap Open on the one you want."))+'">🖼 رسوماتي</h2><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 10px"><button class="btn next" data-rexp>⬇ احفظ على الجهاز</button><button class="btn ghost" data-rimp>⬆ افتح من الجهاز</button></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;text-align:start">'+
     (st.list.map(p=>'<div style="border:1.5px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px"><img src="'+(p.thumb||p.img)+'" alt="" style="width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:10px"><b dir="auto">'+esc(p.name)+'</b><div style="display:flex;gap:6px"><button class="btn lprim" data-ro="'+p.id+'" style="flex:1">افتح</button><button class="chip ghost" data-rd="'+p.id+'" aria-label="احذف">🗑</button></div></div>').join("")||'<p class="sub">لا توجد رسومات محفوظة بعد.</p>')+'</div>');
   $("gmCard").querySelector("[data-rexp]").onclick=rpExport;$("gmCard").querySelector("[data-rimp]").onclick=rpImport;
   $("gmCard").querySelectorAll("[data-ro]").forEach(b=>b.onclick=()=>{gmClose();rpOpen(rpStore().list.find(x=>x.id===b.dataset.ro))});
@@ -11249,7 +11266,10 @@ function skCanvasClick(e){if(!isSk()||!sk||isPy()||(skDrag&&skDrag.swallow))retu
   if(skRunning&&!skJobs){skDraw();return}
   skDraw();skRun("click",null,id)}
 const KEYMAP={" ":"space",ArrowLeft:"left arrow",ArrowRight:"right arrow",ArrowUp:"up arrow",ArrowDown:"down arrow"};
-const keyName=e=>KEYMAP[e.key]||(e.key.length===1?e.key.toLowerCase():null);
+/* the physical key first (e.code): with the Arabic keyboard on, the «a» key gives e.key «ش», so «key (a) pressed?» never came true
+   (Youssef, 5 Dec 2026: «لسه مش شغالة الكود»). Space and the arrows are the same in every layout. */
+const keyName=e=>{const c=e.code||"";if(c==="Space")return"space";if(/^Key[A-Z]$/.test(c))return c.slice(3).toLowerCase();if(/^(Digit|Numpad)[0-9]$/.test(c))return c.slice(-1);
+  return KEYMAP[e.key]||(e.key&&e.key.length===1?e.key.toLowerCase():null)};
 addEventListener("keyup",e=>{const k=keyName(e);if(k)skKeys.delete(k)});addEventListener("blur",()=>skKeys.clear());
 addEventListener("keydown",e=>{if(view!=="play"||!isSk()||!sk||!$("intro").hidden||!$("pop").hidden)return;const tg=e.target;
   if(tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.isContentEditable||tg.closest&&tg.closest(".blocklyWidgetDiv")))return;
@@ -11262,7 +11282,9 @@ function renderKeyPad(){const lv=isSk()&&SKL()[L],kp=$("keyPad");kp.hidden=!(lv&
     b.onpointerup=b.onpointerleave=b.onpointercancel=()=>{skKeys.delete(k);b.classList.remove("hit")}})}
 
 /* ========================= RUN ========================= */
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* a program keeps its real timing whatever the device's «reduce motion» setting (Youssef, 5 Dec 2026: «الـ glide بيتنفّذ بسرعة جدًا مش
+   بعدد الثواني»: with Windows animations off, glide, wait and say ran in 0 s). Decorations still read reduceMotion(). */
+const reduce=false;
 const DX=[1,0,-1,0],DY=[0,-1,0,1];
 function tween(dur,fn){return new Promise(res=>{if(reduce){fn(1);draw();return res()}const t0=performance.now();
   (function f(tt){const k=Math.min(1,(tt-t0)/dur);fn(k);draw();k<1?requestAnimationFrame(f):res()})(t0)})}
