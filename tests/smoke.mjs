@@ -38,7 +38,7 @@ await w.evaluate(() => { for (const k of ['3d', 'junior', 'arduino', 'circuits',
 await snap('home');
 await w.evaluate(() => document.querySelector('.card.lab').click());
 await w.waitForTimeout(2500);
-ok(await w.evaluate(() => { const f = document.getElementById('view'); return !!f && /\/lab\//.test(f.contentWindow.location.pathname) && f.contentDocument.querySelectorAll('.card').length === 12 && !f.contentDocument.querySelector('.top').offsetParent; }), 'the Robo Lab card opens the labs page (12 labs) under the bar, without a second header');
+ok(await w.evaluate(() => { const f = document.getElementById('view'); return !!f && /\/lab\//.test(f.contentWindow.location.pathname) && f.contentDocument.querySelectorAll('.card').length === f.contentWindow.ROBO_LABS.length && f.contentWindow.ROBO_LABS.length >= 13 && !f.contentDocument.querySelector('.top').offsetParent; }), 'the Robo Lab card opens the labs page (every lab) under the bar, without a second header');
 await snap('labs');
 
 const drv = await w.evaluate(() => window.roboDesktop.arduino.driver());
