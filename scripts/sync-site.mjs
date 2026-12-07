@@ -1,6 +1,7 @@
 // Copies the labs from a built robo-egypt-site checkout into www/, and points every online library
 // (Pyodide, Blockly, Supabase, Google Fonts) at the copies in www/vendor/ so the app works without internet.
 // Usage: (in the site repo) npm run build   then   (here) npm run sync -- ../robo-egypt-site
+import { pathToFileURL } from 'node:url';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
@@ -38,6 +39,10 @@ cpSync(join(DIST, 'assets'), join(WWW, 'assets'), {
 rmSync(join(WWW, 'learn-data'), { recursive: true, force: true });
 {
   const src = readFileSync(join(SITE, 'lib', 'learn.ts'), 'utf8');
+  // the six layers every lesson page shows (why, under the hood, the example, what if, mistakes + debugging lab, terms): the
+  // website works them out in lib/lessonEnrichment.ts, so the same file gives them here (Node reads TypeScript as it is)
+  let enrich = null;
+  try { enrich = (await import(pathToFileURL(join(SITE, 'lib', 'lessonEnrichment.ts')).href)).getLessonEnrichment; } catch (e) { console.warn('lessons: no six layers (' + e.message + ')'); }
   const books = [];
   const re = /\{\s*slug:\s*'([\w-]+)',\s*title:\s*'([^']+)',\s*emoji:\s*'([^']+)',\s*blurb:\s*'([^']+)'/g;
   for (let m; (m = re.exec(src));) books.push({ slug: m[1], title: m[2], emoji: m[3], blurb: m[4], at: m.index });
@@ -49,6 +54,7 @@ rmSync(join(WWW, 'learn-data'), { recursive: true, force: true });
       const f = String(m[1]).padStart(2, '0') + '.json';
       if (!existsSync(join(dir, f))) continue;
       const part = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+      if (enrich) part.lessons.forEach((l) => { try { l.six = enrich(b.slug, l.short || l.title, `${b.slug}/${m[1]}/${l.slug}`, l.layers); } catch (_) {} });
       writeFileSync(join(WWW, 'learn-data', b.slug, f), JSON.stringify(part));
       b.parts.push({ n: +m[1], title: m[2], level: part.meta.level || '', lessons: part.lessons.length });
     }
