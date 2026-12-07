@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <script src="/site-bar.js" defer></script>
   <script src="/spot.js" defer></script>
-  <script type="module" crossorigin src="/assets/d3-qCLhjzeJ.js"></script>
+  <script type="module" crossorigin src="/assets/d3-Csy3onpJ.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/OrbitControls-bvEIIdDm.js">
   <link rel="modulepreload" crossorigin href="/assets/split-DJAd-vnY.js">
@@ -30,11 +30,11 @@
   <link rel="modulepreload" crossorigin href="/assets/task-peek-pvl45LCS.js">
   <link rel="modulepreload" crossorigin href="/assets/spot-steps-C9iX8YrD.js">
   <link rel="modulepreload" crossorigin href="/assets/projio-B9MQew-p.js">
-  <link rel="modulepreload" crossorigin href="/assets/common-DfMtswF3.js">
-  <link rel="modulepreload" crossorigin href="/assets/lab-tours-0ukibudb.js">
+  <link rel="modulepreload" crossorigin href="/assets/common-DZsr9deK.js">
+  <link rel="modulepreload" crossorigin href="/assets/lab-tours-oXJKXZCy.js">
   <link rel="modulepreload" crossorigin href="/assets/kbfix-DXdTXjVo.js">
-  <link rel="stylesheet" crossorigin href="/assets/d3-F0sM0hd1.css">
-  <link rel="stylesheet" crossorigin href="/assets/lab-C-WoyC6T.css">
+  <link rel="stylesheet" crossorigin href="/assets/d3-BuJ4riWP.css">
+  <link rel="stylesheet" crossorigin href="/assets/lab-Ctwmy4wI.css">
 </head>
 <body>
 <header class="top">
@@ -91,6 +91,9 @@
         <button class="tb danger" id="clearAll" title="امسح كل الأشكال"><i>🧹</i><span>امسح الكل</span></button>
       </div>
       <div class="tg">
+        <button class="tb" id="motionBtn" type="button" aria-pressed="false" title="حرّك التصميم: مفاصل وموتور، ومفاتيح على خط الزمن"><i>🎬</i><span>حركة</span></button>
+      </div>
+      <div class="tg">
         <button class="tb on" id="magBtn" aria-pressed="true" title="المغناطيس: الأشكال بتلزق في حروف بعض لما تقرّب، والشكل اللي بتسحبه من الجنب بيقعد فوق الشكل"><i>🧲</i><span>مغناطيس</span></button>
         <label class="snap">خطوة <select id="snapSel"><option value="1" selected>١ ملّي</option><option value="5">٥ ملّي</option><option value="10">١٠ ملّي</option><option value="0">بحرية</option></select></label>
         
@@ -100,6 +103,15 @@
     <div class="stage3" id="stage3"><canvas id="c3" aria-label="مساحة التصميم الثلاثي الأبعاد"></canvas>
       <canvas id="vcube" width="220" height="220" title="دوس على وش المكعب عشان تبص من الناحية دي" aria-label="مكعب الاتجاهات"></canvas>
       <div class="camtools" aria-label="الكاميرا"><button id="homeBtn" title="الرؤية الرئيسية" aria-label="الرؤية الرئيسية"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button id="fitBtn" title="ركّز على التصميم" aria-label="ركّز على التصميم"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="9" width="6" height="6" transform="rotate(45 12 12)" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="zoomIn" title="قرّب" aria-label="قرّب">＋</button><button id="zoomOut" title="بعّد" aria-label="بعّد">－</button></div>
+      <div class="mbar" id="mbar" hidden role="group" aria-label="خط الزمن">
+        <button class="btn run small" id="mPlay" type="button">▶ شغّل</button>
+        <div class="mTrack"><input type="range" id="mTime" min="0" max="4" step="0.05" value="0" aria-label="الوقت"><div class="mKeys" id="mKeys"></div></div>
+        <b class="mT" id="mTimeV" dir="ltr">0.0 s</b>
+        <button class="btn ghost small" id="mKey" type="button" title="سجّل مكان الشكل اللي مختاره دلوقتي عند الثانية دي">◆ مفتاح</button>
+        <button class="btn ghost small" id="mKeyDel" type="button" title="امسح كل مفاتيح الشكل اللي مختاره">🗑 مفاتيحه</button>
+        <label class="mLen">المدة <select id="mLen"><option value="2">٢ ث</option><option value="4" selected>٤ ث</option><option value="8">٨ ث</option><option value="16">١٦ ث</option></select></label>
+        <button class="btn ghost small" id="mRec" type="button" title="سجّل الحركة فيديو، وتقدر تكمّل عليه في روبو المونتير">⏺ فيديو</button>
+      </div>
       <button class="keysBtn" id="keysBtn" type="button">ℹ️ معلومات واختصارات</button><div class="hint3" id="hint3">النقط البيضا والسودا تغيّر المقاس، واللي فوق تغيّر الارتفاع · دبل كليك على النص تعدّله · كليك يمين واسحب عشان تلف الكاميرا · كليك شمال يختار، واسحب مستطيل تختار أكتر من شكل · العجلة للتقريب · Shift + يمين يحرّك المنظر · Shift مع التكبير = نفس النسبة</div>
       <div class="props" id="props" hidden>
         <div class="phead"><b id="pTitle">شكل</b><span class="pbtns"><button class="x fold" id="pFold" type="button" aria-expanded="true" aria-label="اطوي القائمة" title="اطوي القائمة">▲</button><button class="x" id="pClose" aria-label="إغلاق">✕</button></span></div>
@@ -138,6 +150,23 @@
         </div>
         <div class="row3"><button class="tb" data-mirror="0" title="مراية يمين وشمال">⇋ X</button><button class="tb" data-mirror="1" title="مراية فوق وتحت">⇅ Y</button><button class="tb" data-mirror="2" title="مراية قدام وورا">⤢ Z</button></div>
         <small class="sub">الأسهم في الكيبورد بتحرّك الشكل، و Shift + ↑↓ بترفعه وتنزّله، و Shift + ←→ خطوة ١٠ أضعاف.</small>
+        <div class="jsec" id="pJoint">
+          <b class="lbl">⚙️ مفصل وموتور</b>
+          <button class="btn ghost small" id="jAdd" type="button" title="اربط الشكل ده بشكل تاني بمفصل بيلف أو مجرى بيتزحلق، وحط له موتور">⚙️ اربطه بمفصل</button>
+          <div id="jBox" hidden>
+            <label class="srow">مربوط بـ <select id="jTo"></select></label>
+            <div class="seg" role="radiogroup" aria-label="نوع المفصل"><button id="jHinge" type="button">⟳ مفصل بيلف</button><button id="jSlide" type="button">⇄ مجرى بيتزحلق</button></div>
+            <div class="row3 jAx" role="radiogroup" aria-label="المحور"><button class="tb" data-jax="x" type="button"><i class="ax ax-x">X</i></button><button class="tb" data-jax="y" type="button"><i class="ax ax-y">Y</i></button><button class="tb" data-jax="z" type="button"><i class="ax ax-z">Z</i></button></div>
+            <label class="srow">مكان المفصل <select id="jAt">
+              <option value="touch">مكان اللمس</option><option value="c">نص الشكل</option><option value="x-">الطرف الشمال</option><option value="x+">الطرف اليمين</option>
+              <option value="y-">تحت</option><option value="y+">فوق</option><option value="z-">ورا</option><option value="z+">قدام</option></select></label>
+            <b class="lbl">الموتور</b>
+            <div class="seg" role="radiogroup" aria-label="الموتور"><button id="jOff" type="button">⏸ واقف</button><button id="jSpin" type="button">🔁 على طول</button><button id="jSwing" type="button">↔ رايح جاي</button></div>
+            <label class="srow" id="jSpeedRow">السرعة <input type="range" id="jSpeed" min="5" max="360" step="5"><b id="jSpeedV"></b></label>
+            <div class="dims" id="jRange"><label>من<input type="number" id="jMin" step="5"><small id="jU1">درجة</small></label><label>لحد<input type="number" id="jMax" step="5"><small id="jU2">درجة</small></label></div>
+            <div class="row2"><button class="btn run small" id="jTry" type="button">▶ جرّب</button><button class="btn ghost small" id="jDel" type="button">✕ شيل المفصل</button></div>
+          </div>
+        </div>
       </div>
       <div class="multi" id="multi" hidden></div>
       <div class="alignPop" id="alignPop" hidden></div>
@@ -156,6 +185,7 @@
       <li>كليك شمال يختار، واسحب مستطيل تختار أكتر من شكل</li>
       <li>كليك يمين واسحب عشان تلف الكاميرا · Shift + يمين يحرّك المنظر · العجلة للتقريب</li>
       <li>على التليفون: صباع واحد يلف الكاميرا، وصباعين يقرّبوا ويحرّكوا · اضغط مطوّل على شكل تختاره مع اللي قبله</li>
+      <li>🎬 «حركة»: اختار شكل ودوس «⚙️ اربطه بمفصل» عشان يلف أو يتزحلق بموتور، أو حط مفاتيح ◆ على خط الزمن، ودوس ▶ شغّل · ⏺ فيديو بيسجّل الحركة</li>
     </ul>
     <h3 class="kmH">اختصارات الكيبورد</h3>
     <table class="kmKeys"><tbody>

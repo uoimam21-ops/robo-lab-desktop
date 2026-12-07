@@ -329,10 +329,6 @@ body.on-landing .hud,body.on-landing #soundBtn,body.on-landing #trainerPanel{dis
 .clink{text-decoration:none;color:inherit}.clink:hover{border-color:var(--accent)}
 @media print{body.printing *{visibility:hidden}body.printing #report,body.printing #report *{visibility:visible}body.printing #report{position:absolute;inset:0;border:0}}
 @media (max-width:600px){.rgrid{grid-template-columns:repeat(2,1fr)}.rworlds li{grid-template-columns:1fr 1fr auto}}
-.codebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--tile);border-radius:14px;padding:8px 12px;margin-bottom:12px}
-.codebox label{font-weight:800;font-size:14px}
-.codebox input{width:110px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-family:var(--f-mono);font-size:16px;background:var(--panel);color:var(--ink);text-transform:uppercase}
-.codebox .btn{padding:6px 16px;font-size:15px}
 .lvcode{font-family:var(--f-mono);font-size:12px;font-weight:700;background:var(--tile);border:1.5px solid var(--line);border-radius:8px;padding:1px 8px;margin-inline-start:6px}
 .mission .tag{font-family:var(--f-display);font-weight:800;background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:0 10px;white-space:nowrap}
 .mission p{margin:0;font-weight:600}
@@ -676,6 +672,19 @@ body[data-tk=b] .tkcard small{color:#b9c6ea;font-size:14px;font-weight:700}
 .cstop.locked{opacity:.6;cursor:not-allowed}.cstop:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .cgate{margin:0;font-size:14px;color:var(--muted)}
 /* weekly missions (Youssef, 16 Nov 2026): one at-home mission a week, sent as a photo, reviewed by a trainer */
+/* the homework of the session (hwHTML): above the day, with the trainer's yellow frame */
+.hwc{background:var(--panel);border:3px solid #FFC93C;border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.hwc h2{margin:0;font-size:19px}.hwc .sub{margin:0}
+.hwbar{display:flex;align-items:center;gap:10px}.hwbar b{white-space:nowrap}
+.hwtrack{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.hwtrack i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#12B886,#5B3DF5)}
+.hwlist{display:flex;flex-direction:column;gap:6px}
+.hwit{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--panel);color:var(--ink);font:inherit;text-align:start;cursor:pointer;min-height:52px}
+.hwit:hover{border-color:var(--wc,#5B3DF5)}
+.hwic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:color-mix(in srgb,var(--wc,#5B3DF5) 16%,transparent);flex:none}
+.hwnm{display:flex;flex-direction:column;min-width:0}.hwnm b{font-size:15px}.hwnm small{color:var(--muted);font-size:12.5px}
+.hwgo{margin-inline-start:auto;background:var(--brand,#5B3DF5);color:#fff;border-radius:11px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.hwit.ok{background:color-mix(in srgb,#12B886 9%,var(--panel));border-color:#9BE5C8}.hwit.ok .hwgo{background:transparent;color:#12B886;font-size:18px;padding:0 6px}
+.hwms .hwgo{background:#E8590C}
 .missions{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .missions h2{margin:0;font-size:20px}.missions .sub{margin:0}.mslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .msi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--bg);font-weight:700;font-size:14px;min-height:52px}
@@ -786,6 +795,26 @@ body.rb-free .game{height:calc(100dvh - var(--rbTop,200px) - 10px);min-height:30
 body.rb-free #work{height:100%}
 body.rb-free #blockly,body.rb-free .fpanel{height:auto!important;flex:1 1 0;min-height:0}
 body.rb-free #play>.trstrip{margin-top:12px;border:2px solid var(--line);border-radius:20px}
+/* computers, like Scratch (Youssef, 6 Dec 2026, with Scratch's screen: «لسه روبو بلوك مش مظبوط · عاوز أقدر أعمل scroll ويكون
+   كل العناصر واضحة وظاهرة»): the stage as wide as its column (4:3), the sprite's info and the sprites under it, and the page
+   scrolls when that is taller than the screen; the code area keeps the screen's height */
+@media (min-width:821px){
+  body.rb-free .game{height:auto!important;min-height:0;align-items:start;grid-template-columns:minmax(0,min(540px,40vw)) minmax(0,1fr)!important}
+  body.rb-free #work{height:calc(100dvh - var(--rbTop,200px) - 10px);min-height:440px}
+  /* the code side is as tall as the screen and stays in view while the page scrolls (Youssef, 6 Dec 2026: «الناحيه الشمال تكون نفس مقاس الشاشه») */
+  body.rb-free #work{position:sticky;top:8px;align-self:start;height:calc(100dvh - 16px);min-height:440px}
+  body.rb-free .stage{height:auto!important;grid-template-rows:auto auto auto auto!important;overflow:visible;align-content:start}
+  body.rb-free #cv{width:100%!important;height:auto!important;max-height:none;aspect-ratio:4/3;justify-self:stretch}
+  body.rb-free #stageBar{justify-content:flex-start;gap:6px}body.rb-free #stageBar button{flex:none!important;width:auto!important;min-width:40px;min-height:36px;height:36px;padding:0 12px;font-size:15px}
+}
+/* computers: the program fills the screen; the translation opens over it from the top bar (rbFit), the footer goes */
+@media (min-width:821px){
+  body.rb-free:not(.rb-tr) #play>.trstrip{display:none!important}
+  body.rb-free.rb-tr #play>.trstrip{position:fixed;left:16px;right:16px;bottom:12px;z-index:70;margin:0;max-height:42vh;overflow:auto;background:var(--panel);box-shadow:0 18px 50px rgba(18,26,51,.3)}
+  body.rb-free>#wrap>footer{display:none}
+  body.rb-free #wrap{padding-bottom:6px}
+}
+.trBtn{height:38px;padding-inline:12px;font-size:14px;white-space:nowrap}
 .sprinfo .axb{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:6px;font:900 13px ui-monospace,monospace;color:#fff}
 .sprinfo .axar{width:20px;height:20px;flex:none;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.sprinfo .axx .axar{stroke:#E5484D}.sprinfo .axy .axar{stroke:#1E7BFF}
 /* x: a line across with two arrows, y: a line up and down (Youssef, 19 Nov 2026) */
@@ -876,6 +905,12 @@ body.rp-mode .pcard{width:100%;max-width:1180px;margin:0 auto;max-height:none;bo
 body.rp-mode #pnCancel,body.rp-mode #pnSave,body.rp-mode #wrap>header .hud,body.rp-mode #wrap>header .mwrap,body.rp-mode #soundBtn{display:none!important}
 /* the whole painter fits one screen: tools, settings and the page (Youssef, 19 Nov 2026) */
 body.rp-mode .pcard{height:calc(100dvh - var(--rpTop,150px) - 10px);min-height:360px}
+/* Robo Painter as big as the screen (Youssef, 6 Dec 2026, with the painter boxed in the middle: «عاوز أخلّي حجم أي معمل كأنه ملء
+   الشاشة مجرد ما ألف بكرة الماوس سنّة»): the board takes the whole width, and with the wheel (full-screen look, site-bar.js) the
+   lab's own title row goes too, since the small floating bar has the labs and «تصغير» */
+body.rp-mode #wrap{max-width:none}body.rp-mode .pcard{max-width:none}
+html.sbFull body.rp-mode #wrap{padding:4px 8px 0}
+html.sbFull body.rp-mode .paint{padding:0}
 body.rp-mode .pmain,.paint.pnFull .pmain{min-height:0;overflow:hidden}body.rp-mode .pstage,.paint.pnFull .pstage{max-height:none;overflow:auto;align-self:stretch}
 body.rp-mode .ptools,.paint.pnFull .ptools{overflow-y:auto;max-height:100%;align-self:stretch}
 body.rp-mode .ptop{padding:6px 10px;gap:4px}body.rp-mode .pprops{padding:5px 8px;gap:6px}body.rp-mode .pgrp{padding:3px 8px;min-height:34px}
@@ -1370,7 +1405,7 @@ body.rb-free #cv{border-radius:16px}
   body.rb-free #wrap>header .sbbig{background:var(--panel,#fff)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;box-shadow:none!important}
 }
 /* the floating bar of full screen has its own strip at the top, so it never covers Robo Block's header */
-html.sbFull:not(.sbMoved) body.rb-free.hasSbar{padding-top:calc(50px + env(safe-area-inset-top,0px))!important}
+html.sbFull body.rb-free.hasSbar{padding-top:env(safe-area-inset-top,0px)!important}
 :root[data-theme="dark"] body.rb-free #wrap>header #frName{background:#212B55!important;color:var(--ink)}
 /* night contrast (Youssef, 25 Nov 2026): every text readable at night */
 :root[data-theme="dark"] .thlist li{background:var(--tile);color:var(--ink)}
@@ -1456,7 +1491,6 @@ html.sbFull:not(.sbMoved) body.rb-free.hasSbar{padding-top:calc(50px + env(safe-
   <!-- HOME: world map -->
   <section id="home" class="worlds" aria-labelledby="homeTitle">
     <h2 id="homeTitle" hidden></h2>
-    <form class="codebox" id="codeBox" autocomplete="off"><label for="codeIn" id="codeL"></label><input id="codeIn" dir="ltr" maxlength="8" placeholder="S7-4"><button class="btn next" type="submit" id="codeGo"></button><span class="err" id="codeErr" role="alert"></span></form>
     <div class="sidetabs" role="tablist" id="sideTabs"><button role="tab" id="sGames"></button><button role="tab" id="sRobo"></button></div>
     <div id="worldList" class="worlds"></div>
     <div class="legend" id="legend"></div>
@@ -2397,7 +2431,8 @@ function inject(){
       scrollbarColour:css("--line"),insertionMarkerColour:css("--ink"),cursorColour:css("--ink")}});
   ws=Blockly.inject("blockly",{plugins:{connectionChecker:blockRules()},media:"/vendor/blockly/media/",toolbox:toolboxFor(),theme,rtl:false,renderer:"zelos",sounds:false,trashcan:false,
     grid:{spacing:24,length:2,colour:css("--line"),snap:true},
-    move:{scrollbars:true,drag:true,wheel:false},zoom:{controls:false,wheel:true,pinch:true,minScale:.2,maxScale:4,scaleSpeed:1.12,startScale:isSk()?(innerWidth<600?0.62:0.8):small()?1.25:0.85}});
+    /* the wheel scrolls the code and Ctrl + wheel zooms, like Scratch (Youssef, 6 Dec 2026: «عاوز أقدر أعمل scroll»: the wheel zoomed) */
+    move:{scrollbars:true,drag:true,wheel:true},zoom:{controls:false,wheel:true,pinch:true,minScale:.2,maxScale:4,scaleSpeed:1.12,startScale:isFree()&&innerWidth>=821?1:isSk()?(innerWidth<600?0.62:0.8):small()?1.25:0.85}});
   scratchLike(ws);
   // «＋ / － / =» in the corner of the code area, the same in every lab (Youssef, 19 Nov 2026)
   (function(){const h=$("blockly");if(!h||h.querySelector(".lzoom"))return;if(!document.getElementById("lzoomCss")){const st=document.createElement("style");st.id="lzoomCss";
@@ -2407,7 +2442,7 @@ function inject(){
     const [a,b,c]=z.querySelectorAll("button"),s0=ws.scale;a.onclick=()=>ws.zoomCenter(1);b.onclick=()=>ws.zoomCenter(-1);c.onclick=()=>{ws.setScale(s0);ws.scrollCenter()};h.appendChild(z)})();
   ws.addChangeListener(e=>{if(!e.isUiEvent)updateSide()});
   // the block list on the side keeps one size when the workspace zooms in or out (Blockly scales it with the workspace by default)
-  {const FS=isSk()?(innerWidth<600?0.62:0.8):small()?1.25:0.85,pin=()=>{try{const tb=ws.getToolbox&&ws.getToolbox(),f=(tb&&tb.getFlyout&&tb.getFlyout())||(ws.getFlyout&&ws.getFlyout());if(f&&!f.__pin){f.__pin=1;f.getFlyoutScale=()=>isFree()&&innerWidth>=600?(RB_FS||.62):FS;if(f.isVisible&&f.isVisible())f.reflow()}}catch(e){}};pin();ws.addChangeListener(pin)}
+  {const FS=isSk()?(innerWidth<600?0.62:0.8):small()?1.25:0.85,pin=()=>{try{const tb=ws.getToolbox&&ws.getToolbox(),f=(tb&&tb.getFlyout&&tb.getFlyout())||(ws.getFlyout&&ws.getFlyout());if(f&&!f.__pin){f.__pin=1;f.getFlyoutScale=()=>isFree()&&innerWidth>=600?(RB_FS||RB_FS0):FS;if(f.isVisible&&f.isVisible())f.reflow()}}catch(e){}};pin();ws.addChangeListener(pin)}
   // free space: click a block (or a stack) and it runs right away, like Scratch; reporters show their value
   ws.registerButtonCallback("mkBlock",mkBlock);ws.registerButtonCallback("mkVar",mkVar);flyWheel();
   $("bkUndo").onclick=()=>{if(!running)ws.undo(false)};$("bkRedo").onclick=()=>{if(!running)ws.undo(true)};
@@ -3093,7 +3128,7 @@ function dayWorld_(m){const k=cityKey();if(!dayOn(k)||cityOfWorld(m)!==k)return 
 const dayOfLevel=(k,m,i)=>{const days=daysOf(k);if(!days)return -1;for(let d=0;d<days.length;d++)for(const p of ["robo","games","third"])if(days[d][p].some(([a,b])=>a===m&&b===i))return d;return -1};
 // a challenge from a day that has not opened yet stays closed
 function dayBlocks(m,i){try{return dayBlocks_(m,i)}catch(e){return false}}
-function dayBlocks_(m,i){const k=cityKey();if(!dayOn(k)||trialOpen(m))return false;const d=dayOfLevel(k,m,i);if(d<0||(prog.solved[m]||[])[i])return false;const now=dayNow(k);return d>now.d||(d===now.d&&!now.open)}
+function dayBlocks_(m,i){const k=cityKey();if(!dayOn(k)||trialOpen(m)||hwHas(m,i))return false;const d=dayOfLevel(k,m,i);if(d<0||(prog.solved[m]||[])[i])return false;const now=dayNow(k);return d>now.d||(d===now.d&&!now.open)}
 const dayMin=day=>Math.max(15,Math.round((day.robo.length*5+day.games.length*4+day.third.length*6+3)/5)*5);
 function dayHTML(k){const days=daysOf(k),now=dayNow(k),day=days[now.d],N=days.length;
   const dots=days.map((_,d)=>'<span class="dd'+(d<dayState(k).done?" ok":"")+(d===now.d?" cur":"")+'" title="'+esc(L2("يوم ","Day ")+num(d+1))+'">'+(d<dayState(k).done?"✓":num(d+1))+'</span>').join("");
@@ -3151,12 +3186,12 @@ function renderHome(){setTimeout(oldPick,300);setTimeout(startHere,700);if(!prog
   $("sGames").textContent=t().sideGames;$("sRobo").textContent=t().sideRobo;
   $("sGames").setAttribute("aria-selected",side==="games");$("sRobo").setAttribute("aria-selected",side==="robo");
   const inC=!!(homeCourse&&WORLD_META[homeCourse]&&WORLD_META[homeCourse].play),wl=$("worldList");
-  $("sideTabs").hidden=true;$("codeBox").hidden=true;$("legend").hidden=!inC;
+  $("sideTabs").hidden=true;$("legend").hidden=!inC;
   if(inC){wl.className="hm";wl.innerHTML=courseHTML(homeCourse);$("legend").innerHTML=t().covLegend.map(x=>"<span>"+x+"</span>").join("")}
   else{const cw=homeSpec?specPlay(homeSpec).find(m=>worldOpen(m)&&!solvedAll(m)&&!(prog.mastered||{})[m]):currentWorld();let cont="";
     if(cw){const ni=Math.max(0,nextOf(cw)),ls=lessonsOf(cw),li=ls.findIndex(x=>x.idx.includes(ni));
       cont='<div class="contbar" style="--wc:'+wColor(cw)+'"><span class="world-icon" aria-hidden="true">'+WORLD_META[cw].icon+'</span><div class="ctx"><small>'+esc(t().contT)+'</small><b>'+wName(cw)[0]+'</b><span class="sub">'+esc(lessonName(ls[li],li+1))+(lang==="ar"?"، ":" · ")+t().level(num(ni+1))+'</span></div><button class="btn lprim big" id="contGo" data-m="'+cw+'" data-i="'+ni+'">'+t().contGo+' ←</button></div>'}
-    const dayK=!homeSpec&&dayShow(cityKey());if(dayK)cont=dayHTML(cityKey());
+    const dayK=!homeSpec&&dayShow(cityKey());if(dayK)cont=dayHTML(cityKey());if(!homeSpec){loadMissions();cont=hwHTML()+cont}
     wl.className="hm";wl.innerHTML=cont+(homeSpec?specHTML(homeSpec):(dayK?daysPlanHTML(cityKey()):planHTML())+cityHTML()+missionsHTML()+bankHTML()+nextCitiesHTML())+
       '<button class="hocchip" id="hocChip">'+esc(t().hocCard)+' ←</button>'}
   wl.querySelectorAll(".stone[data-m]").forEach(b=>{b.disabled=false;b.onclick=()=>{const m=b.dataset.m,i=+b.dataset.i;if(!levelOpen(m,i)){lockedWhy(m,i);return}if(gated(m)){gateNudge(m);return}openLevel(m,i)}});wl.querySelectorAll("[data-plan]").forEach(b=>b.onclick=openPlan);wl.querySelectorAll("[data-utest]").forEach(b=>b.onclick=()=>utestStart(b.dataset.utest));
@@ -3165,7 +3200,7 @@ function renderHome(){setTimeout(oldPick,300);setTimeout(startHere,700);if(!prog
   wl.querySelectorAll("[data-cert]").forEach(b=>b.onclick=()=>openCert(b.dataset.cert));
   wl.querySelectorAll("[data-boss]").forEach(b=>b.onclick=()=>bossOpen(b.dataset.boss));
   wl.querySelectorAll("[data-test]").forEach(b=>b.onclick=()=>startTest(b.dataset.test));
-  wl.querySelectorAll("[data-ct]").forEach(b=>b.onclick=ctStart);wl.querySelectorAll("[data-mission]").forEach(b=>b.onclick=()=>missionOpen(+b.dataset.mission));wl.querySelectorAll("[data-bank]").forEach(b=>b.onclick=bankOpen);
+  wl.querySelectorAll("[data-ct]").forEach(b=>b.onclick=ctStart);wl.querySelectorAll("[data-mission]").forEach(b=>b.onclick=()=>missionOpen(+b.dataset.mission));wl.querySelectorAll("[data-hwm]").forEach(b=>b.onclick=()=>{const m=b.dataset.hwm,i=+b.dataset.hwi;if(gated(m)){gateNudge(m);return}openLevel(m,i,true)});wl.querySelectorAll("[data-bank]").forEach(b=>b.onclick=bankOpen);
   wl.querySelectorAll("[data-map]").forEach(b=>b.onclick=()=>countryMap(null));wl.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>storyOpen(b.dataset.story));loadLeaders();
   wl.querySelectorAll(".bld[data-course]").forEach(g=>{const go=()=>{homeCourse=g.dataset.course;renderHome();window.scrollTo(0,0)};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
   litCheck();storyCheck();
@@ -3575,7 +3610,33 @@ const MISSIONS={k:[
   ["💬","مشاعر الجمل","How sentences feel","اكتب 10 جمل عن يومك، وضع بجانب كل جملة 😊 أو 😞. ضع خطًّا تحت الكلمة التي حدّدت الشعور. هل توجد جملة يخطئ فيها برنامج بسيط؟ لماذا؟","Write 10 sentences about your day and mark each one 😊 or 😞. Underline the word that decided the feeling. Is there a sentence a simple program would get wrong? Why?"],
   ["🌦","صمّم محطة الطقس","Design the weather station","ارسم محطة الطقس: الأردوينو، والحساس DHT على الطرف 2، والشاشة LCD. واكتب القاعدة التي تحفظ أعلى حرارة: لو الحرارة الآن أكبر من max… إذن…","Draw the weather station: the Arduino, the DHT sensor on pin 2 and the LCD. Write the rule that keeps the highest temperature: if the temperature now is bigger than max… then…"],
   ["🎓","مشروع التخرّج: محطة الطقس","Final project: the weather station","أنهِ مشروع «محطة الطقس» في «مشاريع أردوينو»، واكتب على ورقة كيف يعمل: الحساس، والشاشة، وكيف يحفظ أعلى حرارة. صوّر الشاشة والورقة، واعرض مشروعك على أهلك.","Finish the weather station project in Arduino projects, and write on paper how it works: the sensor, the screen and how it keeps the highest temperature. Photograph the screen and the paper, and show your family."]]};
-let msub={},msubKid=null,mhw={};
+let msub={},msubKid=null,mhw={},hwRows=[],hwDone={};
+/* homework from what was taken in the session (Youssef, 5–6 Dec 2026: «عاوز اخلّي الواجب مرتبط باللي الأولاد خدوه في السيشن»):
+   the trainer, the manager or the secretary picks the journey days covered on the session in the academy app; this child gets
+   2 challenges from each of those days of HIS OWN days (the last robotics and the last coding one, the hardest of the day), and
+   every one he solves is recorded in academy_homework_done (migration 089), even one he had solved before. A child who missed
+   the session can open those days' challenges even if his journey hasn't reached them yet. */
+const L3=(eg,msa,en)=>lang==="en"?en:cityKey()==="k"?eg:msa;
+const hwCur=()=>{const k=cityKey();return hwRows.find(r=>r.city===k)||null};
+function hwItems(r){if(!r)return[];const days=daysOf(r.city)||[],out=[],seen={};
+  r.days.forEach(d=>{const day=days[d-1];if(!day)return;const last=p=>{const L=day[p]||[];return L[L.length-1]};
+    const got=[last("robo"),last("games")].filter(Boolean);if(got.length<2&&last("third"))got.push(last("third"));
+    got.slice(0,2).forEach(([m,i])=>{const id=m+":"+i;if(!seen[id]){seen[id]=1;out.push({m,i,d,id})}})});
+  return out}
+const hwHas=(m,i)=>{const r=hwCur();return !!r&&hwItems(r).some(x=>x.m===m&&x.i===i)};
+// a homework challenge solved (called from both wins): recorded once per session
+function hwHit(m,i){try{const r=hwCur();if(!r||!sb||!cloudKid)return;const it=hwItems(r).find(x=>x.m===m&&x.i===i);if(!it)return;
+  const dn=hwDone[r.session_ref]=hwDone[r.session_ref]||{};if(dn[it.id])return;dn[it.id]=1;
+  sb.from("academy_homework_done").insert({student_id:cloudKid,session_ref:r.session_ref,item:it.id}).then(({error})=>{if(error&&!/duplicate/i.test(error.message||""))console.warn("homework",error.message)});
+  const all=hwItems(r),left=all.filter(x=>!dn[x.id]).length;
+  setTimeout(()=>toast("📝 "+esc(left?L3("تحدي من الواجب ✓ فاضل "+num(left),"تحدٍّ من الواجب ✓ بقي "+num(left),"A homework challenge ✓ "+left+" left"):L3("برافو! خلّصت تحديات الواجب كلها 🎉","أحسنت! أنهيت كل تحديات الواجب 🎉","Well done! You finished all the homework challenges 🎉"))),1800)}catch(e){}}
+function hwHTML(){const r=hwCur();if(!r)return"";const L=hwItems(r);if(!L.length&&!r.n)return"";const dn=hwDone[r.session_ref]||{},n=L.filter(x=>dn[x.id]).length,en=lang==="en";
+  const M=r.n&&(MISSIONS[r.city]||[])[r.n-1],ms=M&&msOf(r.n);
+  const head=L3("📝 واجبك من السيشن","📝 واجبك من الحصة","📝 Your homework from the session")+(r.group_name?" · "+r.group_name:"");
+  return '<section class="hwc" aria-labelledby="hwT"><h2 id="hwT">'+esc(head)+'</h2><p class="sub">'+esc(L3("التحديات دي من الأيام اللي خدناها ("+r.days.map(d=>L2("يوم ","Day ")+num(d)).join("، ")+"). خلّصها قبل السيشن الجاية ⏰","هذه التحديات من الأيام التي أخذناها ("+r.days.map(d=>"يوم "+num(d)).join("، ")+"). أنهِها قبل الحصة القادمة ⏰","These challenges are from the days we took ("+r.days.map(d=>"day "+d).join(", ")+"). Finish them before the next session ⏰"))+'</p>'+
+    (L.length?'<div class="hwbar"><b>'+esc(L3(num(n)+" من "+num(L.length)+" تحديات",num(n)+" من "+num(L.length)+" تحديات",n+" of "+L.length+" challenges"))+'</b><span class="hwtrack"><i style="width:'+Math.round(100*n/L.length)+'%"></i></span></div>':"")+
+    '<div class="hwlist">'+L.map(x=>{const ok=!!dn[x.id];return '<button class="hwit'+(ok?" ok":"")+'" data-hwm="'+x.m+'" data-hwi="'+x.i+'" style="--wc:'+wColor(x.m)+'"><span class="hwic" aria-hidden="true">'+WORLD_META[x.m].icon+'</span><span class="hwnm"><b>'+esc(wName(x.m)[0])+'</b><small>'+esc(t().level(num(x.i+1))+" · "+L2("يوم ","Day ")+num(x.d))+'</small></span><span class="hwgo">'+(ok?"✓":esc(L3("▶ يلا","▶ ابدأ","▶ Go")))+'</span></button>'}).join("")+
+    (M?'<button class="hwit hwms'+(ms?" ok":"")+'" data-mission="'+r.n+'"><span class="hwic" aria-hidden="true">'+M[0]+'</span><span class="hwnm"><b>'+esc(en?M[2]:M[1])+'</b><small>'+esc(L3("مهمة البيت","مهمة البيت","The home mission"))+'</small></span><span class="hwgo">'+(ms?"✓":"📸")+'</span></button>':"")+'</div></section>'}
 const msOf=n=>(msub[cityKey()]||{})[n];
 /* academy homework (Youssef, 5 Dec 2026): the trainer marks «homework: mission n» on a session in the academy app, and the bridge
    writes it to academy_homework (migration 088). The newest one of the last 3 weeks shows here as «homework from your trainer»
@@ -3583,8 +3644,14 @@ const msOf=n=>(msub[cityKey()]||{})[n];
 const MHW_DAYS=21,msHw=()=>mhw[cityKey()]||0;
 const MS_GAP=6*864e5,msWait=n=>{if(n<=1)return 0;const p=msOf(n-1);if(!p)return -1;return Math.max(0,Math.ceil((Date.parse(p.created_at||0)+MS_GAP-Date.now())/864e5))};
 function loadMissions(force){if(!sb||!sbUser||!cloudKid)return;if(msubKid===cloudKid&&!force)return;msubKid=cloudKid;
-  mhw={};sb.from("academy_homework").select("city,n,set_at").eq("student_id",cloudKid).gte("set_at",new Date(Date.now()-MHW_DAYS*864e5).toISOString()).order("set_at",{ascending:false}).limit(10)
-    .then(({data,error})=>{if(error)return;(data||[]).forEach(r=>{if(!mhw[r.city])mhw[r.city]=r.n});if(data&&data.length&&view==="home")renderHome()});
+  mhw={};hwRows=[];hwDone={};
+  // the days came with migration 089: before it is applied, read the mission only (as 088 did)
+  const hwQ=cols=>sb.from("academy_homework").select(cols).eq("student_id",cloudKid).gte("set_at",new Date(Date.now()-MHW_DAYS*864e5).toISOString()).order("set_at",{ascending:false}).limit(10);
+  hwQ("session_ref,city,n,days,group_name,set_at").then(r=>r.error?hwQ("session_ref,city,n,set_at"):r)
+    .then(({data,error})=>{if(error)return;(data||[]).forEach(r=>{if(r.n&&!mhw[r.city])mhw[r.city]=r.n});hwRows=(data||[]).filter(r=>r.days&&r.days.length);
+      if(hwRows.length)sb.from("academy_homework_done").select("session_ref,item").eq("student_id",cloudKid).in("session_ref",hwRows.map(r=>r.session_ref))
+        .then(({data:d})=>{(d||[]).forEach(x=>{(hwDone[x.session_ref]=hwDone[x.session_ref]||{})[x.item]=1});if(view==="home")renderHome()});
+      if(data&&data.length&&view==="home")renderHome()});
   sb.from("mission_submissions").select("city,n,status,feedback,photo,note,created_at").eq("student_id",cloudKid).then(({data,error})=>{if(error)return;msub={};(data||[]).forEach(r=>{(msub[r.city]=msub[r.city]||{})[r.n]=r});if(view==="home")renderHome()})}
 function missionsHTML(){const k=cityKey(),L=MISSIONS[k];if(!L)return"";loadMissions();const en=lang==="en",done=L.filter((_,i)=>msOf(i+1)).length;
   const now=L.findIndex((_,i)=>!msOf(i+1)),wait=now>=0?msWait(now+1):0,hw=msHw();
@@ -5610,7 +5677,7 @@ function sgStack(lv){const L=lv.stack||[];if(lv.code)return L.map(x=>'<i>'+x+'</
     return a.slice(0,r).map(x=>'<i>'+x+'</i>').join("")+'<i class="sgC"><span class="sgrep sgrepC"><b>'+a[r]+'</b>'+ins+'</span></i>'};
   return go(L)}
 function miniSay(txt,kind){$("miniMsg").className="minimsg "+(kind||"");$("miniMsg").textContent=txt}
-function miniWin(){if(mode==="bank"){bankWin();return}const m=mode,i=L,before=(prog.solved[m]||[])[i]||0,c=t();prog.solved[m][i]=2;unpass(m,i);const sk=$("miniSkip");if(sk)sk.hidden=true;gain(before?0:10,before?0:2);if(!before)award("level",m+":"+i);
+function miniWin(){if(mode==="bank"){bankWin();return}const m=mode,i=L,before=(prog.solved[m]||[])[i]||0,c=t();prog.solved[m][i]=2;hwHit(m,i);unpass(m,i);const sk=$("miniSkip");if(sk)sk.hidden=true;gain(before?0:10,before?0:2);if(!before)award("level",m+":"+i);
   if(BOSS_OF[m]){renderLvDots();bossWin(BOSS_OF[m]);return}
   if(utest){sfx("win");miniSay("✓ "+c.miniWell,"ok");utestNext();return}
   if(hoc&&HOC[hoc.i][0]===m&&HOC[hoc.i][1]===i){sfx("win");hocBar();renderLvDots();const last=hoc.i===HOC.length-1;
@@ -8106,7 +8173,7 @@ function applyText(){
   const label=b=>({bibo_east:"➡",bibo_up:"⬆",bibo_down:"⬇",bibo_west:"⬅",bibo_repeat:small()?"🔁":bt().bRepeat.replace(" %1",""),bibo_move:bt().bMove,bibo_left:bt().bLeft,bibo_right:bt().bRight})[b];
   $("expect").hidden=!isPy();if(isPy()){$("expectL").textContent=t().expectL;$("expectPre").textContent=SKL()[L].expect||""}
   $("aboutBtn").textContent=t().aboutBtn;if(typeof pickMenu==="function")pickMenu();$("labBtn").innerHTML='<img src="/assets/brand/robo-lab-mark.webp" alt="" width="22" height="22" style="vertical-align:-6px;margin-inline-end:6px;border-radius:50%">'+(lang==="ar"?"روبو لاب: كل المختبرات":"Robo Lab: all the labs");hudAcct();if(view==="acct")renderAcct();if(view==="admin")renderAdmin();if(view==="landing")renderLanding();
-  $("codeL").textContent=t().codeL;$("codeGo").textContent=t().codeGo;$("pinIn").placeholder=t().pinPh;$("pinSet").textContent=t().pinSetL;$("pinSet").hidden=!prog.all;$("pinIn").hidden=false;
+  $("pinIn").placeholder=t().pinPh;$("pinSet").textContent=t().pinSetL;$("pinSet").hidden=!prog.all;$("pinIn").hidden=false;
   const task=isSk()&&SKL()[L].free?t().freeTask:isSk()?skt().hints[L]:t().hints[mode==="bar"?"bar":w][L];
   if(isSk()&&SKL()[L].free)$("lvGoal").textContent="🧱 روبو بلوك";
   $("taskTitle").textContent=$("lvGoal").textContent;tkSet("taskText",task);
@@ -10716,7 +10783,9 @@ function skSearchBox(on){let box=$("skSrch");if(!on){if(box)box.hidden=true;retu
   if(r){box.style.left=(r.left-R.left+8)+"px";box.style.top=(r.top-R.top+8)+"px";box.style.width=Math.max(120,r.width-24)+"px"}box.hidden=false;box.value=skSrchQ;setTimeout(()=>box.focus(),0)}
 /* the block list's width: a handle on its edge to drag (it scales the blocks), and an arrow that folds it away and brings it
    back (Youssef, 19 Nov 2026). Both are remembered on this device. */
-var RB_FS=(()=>{try{const v=+localStorage.getItem("rb-fs");return v>=.4&&v<=1.1?v:.62}catch(e){return .62}})();var rbFoldCat=1;
+/* the blocks in the list as big as Scratch's (Youssef, 5 Dec 2026: «الواجهة مش مريحة», with Scratch and PictoBlox to compare) */
+/* bigger blocks in the list (Youssef, 6 Dec 2026: «البلوكات تطول شويه»): 0.9 instead of 0.8, and a new key so an old small size is forgotten */
+const RB_FS0=.9;var RB_FS=(()=>{try{const v=+localStorage.getItem("rb-fs2");return v>=.6&&v<=1.4?v:RB_FS0}catch(e){return RB_FS0}})();var rbFoldCat=1;
 function rbFlyHandle(){const host=$("blockly");if(!host)return;let h=$("rbFlyH"),o=$("rbFlyOpen");const tb=ws&&ws.getToolbox&&ws.getToolbox(),fl=tb&&tb.getFlyout&&tb.getFlyout();
   const on=isFree()&&innerWidth>=821&&!!fl;if(!on){if(h)h.hidden=true;if(o)o.hidden=true;return}
   if(!h){h=document.createElement("div");h.id="rbFlyH";h.className="rbflyh";h.innerHTML='<button type="button" class="rbfold" title="أغلق قائمة البلوكات" aria-label="أغلق قائمة البلوكات">◀</button><span class="rbgrip" title="اسحب لتكبير البلوكات أو تصغيرها" aria-hidden="true">⋮</span>';host.appendChild(h);
@@ -10725,9 +10794,9 @@ function rbFlyHandle(){const host=$("blockly");if(!host)return;let h=$("rbFlyH")
     o.onclick=()=>{try{tb.selectItemByPosition(rbFoldCat>0?rbFoldCat:1)}catch(e){}setTimeout(rbFlyHandle,0)};
     const g=h.querySelector(".rbgrip");let d=null;
     g.addEventListener("pointerdown",e=>{e.preventDefault();const f=document.querySelector("#blockly .blocklyFlyout");d={x:e.clientX,w:f?f.getBoundingClientRect().width:200,s:RB_FS};g.setPointerCapture(e.pointerId);h.classList.add("drag")});
-    g.addEventListener("pointermove",e=>{if(!d)return;const w=Math.max(80,d.w+(e.clientX-d.x));RB_FS=Math.max(.4,Math.min(1.1,d.s*w/d.w));try{fl.reflow()}catch(_){}rbFlyHandle()});
-    g.addEventListener("pointerup",()=>{if(!d)return;d=null;h.classList.remove("drag");try{localStorage.setItem("rb-fs",String(Math.round(RB_FS*100)/100))}catch(e){}});
-    g.addEventListener("dblclick",()=>{RB_FS=.62;try{localStorage.removeItem("rb-fs");fl.reflow()}catch(e){}rbFlyHandle()})}
+    g.addEventListener("pointermove",e=>{if(!d)return;const w=Math.max(80,d.w+(e.clientX-d.x));RB_FS=Math.max(.6,Math.min(1.4,d.s*w/d.w));try{fl.reflow()}catch(_){}rbFlyHandle()});
+    g.addEventListener("pointerup",()=>{if(!d)return;d=null;h.classList.remove("drag");try{localStorage.setItem("rb-fs2",String(Math.round(RB_FS*100)/100))}catch(e){}});
+    g.addEventListener("dblclick",()=>{RB_FS=RB_FS0;try{localStorage.removeItem("rb-fs2");fl.reflow()}catch(e){}rbFlyHandle()})}
   const vis=fl.isVisible&&fl.isVisible(),f=document.querySelector("#blockly .blocklyFlyout"),R=host.getBoundingClientRect(),r=f&&f.getBoundingClientRect();
   h.hidden=!vis||!r;o.hidden=vis;if(r&&vis){h.style.left=(r.right-R.left-2)+"px";h.style.top=(r.top-R.top)+"px";h.style.height=r.height+"px"}
   const tbd=document.querySelector("#blockly .blocklyToolboxDiv");if(tbd&&!vis){const q=tbd.getBoundingClientRect();o.style.left=(q.right-R.left+4)+"px";o.style.top=(q.top-R.top+8)+"px"}}
@@ -11341,7 +11410,7 @@ function win(n){sfx("win");
   const wasDone=solvedAll(mode);let pts=0;
   if(!before){pts+=10;award("level",mode+":"+L)}
   if(perfect&&!prog.bonus[mode][L]){pts+=5;prog.bonus[mode][L]=1;award("perfect",mode+":"+L)}
-  prog.solved[mode][L]=Math.max(before,perfect?2:1);gain(pts,Math.ceil(pts/5));
+  prog.solved[mode][L]=Math.max(before,perfect?2:1);gain(pts,Math.ceil(pts/5));hwHit(mode,L);
   const fastN=!placing?fastCredit(mode,L):0;if(fastN){saveProg();toast("⚡ "+esc(t().fastDone))}
   if(!before&&!placing&&!fastN){const lsn=lessonsOf(mode).find(x=>x.idx.includes(L));if(lsn&&lsn.idx.length>1&&lsn.idx.every(i=>prog.solved[mode][i])){gain(20,10);award("lesson",mode+":"+lsn.idx[0]);toast("🎉 "+esc(t().gLessonDone))}}
   if(pts)flyPoints(pts);updateWorth();
@@ -11445,6 +11514,12 @@ addEventListener("resize",()=>{rbFit();if(ws&&view==="play")Blockly.svgResize(ws
    differently on each screen), then Blockly is told its new size */
 function rbFit(){const tr=$("trStrip"),wide=document.body.classList.contains("rb-free")&&innerWidth>820;
   if(tr){if(wide&&tr.parentNode!==$("play"))document.querySelector("#play .game").after(tr);else if(!wide&&tr.parentNode===$("play"))$("freePanel").after(tr)}
+  // the whole program on the screen (Youssef, 5–6 Dec 2026: «عاوز الـ Default يكون مساحة كل برنامج وكأنها ملء الشاشة»): on computers
+  // «ترجمة البلوكات» is a button in the top bar that opens the strip over the page, instead of a strip under it that made the page scroll
+  {let b=$("trBtn");const hr=document.querySelector("#wrap>header .hright");if(wide&&!b&&hr){b=document.createElement("button");b.id="trBtn";b.type="button";b.className="chip ghost trBtn";
+    b.onclick=()=>{const on=!document.body.classList.contains("rb-tr");document.body.classList.toggle("rb-tr",on);b.setAttribute("aria-expanded",String(on));if(on)renderTrStrip()};hr.prepend(b)}
+   if(b){b.hidden=!wide;b.textContent="📖 "+L2("ترجمة البلوكات","Block translation");b.setAttribute("aria-controls","trStrip");b.setAttribute("aria-expanded",String(document.body.classList.contains("rb-tr")))}
+   if(!wide)document.body.classList.remove("rb-tr")}
   // 🚩 🛑 ↺ ⛶ sit above the stage, outside its box, so the stage itself gets the room (Youssef, 19 Nov 2026)
   // the approved design (20 Nov 2026): on computers the project bar sits in the top bar and «ابدأ / وقّف» at the top of the stage panel
   {const fb=$("freeBar"),hd=document.querySelector("#wrap>header"),pb=document.querySelector("#play .playbar");if(fb&&hd&&pb&&!fb.hidden){if(wide&&fb.parentNode!==hd){const hud=hd.querySelector(".hud");hud?hud.before(fb):hd.appendChild(fb)}else if(!wide&&fb.parentNode===hd)pb.appendChild(fb)}}
@@ -11476,7 +11551,6 @@ sbInit();
 $("aboutBtn").onclick=()=>{if(running)return;if(APP){try{if(HOSTW.__roboHome){HOSTW.__roboHome();return}}catch(e){}location.href="/home";return}location.href="/"};
 // inside the «رحلة روبو» app (Windows/Mac/Android) the app opens on the journey, and the labs page is one tap away in the menu
 $("pickBtn").onclick=()=>{if(!running)startPick()};$("labBtn").hidden=!APP;$("labBtn").onclick=()=>{if(!running)location.href="/lab/index.html"};
-$("codeBox").onsubmit=e=>{e.preventDefault();const r=openByCode($("codeIn").value);$("codeErr").textContent=r?t()[r]:"";if(!r)$("codeIn").value=""};
 // a link like …#S7-4 (from a QR code in the book) opens that level straight away
 // links from the new home page: journey.html?go=login|reg|start|hoc|course&m=…|board (&age=…)
 (function(){if(onRP()){rpStart();return}const q=new URLSearchParams(location.search),go=q.get("go")||(onRB()?"free":null);if(!go)return;try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
@@ -11487,7 +11561,7 @@ $("codeBox").onsubmit=e=>{e.preventDefault();const r=openByCode($("codeIn").valu
   else if(go==="free"){openFree()}
   else if(go==="board"){if(prog.age){meTab="board";openMe()}else show("acct")}
   else{if(prog.age){show("home");renderHome()}else show(entryView())}})();
-if(prog.age&&/^#[A-Za-z]+\d*-\d+$/.test(location.hash)){const r=openByCode(location.hash.slice(1));if(r){$("codeErr").textContent=t()[r]}}
+if(prog.age&&/^#[A-Za-z]+\d*-\d+$/.test(location.hash)){const r=openByCode(location.hash.slice(1));if(r)toast(t()[r])}
 requestAnimationFrame(()=>{document.documentElement.classList.add("booted");setTimeout(()=>{const b=document.getElementById("bootSplash");if(b)b.remove()},400)});
 window.__bibo={openPaint,roboURL,get PN(){return PN},staffOpen,isLab,isStaff,needLogin,show,get cloudKid(){return cloudKid},get kids(){return kids},get view(){return view},get ALLW(){return ALLW},get WORLD_META(){return WORLD_META},blockRules,storyOpen,storyCheck,get story(){return story},celebrate,confetti,play,get LEAD(){return LEAD},set testUser(v){sbUser=v},paintLeaders,badgeList,chCode,chParse,renderMe,get meTab(){return meTab},set meTab(v){meTab=v},fastOn,fastOpen,levelOpen,lessonsOf,ensurePlace,countryMap,theoryDone,bossOpen,BOSS,get kidAccess(){return kidAccess},set kidAccess(v){kidAccess=v},needPay,openLevel,levelsOf,MINI,worldOpen,ctTarget,ctQuestions,ctPuzzles,ctStart,ctSkip,homeCity,get ct(){return ct},get prog(){return prog},get miniWs(){return miniWs},qzRight:()=>qz.qs[qz.i].opts.findIndex(o=>o.ok),gain,openVid,openQuiz,openMe,get LESSON_OVR(){return LESSON_OVR},set LESSON_OVR(v){LESSON_OVR=v},loadSolution:()=>loadSolution(),get hoc(){return hoc},ARROW_LEVELS,TURN_LEVELS,get ws(){return ws},get sk(){return sk},
   dump(){const TX={sk2:SKT,sk6:SKT6,sk7:SKT7,sk8:SKT8,sk9:SKT9,sk10:SKT10,sk11:SKT11,sk12:SKT12,sk13:SKT13,sk14:SKT14,sk15:SKT15,py:SKTPY,py2:SKTPY2,pyg:SKTPYG,py4:SKTPY4,pyai:SKTPYAI};
