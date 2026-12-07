@@ -1,6 +1,6 @@
 // «رحلة روبو» (Robo Journey) desktop: the Robo Egypt journey and all the labs in a window; the labs work without internet.
 // Runs on Electron 44 (Windows 10/11) and Electron 22 (the last one for Windows 7), so it only uses APIs both have.
-const { app, BrowserWindow, protocol, shell, Menu, ipcMain } = require('electron');
+const { app, BrowserWindow, protocol, shell, Menu, ipcMain, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const arduino = require('./arduino');
@@ -85,25 +85,65 @@ function headersFor(pathname, mime) {
   }
   return h;
 }
-function serve(url) {
+// Files are read without stopping the app (Youssef, 7 Dec 2026: «ليه تطبيق الكمبيوتر اواقات كتير بيعلق»). Before, every file was
+// read with readFileSync on the app's main thread: Python (Pyodide, numpy, scipy: tens of MB), Blockly or a big lab page froze the
+// whole window (typing, clicks, even moving it) until the read ended, on a slow hard disk for seconds.
+async function serve(url) {
   const u = new URL(url), f = fileFor(u.pathname);
   if (!f) return { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' }, data: Buffer.from('هذه الصفحة غير موجودة في التطبيق') };
   const mime = MIME[path.extname(f).toLowerCase()] || 'application/octet-stream';
-  return { status: 200, headers: headersFor(u.pathname, mime), data: fs.readFileSync(f) };
+  try { return { status: 200, headers: headersFor(u.pathname, mime), data: await fs.promises.readFile(f) }; }
+  catch (_) { return { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' }, data: Buffer.from('تعذّرت قراءة الملف') }; }
 }
 
 function registerProtocol() {
   if (protocol.handle) {                    // Electron 25+
-    protocol.handle(SCHEME, (req) => {
-      const r = serve(req.url);
+    protocol.handle(SCHEME, async (req) => {
+      // a big file (Python, its libraries, Blockly) streams in pieces, so even its copy into the page doesn't hold the app
+      const u = new URL(req.url), f = fileFor(u.pathname);
+      if (f) { try { const st = await fs.promises.stat(f); if (st.size > 1 << 20) {
+        const mime = MIME[path.extname(f).toLowerCase()] || 'application/octet-stream';
+        return new Response(require('stream').Readable.toWeb(fs.createReadStream(f, { highWaterMark: 1 << 20 })), { status: 200, headers: Object.assign(headersFor(u.pathname, mime), { 'Content-Length': String(st.size) }) });
+      } } catch (_) { /* read it whole below */ } }
+      const r = await serve(req.url);
       return new Response(r.data, { status: r.status, headers: r.headers });
     });
   } else {                                   // Electron 22 (Windows 7)
     protocol.registerBufferProtocol(SCHEME, (req, cb) => {
-      const r = serve(req.url);
-      cb({ statusCode: r.status, headers: r.headers, mimeType: r.headers['Content-Type'].split(';')[0], charset: 'utf-8', data: r.data });
+      serve(req.url).then((r) => cb({ statusCode: r.status, headers: r.headers, mimeType: r.headers['Content-Type'].split(';')[0], charset: 'utf-8', data: r.data }));
     });
   }
+}
+
+/* When a page stops answering (a lab stuck in a loop, a slow PC): after 6 s a message offers to wait or reload the page, instead of
+   a frozen window the child can only kill. A page that crashed (a white screen) reloads by itself, once a minute at most.
+   Each time is written to <userData>/logs/problems.log («سجل المشاكل» in the menu) so we can see which page and when. */
+const LOG = path.join(app.getPath('userData'), 'logs', 'problems.log');
+function logProblem(kind, extra) {
+  const line = new Date().toISOString() + ' ' + kind + ' v' + app.getVersion() + ' ' + (extra || '') + '\n';
+  fs.promises.mkdir(path.dirname(LOG), { recursive: true }).then(() => fs.promises.appendFile(LOG, line)).catch(() => {});
+}
+function pageOf(w) { try { const fr = w.webContents.mainFrame.frames.find((x) => x.parent && !x.parent.parent); return (fr && fr.url && fr.url !== 'about:blank' && fr.url) || w.webContents.getURL(); } catch (_) { return ''; } }
+function watch(w) {
+  let timer = null, asking = false, lastCrash = 0, manual = false;
+  w.on('unresponsive', () => {
+    logProblem('unresponsive', pageOf(w));
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      if (asking || w.isDestroyed()) return; asking = true;
+      const { response } = await dialog.showMessageBox(w, { type: 'warning', buttons: ['استنى شوية', 'أعد تحميل الصفحة'], defaultId: 0, cancelId: 0,
+        title: 'رحلة روبو', message: 'الصفحة مش بتستجيب دلوقتي', detail: 'ممكن تكون بتشتغل على حاجة تقيلة. استنى شوية، أو أعد تحميلها (شغلك المحفوظ مش هيضيع).' });
+      asking = false;
+      if (response === 1 && !w.isDestroyed()) { logProblem('reload-after-hang', pageOf(w)); manual = true; w.webContents.forcefullyCrashRenderer(); }   // the gone handler below reloads it
+    }, 6000);
+  });
+  w.on('responsive', () => { clearTimeout(timer); });
+  w.webContents.on('render-process-gone', (_e, d) => {
+    logProblem('gone:' + d.reason, pageOf(w));
+    if (d.reason === 'clean-exit' || w.isDestroyed() || (!manual && Date.now() - lastCrash < 60000)) return;
+    manual = false;
+    lastCrash = Date.now(); setTimeout(() => { if (!w.isDestroyed()) w.webContents.reload(); }, 500);
+  });
 }
 
 // links: inside the app when we have the page, the website for everything else (plans, articles, WhatsApp …)
@@ -145,8 +185,8 @@ function createWindow() {
     autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, nodeIntegrationInSubFrames: true },   // the preload also runs in the frame under the home bar (Arduino upload)
   });
-  route(win.webContents);
-  win.webContents.on('did-create-window', (w) => route(w.webContents));
+  route(win.webContents); watch(win);
+  win.webContents.on('did-create-window', (w) => { route(w.webContents); watch(w); });
   win.loadURL(ORIGIN + '/home');   // the app opens on its home: Robo Journey and Robo Lab (16 Nov 2026), with a bar that stays on top
 }
 
@@ -159,7 +199,8 @@ function menu() {
       { role: 'reload', label: 'إعادة تحميل' }, { role: 'togglefullscreen', label: 'ملء الشاشة' },
       { label: 'تسريع الرسوميات (كارت الشاشة)', type: 'checkbox', checked: gpuOn, click: (it) => { settings.gpu = it.checked; saveSettings(); app.relaunch(); app.exit(0); } },
       { role: 'zoomIn', label: 'تكبير' }, { role: 'zoomOut', label: 'تصغير' }, { role: 'resetZoom', label: 'الحجم العادي' },
-      { type: 'separator' }, { role: 'toggleDevTools', label: 'أدوات المطوّر' }, { role: 'quit', label: 'خروج' },
+      { type: 'separator' }, { label: 'سجل المشاكل', click: () => { fs.promises.mkdir(path.dirname(LOG), { recursive: true }).then(() => fs.promises.appendFile(LOG, '')).then(() => shell.openPath(LOG)).catch(() => {}); } },
+      { role: 'toggleDevTools', label: 'أدوات المطوّر' }, { role: 'quit', label: 'خروج' },
     ] },
     // macOS: copy / paste / undo in text fields only work when the app has an Edit menu
     ...(process.platform === 'darwin' ? [{ role: 'editMenu', label: 'تعديل' }] : []),

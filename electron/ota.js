@@ -19,6 +19,7 @@ const DIR = path.join(app.getPath('userData'), 'ota'), OBJ = path.join(DIR, 'obj
 const STATE = path.join(DIR, 'state.json'), NEXT = path.join(DIR, 'next.json');
 let state = null, base = { files: {} };
 
+const gunzip = (b) => new Promise((res, rej) => zlib.gunzip(b, (e, d) => (e ? rej(e) : res(d))));
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (_) { return null; } };
 const save = () => { try { fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(STATE, JSON.stringify(state)); } catch (_) {} };
 const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
@@ -66,9 +67,12 @@ async function check() {
       if (base.files[p] === h) continue;                                    // the app already has this exact file
       const f = path.join(OBJ, h);
       if (!fs.existsSync(f)) {
-        const data = zlib.gunzipSync(await get(URL0 + h + '.gz'));
+        // unzipped and written in the background, a breath between files: the window stays free while an update downloads
+        // (before, gunzipSync / writeFileSync on the main thread froze the app for a moment on every big file, 15 s after it opened)
+        const data = await gunzip(await get(URL0 + h + '.gz'));
         if (crypto.createHash('sha256').update(data).digest('hex') !== h) throw new Error('bad file ' + p);
-        fs.writeFileSync(f + '.tmp', data); fs.renameSync(f + '.tmp', f);
+        await fs.promises.writeFile(f + '.tmp', data); await fs.promises.rename(f + '.tmp', f);
+        await new Promise((r) => setTimeout(r, 30));
       }
       files[p] = h;
     }
