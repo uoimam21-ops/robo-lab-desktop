@@ -14,6 +14,7 @@
 <header class="bar" role="navigation" aria-label="التنقل" data-en-label="Navigation">
   <button class="home" id="goHome" type="button" aria-label="الرئيسية" title="الرئيسية" data-en-label="Home"><img src="/launcher/robo-icon.png" alt="" width="34" height="34"></button>
   <button class="tab" id="tabJ" type="button" data-go="journey"><img src="/launcher/robo-journey-mark.webp" alt="" width="22" height="22"> <span data-en="Robo Journey">رحلة روبو</span></button>
+  <button class="tab" id="tabS" type="button" data-go="learn" hidden>📚 <span data-en="Lessons">الدروس</span></button>
   <button class="tab" id="tabL" type="button" data-go="lab"><img src="/launcher/robo-lab-mark.webp" alt="" width="22" height="22" style="border-radius:50%"> <span data-en="Robo Lab">روبو لاب</span></button>
   <span class="off" id="offPill" hidden title="لا يوجد إنترنت الآن" data-en="📴 Offline">📴 بدون إنترنت</span>
   <span class="prefs" data-prefs></span>
@@ -38,6 +39,12 @@
       <b data-en="Robo Lab">روبو لاب</b>
       <small data-en="Labs for blocks, Arduino, circuits, 3D, AI, code, drawing, video and phone apps. They work on this device without the internet.">مختبرات للبلوكات والأردوينو والدوائر والتصميم ثلاثي الأبعاد والذكاء الاصطناعي والكود والرسم والفيديو وتطبيقات الموبايل. تعمل على هذا الجهاز بدون إنترنت.</small>
       <span class="go" data-en="Open the labs →">افتح المختبرات ←</span>
+    </a>
+    <a class="card learn" href="#learn" data-go="learn" id="cardS" hidden>
+      <span class="pic emo" aria-hidden="true">📚</span>
+      <b data-en="Lessons">الدروس</b>
+      <small data-en="The Robotics Engineer and Software Engineer journeys, every lesson on this device: read, run the code and open the labs without the internet.">رحلة مهندس الروبوتات ورحلة مهندس البرمجيات، كل الدروس على جهازك: اقرا، وشغّل الكود، وافتح المعامل من غير إنترنت.</small>
+      <span class="go" data-en="Open the lessons →">افتح الدروس ←</span>
     </a>
   </div>
   <p class="foot">Robo Egypt · <span id="ver" dir="ltr"></span></p>
