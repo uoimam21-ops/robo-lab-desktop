@@ -33,6 +33,30 @@ cpSync(join(DIST, 'assets'), join(WWW, 'assets'), {
 
 // libraries the website keeps in its own /vendor (Robo Montage's speech to text: Transformers.js). www/vendor is rebuilt by
 // scripts/vendor.mjs, so they wait in www/site-vendor and vendor.mjs puts them in www/vendor/ next to the others
+// the lessons, offline (Youssef, 6 Dec 2026): the two journeys' JSON as the website builds its lesson pages from them, plus an
+// index of the journeys and their parts (from lib/learn.ts) for launcher/learn.js. The pictures are already in assets/learn.
+rmSync(join(WWW, 'learn-data'), { recursive: true, force: true });
+{
+  const src = readFileSync(join(SITE, 'lib', 'learn.ts'), 'utf8');
+  const books = [];
+  const re = /\{\s*slug:\s*'([\w-]+)',\s*title:\s*'([^']+)',\s*emoji:\s*'([^']+)',\s*blurb:\s*'([^']+)'/g;
+  for (let m; (m = re.exec(src));) books.push({ slug: m[1], title: m[2], emoji: m[3], blurb: m[4], at: m.index });
+  books.forEach((b, i) => {
+    const body = src.slice(b.at, i + 1 < books.length ? books[i + 1].at : src.length); delete b.at;
+    const dir = join(SITE, 'content', 'learn', b.slug); mkdirSync(join(WWW, 'learn-data', b.slug), { recursive: true });
+    b.parts = [];
+    for (const m of body.matchAll(/\{\s*n:\s*(\d+),\s*title:\s*'([^']+)',\s*ready:\s*true\s*\}/g)) {
+      const f = String(m[1]).padStart(2, '0') + '.json';
+      if (!existsSync(join(dir, f))) continue;
+      const part = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+      writeFileSync(join(WWW, 'learn-data', b.slug, f), JSON.stringify(part));
+      b.parts.push({ n: +m[1], title: m[2], level: part.meta.level || '', lessons: part.lessons.length });
+    }
+  });
+  writeFileSync(join(WWW, 'learn-data', 'index.json'), JSON.stringify({ books }));
+  console.log('lessons: ' + books.map((b) => b.slug + ' ' + b.parts.length + ' parts / ' + b.parts.reduce((s, p) => s + p.lessons, 0) + ' lessons').join(', '));
+}
+
 rmSync(join(WWW, 'site-vendor'), { recursive: true, force: true });
 if (existsSync(join(DIST, 'vendor'))) cpSync(join(DIST, 'vendor'), join(WWW, 'site-vendor'), { recursive: true });
 

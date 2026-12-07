@@ -6,18 +6,21 @@ if (window.top !== window) {
   try { window.top.__roboHome ? window.top.__roboHome() : window.top.location.replace('/'); } catch (_) { window.top.location.replace('/'); }
 } else (() => {
 const $ = (id) => document.getElementById(id);
-const PAGES = { journey: '/journey.html', lab: '/lab/index.html' };
+const PAGES = { journey: '/journey.html', lab: '/lab/index.html', learn: '/launcher/learn.html' };
+// the offline lessons: the computer app only for now (Youssef, 6 Dec 2026), so the card and the tab show where the preload is
+const LEARN = !!window.roboDesktop;
+if (LEARN) { $('cardS').hidden = false; $('tabS').hidden = false; document.querySelector('.cards').classList.add('three'); } else delete PAGES.learn;
 const view = $('view');
 let cur = 'home', netT = 0;
 
 function show(where, src) {
   if (where === 'journey' && !navigator.onLine) { netMessage(); return; }   // no half-working journey offline (spec: never open what can't work)
   cur = where;
-  $('tabJ').classList.toggle('on', where === 'journey'); $('tabL').classList.toggle('on', where === 'lab');
+  $('tabJ').classList.toggle('on', where === 'journey'); $('tabL').classList.toggle('on', where === 'lab'); $('tabS').classList.toggle('on', where === 'learn');
   if (where === 'home') { view.hidden = true; $('homeView').hidden = false; document.title = (window.roboPrefs && roboPrefs.en() ? 'Robo Journey' : 'رحلة روبو') + ' | Robo Egypt'; if (location.hash) history.replaceState(null, '', location.pathname); return; }
   $('homeView').hidden = true; view.hidden = false;
   const want = src || PAGES[where];
-  try { if (view.contentWindow && view.contentWindow.location.pathname === want) { view.focus(); return; } } catch (_) {}
+  try { if (view.contentWindow && view.contentWindow.location.pathname === want.split('#')[0]) { view.focus(); return; } } catch (_) {}
   view.src = want; if (location.hash !== '#' + where) history.replaceState(null, '', '#' + where);
 }
 document.querySelectorAll('[data-go]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); show(el.dataset.go); }));
@@ -41,7 +44,8 @@ view.addEventListener('load', () => {
     // (Android's WebView is never isolated, even full screen, and answers input() itself: stay under the bar there)
     if (window.roboDesktop && /^\/lab\/(python|code)\.html$/.test(p) && !w.crossOriginIsolated) { location.href = p + w.location.search; return; }
     const inLab = p.startsWith('/lab/') && !/roboblock/.test(p);   // Robo Painter is a lab too
-    $('tabL').classList.toggle('on', inLab); $('tabJ').classList.toggle('on', !inLab);
+    const inLearn = p === '/launcher/learn.html';
+    $('tabL').classList.toggle('on', inLab); $('tabJ').classList.toggle('on', !inLab && !inLearn); $('tabS').classList.toggle('on', inLearn);
     document.title = w.document.title || document.title;
   } catch (_) { /* another site: leave it */ }
 });

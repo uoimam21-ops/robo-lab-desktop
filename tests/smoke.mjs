@@ -40,6 +40,16 @@ await w.evaluate(() => document.querySelector('.card.lab').click());
 await w.waitForTimeout(2500);
 ok(await w.evaluate(() => { const f = document.getElementById('view'); return !!f && /\/lab\//.test(f.contentWindow.location.pathname) && f.contentDocument.querySelectorAll('.card').length === f.contentWindow.ROBO_LABS.length && f.contentWindow.ROBO_LABS.length >= 13 && !f.contentDocument.querySelector('.top').offsetParent; }), 'the Robo Lab card opens the labs page (every lab) under the bar, without a second header');
 await snap('labs');
+// the lessons, offline (6 Dec 2026): the third card opens the reader under the bar, and a lesson draws with its code and lab buttons
+if (existsSync('www/learn-data/index.json')) {
+  await w.evaluate(() => window.__roboHome());
+  await w.evaluate(() => document.querySelector('.card.learn').click());
+  await w.waitForTimeout(1500);
+  await w.evaluate(() => { document.getElementById('view').contentWindow.location.hash = '#/robotics/7/7-1'; });
+  await w.waitForTimeout(1500);
+  ok(await w.evaluate(() => { const d = document.getElementById('view').contentDocument; return !!d.querySelector('.les h1') && d.querySelectorAll('.code').length >= 2 && !!d.querySelector('a[href^="/lab/arduino.html#lesson="]'); }), 'the Lessons card opens the offline lessons, and a lesson shows its code and its Robo Maker button');
+  await snap('lesson');
+} else console.log('  (www/learn-data not synced yet: the next site update brings the lessons)');
 
 const drv = await w.evaluate(() => window.roboDesktop.arduino.driver());
 if (process.platform === 'win32') ok(drv.needed === true && drv.available === true, 'CH340 driver bundled (installed on this machine: ' + drv.installed + ')');

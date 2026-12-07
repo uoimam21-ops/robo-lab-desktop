@@ -9,7 +9,8 @@ const OUT = 'mobile/www';
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 // scipy (47 MB) stays out of the phone app to keep it small: on the phone it comes from jsDelivr when a program needs it
-cpSync('www', OUT, { recursive: true, filter: (src) => !src.endsWith(SCIPY) });
+// the offline lessons (www/learn-data, launcher/learn.*) are for the computer app only for now (Youssef, 6 Dec 2026: Windows and Mac)
+cpSync('www', OUT, { recursive: true, filter: (src) => !src.endsWith(SCIPY) && !/[\\/]learn-data([\\/]|$)/.test(src) });
 cpSync('launcher', OUT + '/launcher', { recursive: true });
 writeFileSync(OUT + '/lab/index.html', readFileSync('launcher/index.html', 'utf8'));
 writeFileSync(OUT + '/index.html', readFileSync('launcher/home.html', 'utf8'));   // the app opens on its home: two cards + a bar that stays (16 Nov 2026)
