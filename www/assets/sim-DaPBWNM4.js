@@ -1,4 +1,4 @@
-import"./modulepreload-polyfill-B5Qt9EMX.js";/* empty css            */import{W as ls,v as is,y as fs,t as ps,u as ms,H as cs,w as ds,b as F,P as He,a4 as $,G as hs,B as ve,C as ke,M as _s,S as us,J as gs,a5 as ys,a as bs,a6 as xs,F as ws}from"./OrbitControls-bvEIIdDm.js";import{m as vs}from"./py-editor-xJd9gkNH.js";import"./index-3AuamFDQ.js";import"./index-B5iul0fB.js";const x={avoid:{name:"تجنّب العوائق (LaserScan)",world:"warehouse",files:{"avoider.py":`import rclpy
+import"./modulepreload-polyfill-B5Qt9EMX.js";/* empty css            */import{W as as,v as is,y as fs,t as ps,u as ms,H as cs,w as ds,b as F,P as Xe,a4 as I,G as hs,B as ve,C as ke,M as us,S as _s,J as gs,a5 as ys,a as bs,a6 as ws,F as xs}from"./OrbitControls-bvEIIdDm.js";import{m as vs}from"./py-editor-xJd9gkNH.js";import"./index-3AuamFDQ.js";import"./index-B5iul0fB.js";const _={avoid:{name:"تجنّب العوائق (LaserScan)",world:"warehouse",files:{"avoider.py":`import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
@@ -198,7 +198,7 @@ class Monitor(Node):
 
 rclpy.init()
 rclpy.spin(Monitor())
-`}}};x.team.files["avoider.py"]=x.avoid.files["avoider.py"];x.pid={name:"PID: اقف على بعد 50 سم من الحيطة",world:"empty",plots:["/distance_error.data","/cmd_vel.linear.x"],files:{"pid_stop.py":`import rclpy
+`}}};_.team.files["avoider.py"]=_.avoid.files["avoider.py"];_.pid={name:"PID: اقف على بعد 50 سم من الحيطة",world:"empty",plots:["/distance_error.data","/cmd_vel.linear.x"],files:{"pid_stop.py":`import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
@@ -238,7 +238,7 @@ class PidStop(Node):
 
 rclpy.init()
 rclpy.spin(PidStop())
-`}};x.safety={name:"فرامل طوارئ: node أمان بين السواق والعجل",world:"warehouse",files:{"reckless_driver.py":`import random
+`}};_.safety={name:"فرامل طوارئ: node أمان بين السواق والعجل",world:"warehouse",files:{"reckless_driver.py":`import random
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
@@ -313,7 +313,7 @@ class SafetyBrake(Node):
 
 rclpy.init()
 rclpy.spin(SafetyBrake())
-`}};x.patrol={name:"دورية على نقط في المخزن",world:"warehouse",files:{"patrol.py":`import math
+`}};_.patrol={name:"دورية على نقط في المخزن",world:"warehouse",files:{"patrol.py":`import math
 import rclpy
 from rclpy.node import Node
 from nav_msgs.msg import Odometry
@@ -357,7 +357,7 @@ class Patrol(Node):
 
 rclpy.init()
 rclpy.spin(Patrol())
-`}};x.action={name:"Action: «روح لنقطة» بـ feedback وإلغاء",world:"empty",files:{"goto_server.py":`import math
+`}};_.action={name:"Action: «روح لنقطة» بـ feedback وإلغاء",world:"empty",files:{"goto_server.py":`import math
 import time
 import rclpy
 from rclpy.node import Node
@@ -461,7 +461,7 @@ class Mission(Node):
 
 rclpy.init()
 rclpy.spin(Mission())
-`}};x.mecanum={name:"Mecanum: امشي جنب ومايل ولف حوالين نقطة",world:"empty",robot:"mecanum",plots:["/odom.twist.twist.linear.x","/odom.twist.twist.linear.y"],files:{"mecanum_moves.py":`import math
+`}};_.mecanum={name:"Mecanum: امشي جنب ومايل ولف حوالين نقطة",world:"empty",robot:"mecanum",plots:["/odom.twist.twist.linear.x","/odom.twist.twist.linear.y"],files:{"mecanum_moves.py":`import math
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
@@ -515,7 +515,7 @@ class Mecanum(Node):
 
 rclpy.init()
 rclpy.spin(Mecanum())
-`}};x.ekf={name:"EKF: odometry + gyro + LiDAR على خريطة معروفة",world:"empty",plots:["/ekf/error.data","/odom_error.data"],files:{"ekf_localizer.py":`import math
+`}};_.ekf={name:"EKF: odometry + gyro + LiDAR على خريطة معروفة",world:"empty",plots:["/ekf/error.data","/odom_error.data"],files:{"ekf_localizer.py":`import math
 import numpy as np
 import rclpy
 from rclpy.node import Node
@@ -617,7 +617,7 @@ class EKF(Node):
 
 rclpy.init()
 rclpy.spin(EKF())
-`}};x.mcl={name:"Particle filter: الروبوت تايه في المتاهة ويلاقي نفسه",world:"maze",files:{"particle_filter.py":`import math
+`}};_.mcl={name:"Particle filter: الروبوت تايه في المتاهة ويلاقي نفسه",world:"maze",files:{"particle_filter.py":`import math
 import numpy as np
 import rclpy
 from rclpy.node import Node
@@ -709,7 +709,7 @@ class MCL(Node):
 
 rclpy.init()
 rclpy.spin(MCL())
-`}};x.mapping={name:"خريطة occupancy grid من الليزر",world:"warehouse",files:{"mapper.py":`import math
+`}};_.mapping={name:"خريطة occupancy grid من الليزر",world:"warehouse",files:{"mapper.py":`import math
 import numpy as np
 import rclpy
 from rclpy.node import Node
@@ -810,7 +810,7 @@ class Driver(Node):
 
 rclpy.init()
 rclpy.spin(Driver())
-`}};x.icp={name:"Scan matching (ICP): odometry من الليزر",world:"warehouse",plots:["/icp_error.data","/odom_error.data"],files:{"scan_matcher.py":`import math
+`}};_.icp={name:"Scan matching (ICP): odometry من الليزر",world:"warehouse",plots:["/icp_error.data","/odom_error.data"],files:{"scan_matcher.py":`import math
 import numpy as np
 import rclpy
 from rclpy.node import Node
@@ -922,7 +922,7 @@ class Driver(Node):
 
 rclpy.init()
 rclpy.spin(Driver())
-`}};x.slam={name:"SLAM صغير: خريطة ومكان مع بعض",world:"warehouse",plots:["/slam_error.data","/odom_error.data"],files:{"tiny_slam.py":`import math
+`}};_.slam={name:"SLAM صغير: خريطة ومكان مع بعض",world:"warehouse",plots:["/slam_error.data","/odom_error.data"],files:{"tiny_slam.py":`import math
 import numpy as np
 import rclpy
 from rclpy.node import Node
@@ -1048,7 +1048,7 @@ class Driver(Node):
 
 rclpy.init()
 rclpy.spin(Driver())
-`}};x.astar={name:"A* و pure pursuit في المخزن",world:"warehouse",files:{"astar_planner.py":`import math
+`}};_.astar={name:"A* و pure pursuit في المخزن",world:"warehouse",files:{"astar_planner.py":`import math
 import heapq
 import time
 import numpy as np
@@ -1168,7 +1168,7 @@ class Planner(Node):
 
 rclpy.init()
 rclpy.spin(Planner())
-`}};x.nav2={name:"Nav2 صغير: costmap وإعادة تخطيط",world:"warehouse",files:{"mini_nav2.py":`import math
+`}};_.nav2={name:"Nav2 صغير: costmap وإعادة تخطيط",world:"warehouse",files:{"mini_nav2.py":`import math
 import heapq
 import time
 import numpy as np
@@ -1356,7 +1356,7 @@ class Mission(Node):
 
 rclpy.init()
 rclpy.spin(Mission())
-`}};x.bc={name:"Behavior cloning: شبكة بتتعلم تسوق من مدرّس",world:"corridor",files:{"behavior_cloning.py":`import math
+`}};_.bc={name:"Behavior cloning: شبكة بتتعلم تسوق من مدرّس",world:"corridor",files:{"behavior_cloning.py":`import math
 import numpy as np
 import rclpy
 from rclpy.node import Node
@@ -1440,7 +1440,7 @@ class BehaviorCloning(Node):
 
 rclpy.init()
 rclpy.spin(BehaviorCloning())
-`}};x.qlearn={name:"Q-learning: الروبوت بيتعلم يتجنب لوحده",world:"empty",files:{"q_learner.py":`import math
+`}};_.qlearn={name:"Q-learning: الروبوت بيتعلم يتجنب لوحده",world:"empty",files:{"q_learner.py":`import math
 import random
 import numpy as np
 import rclpy
@@ -1502,7 +1502,7 @@ class QLearner(Node):
 
 rclpy.init()
 rclpy.spin(QLearner())
-`}};x.lang={name:"أوامر بالكلام: من جملة لخطة مهارات",world:"empty",files:{"say_to_robot.py":`import math
+`}};_.lang={name:"أوامر بالكلام: من جملة لخطة مهارات",world:"empty",files:{"say_to_robot.py":`import math
 import re
 import rclpy
 from rclpy.node import Node
@@ -1632,7 +1632,574 @@ class SayToRobot(Node):
 
 rclpy.init()
 rclpy.spin(SayToRobot())
-`}};const ks={teleop:{icon:"🎮",level:1,desc:"سوق بالأسهم، واكتب أوامر ros2 في التيرمنال، وnode بتحذّرك قبل ما تخبط.",look:"rqt_graph و ros2 topic echo /odom"},avoid:{icon:"🚧",level:1,desc:"الروبوت بيمشي، ولو فيه حاجة قدامه في الليزر بيلف.",look:"RViz: نقط الـ LaserScan"},line:{icon:"➖",level:1,desc:"3 حساسات تحت الروبوت بتشوف الخط الأسود، والروبوت بيمشي عليه.",look:"ros2 topic echo /line_sensors"},pid:{icon:"🎯",level:2,desc:"P و I و D على المسافة من الحيطة. غيّر المعاملات من التيرمنال وشوف الفرق في الرسم.",look:"rqt_plot: /distance_error"},wall:{icon:"🧱",level:2,desc:"يمشي والحيطة على يمينه على بعد ثابت، بشعاعين ليزر للمسافة والزاوية.",look:"ros2 param set /wall_follower ka 0.0"},goal:{icon:"📍",level:2,desc:"يروح لأربع نقط بالـ odometry. هل وصل فعلًا؟",look:"RViz مع Ground truth"},safety:{icon:"🛑",level:2,desc:"سوّاق متهوّر، و node أمان في النص بتفرمل قبل الخبطة. ملفين = برنامجين.",look:"rqt_graph: /cmd_vel_raw ← → /cmd_vel"},patrol:{icon:"🔁",level:2,desc:"دورية على ممرات المخزن ووقفة عند كل نقطة، لفة ورا لفة.",look:"RViz: الـ odometry بتبعد عن الحقيقة"},team:{icon:"🗺",level:3,desc:"اتنين nodes مع بعض: واحدة بتسوق، والتانية بترسم المسار والعوائق القريبة في RViz.",look:"RViz: Path و Marker"},mecanum:{icon:"🛞",level:2,desc:"روبوت بـ 4 عجل mecanum: يمشي جنب ومايل من غير ما يلف، ويلف حوالين نقطة وهو باصص لها. وبيطبع سرعة كل عجلة.",look:"rqt_plot: linear.x و linear.y"},ekf:{icon:"🎯",level:3,desc:"EKF بيدمج سرعة العجل والـ gyro والليزر على خريطة الأوضة. الـ odometry بتبعد، والـ EKF لأ.",look:"rqt_plot: /ekf/error و /odom_error"},mcl:{icon:"🎲",level:3,desc:"Particle filter: 400 تخمين في المتاهة، وبعد كام لفة كلهم بيتجمعوا عند الروبوت الحقيقي.",look:"RViz: الـ Marker البرتقاني (الجزيئات)"},mapping:{icon:"🗺",level:3,desc:"occupancy grid: كل شعاع ليزر بيقول «هنا فاضي» و«هنا حيطة». بالـ odometry الخريطة بتتلخبط، وبالحقيقة لأ.",look:"RViz: Map"},icp:{icon:"🧩",level:3,desc:"ICP: كل scan بيتركّب على اللي قبله، فالروبوت بيعرف اتحرك قد إيه من الليزر بدل العجل.",look:"rqt_plot: /icp_error و /odom_error"},slam:{icon:"🧭",level:3,desc:"SLAM صغير: بيبني الخريطة ويصلّح مكانه عليها في نفس الوقت.",look:"RViz: Map و Path"},astar:{icon:"⭐",level:3,desc:"A* بيخطط أقصر طريق آمن على خريطة المخزن (ومقارنة بـ Dijkstra)، و pure pursuit يمشي عليه.",look:"RViz: Path و Map"},nav2:{icon:"🧭",level:3,desc:"Nav2 صغير: action و costmap بطبقتين و A* و pure pursuit. الخريطة مافيهاش البراميل، والروبوت بيكتشفهم ويخطط تاني.",look:"RViz: Path و Map"},bc:{icon:"🧑‍🏫",level:3,desc:"المدرّس (wall follower) بيسوق دقيقة ونص، وشبكة عصبية صغيرة بتتعلم منه وبعدين بتسوق لوحدها. وفيه DAgger.",look:"output: الفرق عن المدرّس والخبطات"},qlearn:{icon:"🏆",level:3,desc:"Q-learning: الروبوت بيجرب ويخبط ويتعلم. بعد كام دقيقة بيمشي مسافات أطول من غير ما يخبط.",look:"output: خطوات قبل الخبطة"},lang:{icon:"🗣",level:3,desc:"اكتب للروبوت جملة بالعربي أو الإنجليزي: بيقسمها لمهارات (امشي، لف، دوّر على مكان فاضي، ارجع البيت)، ويسأل الليزر قبل كل مهارة «أقدر؟».",look:"output: الخطة وكل مهارة اتنفذت"},action:{icon:"📦",level:3,desc:"Action server بواجهة Nav2 و client بيبعت 3 أهداف، ويلغي واحد في النص.",look:"ros2 action list والـ output"}},n=e=>document.getElementById(e),j=e=>{const s=n("toast");s.textContent=e,s.hidden=!1,clearTimeout(j.t),j.t=setTimeout(()=>{s.hidden=!0},2600)};if(!self.crossOriginIsolated&&"serviceWorker"in navigator&&location.protocol!=="file:"){let e=!1;try{e=sessionStorage.getItem("coi-tried-sim")==="1"}catch{}if(!e){try{sessionStorage.setItem("coi-tried-sim","1")}catch{}navigator.serviceWorker.register("/coi-sw.js",{scope:"/"}).then(s=>{s.active&&!navigator.serviceWorker.controller?location.reload():navigator.serviceWorker.ready.then(()=>location.reload())}).catch(()=>{})}}const ue=!!self.crossOriginIsolated;document.documentElement.classList.add("labDark");const Je=()=>{if(innerWidth<=900){n("sim").style.height="";return}n("sim").style.height=Math.max(620,innerHeight-n("sim").getBoundingClientRect().top-scrollY)+"px"};Je();addEventListener("resize",Je);let Qe="/vendor/pyodide/";{const e=new URLSearchParams(location.search).get("pyo");e&&/^\/[^/]/.test(e)&&(Qe=location.origin+e.replace(/\/?$/,"/"))}const Ss=(e,s,t,o)=>[[e,s,e+t,s],[e+t,s,e+t,s+o],[e+t,s+o,e,s+o],[e,s+o,e,s]],H=(e,s)=>Ss(0,0,e,s),Me={empty:{name:"غرفة فاضية",size:[6,6],walls:H(6,6),boxes:[],cylinders:[],balls:[],lines:[],start:[1,1,0]},corridor:{name:"ممر فيه لفّات",size:[8,5],walls:[...H(8,5),[0,1.2,6.2,1.2],[1.8,2.5,8,2.5],[0,3.8,6.2,3.8]],boxes:[],cylinders:[],balls:[],lines:[],start:[.6,.6,0]},maze:{name:"متاهة",size:[6,6],walls:[...H(6,6),[1.5,0,1.5,4.5],[3,1.5,3,6],[4.5,0,4.5,4.5],[1.5,4.5,2.4,4.5],[3.6,1.5,4.5,1.5]],boxes:[],cylinders:[],balls:[],lines:[],start:[.7,.7,Math.PI/2],goal:[5.3,5.3]},warehouse:{name:"مخزن",size:[10,8],walls:H(10,8),boxes:[[1.5,1.5,2.5,.6],[1.5,3.7,2.5,.6],[1.5,5.9,2.5,.6],[5.5,1.5,3,.6],[5.5,3.7,3,.6],[5.5,5.9,3,.6]],cylinders:[[4.8,4,.15],[9,.8,.2],[.6,7.2,.2]],balls:[],lines:[],start:[.6,.6,0]},arena:{name:"ملعب كورة",size:[5,4],walls:H(5,4),boxes:[],cylinders:[[1.2,2.8,.12],[3.8,1.1,.12]],balls:[[3.2,2.4,.05,"#FF8A1F"]],lines:[],start:[.8,.8,0]},line:{name:"تراك خط أسود",size:[6,4],walls:H(6,4),boxes:[],cylinders:[],balls:[],lines:[[[1,1],[5,1],[5.6,1.6],[5.6,2.4],[5,3],[1,3],[.4,2.4],[.4,1.6],[1,1]]],start:[1.6,1,0]}},ie={burger:{radius:.105,lidar:{x:-.032,range_max:3.5},sonar:{x:.09}},fast:{radius:.12,lidar:{x:0,range_max:8},sonar:{x:.11}},mecanum:{radius:.14,mec:!0,lidar:{x:0,range_max:6},sonar:{x:.13}}};let ge={};try{ge=JSON.parse(localStorage.getItem("robosim-worlds")||"{}")}catch{}const Pe=()=>({...Me,...Object.fromEntries(Object.entries(ge).map(([e,s])=>["my:"+e,s]))});let U="warehouse",m=structuredClone(Me[U]),y={},E=null;try{const e=JSON.parse(localStorage.getItem("robosim-files")||"null");e&&Object.keys(e).length&&(y=e)}catch{}Object.keys(y).length||(y={...x.avoid.files});E=Object.keys(y)[0];const Ne=vs(n("editor"),{doc:y[E],onRun:()=>ts(),onChange:e=>{y[E]=e,oe()}}),oe=()=>{try{localStorage.setItem("robosim-files",JSON.stringify(y))}catch{}};function ae(e){Ne.view.dispatch({changes:{from:0,to:Ne.view.state.doc.length,insert:e}})}function J(){const e=n("ftabs");e.innerHTML="";for(const t of Object.keys(y)){const o=document.createElement("button");o.className=t===E?"on":"",o.innerHTML="🐍 "+t+(Object.keys(y).length>1?'<span class="x" title="امسح الملف">✕</span>':""),o.onclick=r=>{if(r.target.classList.contains("x")){confirm("أمسح "+t+"؟")&&(delete y[t],E===t&&(E=Object.keys(y)[0]),ae(y[E]),oe(),J());return}E=t,ae(y[t]),J()},o.ondblclick=()=>{const r=prompt("اسم الملف",t);if(!r||r===t||y[r])return;const a=/\.py$/.test(r)?r:r+".py";y[a]=y[t],delete y[t],E=a,oe(),J()},e.appendChild(o)}const s=document.createElement("button");s.textContent="＋ node",s.title="ملف جديد = برنامج ROS 2 جديد",s.onclick=()=>{let t=1;for(;y["node"+t+".py"];)t++;const o="node"+t+".py";y[o]=`import rclpy
+`}};_.kin={name:"موديل العجلتين (kinematics)",world:"empty",files:{"kin.py":`import math
+import rclpy
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
+from geometry_msgs.msg import Twist
+
+R, B = 0.033, 0.160                 # نص قطر العجلة، والمسافة بين العجلتين (روبوت burger)
+
+
+class Kinematics(Node):
+    """روبوت بعجلتين بيتحكم في حاجتين بس: v (لقدام) و ω (يلف). كل عجلة سرعتها v ∓ ω·B/2.
+    هنعمل 3 تجارب ونقيس على المكان الحقيقي (/ground_truth/odom): دايرة، ولف في المكان، ومحاولة نمشي على جنب."""
+    def __init__(self):
+        super().__init__('kinematics')
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
+        self.tests = [('circle', 0.15, 0.0, 0.5, 2 * math.pi / 0.5), ('spin', 0.0, 0.0, 1.0, 2 * math.pi / 1.0), ('sideways', 0.0, 0.2, 0.0, 2.0)]
+        self.pose = None; self.t0 = None; self.track = []
+        self.create_timer(0.05, self.tick)
+
+    def on_truth(self, m):
+        p, q = m.pose.pose.position, m.pose.pose.orientation
+        self.pose = (p.x, p.y, 2 * math.atan2(q.z, q.w))
+
+    def tick(self):
+        if self.pose is None: return
+        if not self.tests: self.pub.publish(Twist()); return
+        name, v, vy, w, T = self.tests[0]
+        now = self.get_clock().now().nanoseconds / 1e9
+        if self.t0 is None:
+            self.t0 = now; self.track = [self.pose]
+            vl, vr = v - w * B / 2, v + w * B / 2
+            self.get_logger().info(f'{name}: v={v} m/s sideways={vy} m/s ω={w} rad/s → left wheel {vl:.3f} m/s ({vl / R:.2f} rad/s), right {vr:.3f} m/s ({vr / R:.2f} rad/s)')
+        if now - self.t0 < T:
+            c = Twist(); c.linear.x = v; c.linear.y = vy; c.angular.z = w
+            self.pub.publish(c); self.track.append(self.pose); return
+        self.pub.publish(Twist())
+        xs = [p[0] for p in self.track]; ys = [p[1] for p in self.track]
+        (x0, y0, _), (x1, y1, _) = self.track[0], self.track[-1]
+        if name == 'circle':
+            d = ((max(xs) - min(xs)) + (max(ys) - min(ys))) / 2
+            self.get_logger().info(f'   radius: v/ω says {v / w:.3f} m, the real circle {d / 2:.3f} m')
+        else:
+            self.get_logger().info(f'   it moved {math.hypot(x1 - x0, y1 - y0) * 100:.1f} cm')
+        self.tests.pop(0); self.t0 = None
+
+
+rclpy.init()
+rclpy.spin(Kinematics())
+`}};_.odom={name:"الـ odometry: أويلر ولا قوس؟",world:"empty",files:{"odom.py":`import math
+import rclpy
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
+from sensor_msgs.msg import JointState
+from geometry_msgs.msg import Twist
+
+R, B = 0.033, 0.160
+RATES = (0.5, 0.05)                 # بنحدّث كل نص ثانية، وكل 50 ms: الفرق بين الطرق بيبان لما التحديث بطيء
+
+
+def step(pose, dl, dr, how):
+    """العجلة الشمال مشيت dl متر واليمين dr: الروبوت راح فين؟"""
+    x, y, th = pose
+    ds, dth = (dl + dr) / 2, (dr - dl) / B
+    if how == 'euler':                                   # امشي في الاتجاه القديم، وبعدين لف
+        return x + ds * math.cos(th), y + ds * math.sin(th), th + dth
+    if how == 'mid':                                     # امشي في نص الزاوية (Runge-Kutta 2)
+        return x + ds * math.cos(th + dth / 2), y + ds * math.sin(th + dth / 2), th + dth
+    if abs(dth) < 1e-9: return x + ds * math.cos(th), y + ds * math.sin(th), th
+    r = ds / dth                                         # قوس دايرة بالظبط
+    return x + r * (math.sin(th + dth) - math.sin(th)), y - r * (math.cos(th + dth) - math.cos(th)), th + dth
+
+
+class ThreeOdometries(Node):
+    def __init__(self):
+        super().__init__('three_odometries')
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.create_subscription(JointState, '/joint_states', self.on_js, 10)
+        self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
+        self.last = {}; self.lastUpd = {}; self.truth = None; self.p = {}; self.t0 = None
+        self.create_timer(0.05, self.drive)
+
+    def on_truth(self, m):
+        p, q = m.pose.pose.position, m.pose.pose.orientation
+        self.truth = (p.x, p.y, 2 * math.atan2(q.z, q.w))
+        if not self.p: self.p = {(dt, k): self.truth for dt in RATES for k in ('euler', 'mid', 'arc')}
+
+    def on_js(self, m):
+        now = self.get_clock().now().nanoseconds / 1e9
+        if not self.p: return
+        for dt in RATES:
+            if dt not in self.last: self.last[dt] = list(m.position); self.lastUpd[dt] = now; continue
+            if now - self.lastUpd[dt] < dt: continue
+            dl, dr = (m.position[0] - self.last[dt][0]) * R, (m.position[1] - self.last[dt][1]) * R
+            self.last[dt] = list(m.position); self.lastUpd[dt] = now
+            for k in ('euler', 'mid', 'arc'): self.p[(dt, k)] = step(self.p[(dt, k)], dl, dr, k)
+
+    def drive(self):
+        if self.truth is None: return
+        now = self.get_clock().now().nanoseconds / 1e9
+        if self.t0 is None: self.t0 = now
+        t = now - self.t0
+        if t < 12:                                       # تعرّج: لف يمين وشمال
+            c = Twist(); c.linear.x = 0.2; c.angular.z = 1.6 * math.sin(0.8 * t); self.pub.publish(c); return
+        self.pub.publish(Twist())
+        if self.t0 > 0:
+            tx, ty, _ = self.truth
+            self.get_logger().info(f'truth: ({tx:.3f}, {ty:.3f})')
+            for (dt, k), (x, y, th) in self.p.items():
+                self.get_logger().info(f'every {dt:4.2f} s  {k:5s}: ({x:.3f}, {y:.3f})  error {math.hypot(x - tx, y - ty) * 100:5.1f} cm')
+            self.t0 = -1e9
+
+
+rclpy.init()
+rclpy.spin(ThreeOdometries())
+`}};_.gyro={name:"الـ gyro يصلّح الاتجاه",world:"empty",files:{"gyro.py":`import math
+import rclpy
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
+from sensor_msgs.msg import JointState, Imu
+from geometry_msgs.msg import Twist
+
+R, B = 0.033, 0.160
+wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi
+
+
+class GyroHelps(Node):
+    """3 لفات حوالين مربع 1 متر. مرة الاتجاه من العجل بس، ومرة من الـ gyro (والمسافة من العجل).
+    العجل بيزحلق شوية في كل لفة، فالاتجاه بيغلط، وغلط الاتجاه بيكبر غلط المكان مع كل متر."""
+    def __init__(self):
+        super().__init__('gyro_helps')
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.create_subscription(JointState, '/joint_states', self.on_js, 10)
+        self.create_subscription(Imu, '/imu', self.on_imu, 10)
+        self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
+        self.wheel = None; self.gyro = None; self.last = None
+        self.bias = 0.0; self.calib = []; self.yaw = 0.0; self.imuT = None; self.lastYaw = 0.0                     # أول ثانيتين الروبوت واقف: بنقيس الـ bias بتاع الـ gyro
+        self.truth = None; self.leg = 0; self.mode = 'go'; self.start = None
+        self.create_timer(0.02, self.tick)
+
+    def on_truth(self, m):
+        p, q = m.pose.pose.position, m.pose.pose.orientation
+        self.truth = (p.x, p.y, 2 * math.atan2(q.z, q.w))
+        if self.wheel is None: self.wheel = list(self.truth); self.gyro = list(self.truth)
+
+    def on_imu(self, m):
+        if self.calib is not None: self.calib.append(m.angular_velocity.z)
+        now = m.header.stamp.sec + m.header.stamp.nanosec * 1e-9
+        if self.calib is None and self.imuT is not None: self.yaw += (m.angular_velocity.z - self.bias) * (now - self.imuT)   # 100 مرة في الثانية
+        self.imuT = now
+
+    def on_js(self, m):
+        if self.wheel is None: return
+        now = self.get_clock().now().nanoseconds / 1e9
+        if self.last is None: self.last = list(m.position); self.lastT = now; return
+        dl, dr = (m.position[0] - self.last[0]) * R, (m.position[1] - self.last[1]) * R
+        dyaw = self.yaw - self.lastYaw; self.lastYaw = self.yaw
+        self.last = list(m.position); self.lastT = now
+        ds = (dl + dr) / 2
+        for p, dth in ((self.wheel, (dr - dl) / B), (self.gyro, dyaw)):
+            p[0] += ds * math.cos(p[2] + dth / 2); p[1] += ds * math.sin(p[2] + dth / 2); p[2] += dth
+
+    def tick(self):
+        if self.wheel is None: return
+        c = Twist()
+        if self.leg >= 12:                                  # 3 لفات × 4 أضلاع
+            self.pub.publish(c)
+            if self.mode != 'done':
+                self.mode = 'done'; tx, ty, tth = self.truth
+                for name, (x, y, th) in (('wheels only', self.wheel), ('wheels + gyro', self.gyro)):
+                    self.get_logger().info(f'{name:13s}: heading error {math.degrees(wrap(th - tth)):6.1f}°   position error {math.hypot(x - tx, y - ty) * 100:5.1f} cm')
+            return
+        if self.calib is not None:                           # الـ gyro بيقول قيمة صغيرة حتى وهو واقف (bias)
+            if len(self.calib) < 200: self.pub.publish(c); return
+            self.bias = sum(self.calib) / len(self.calib); self.calib = None
+            self.get_logger().info(f'gyro bias while standing still: {math.degrees(self.bias):.2f}°/s (that is {math.degrees(self.bias) * 60:.1f}° a minute, if you never correct it)')
+        p = self.gyro                                        # بنسوق بالـ gyro، ونقارن الاتنين بالحقيقة
+        if self.start is None: self.start = list(p)
+        if self.mode == 'go':
+            if math.hypot(p[0] - self.start[0], p[1] - self.start[1]) >= 1.0: self.mode = 'turn'; self.start = list(p)
+            else: c.linear.x = 0.18
+        else:
+            e = wrap(self.start[2] + math.pi / 2 - p[2])
+            if abs(e) < 0.01: self.mode = 'go'; self.leg += 1; self.start = None
+            else: c.angular.z = max(-1.5, min(1.5, 4 * e))
+        self.pub.publish(c)
+
+
+rclpy.init()
+rclpy.spin(GyroHelps())
+`}};_.pose={name:"روح لمكان واتجاه (polar controller)",world:"empty",files:{"pose.py":`import math
+import rclpy
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
+from geometry_msgs.msg import Twist
+
+wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi
+K_RHO, K_ALPHA, K_BETA = 0.5, 1.5, -0.6       # لازم K_RHO > 0، و K_BETA < 0، و K_ALPHA > K_RHO (Siegwart)
+
+
+class GoToPose(Node):
+    """روح لنقطة وتقف بزاوية معينة، في حركة واحدة ناعمة (من غير «لف، امشي، لف»).
+    ρ = المسافة للهدف، α = الهدف فين بالنسبة لقدام الروبوت، β = الزاوية اللي لسه محتاج يلفها في الآخر."""
+    def __init__(self):
+        super().__init__('go_to_pose')
+        self.goals = [(3.0, 1.0, math.pi / 2), (4.5, 4.0, math.pi), (1.5, 4.5, -math.pi / 2), (1.0, 1.0, 0.0)]
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.create_subscription(Odometry, '/odom', self.on_odom, 10)
+        self.t0 = None
+
+    def on_odom(self, m):
+        if not self.goals: self.pub.publish(Twist()); return
+        p, q = m.pose.pose.position, m.pose.pose.orientation
+        x, y, th = p.x, p.y, 2 * math.atan2(q.z, q.w)
+        gx, gy, gth = self.goals[0]
+        now = self.get_clock().now().nanoseconds / 1e9
+        if self.t0 is None: self.t0 = now
+        rho = math.hypot(gx - x, gy - y)
+        alpha = wrap(math.atan2(gy - y, gx - x) - th)
+        beta = wrap(gth - th - alpha)
+        if rho < 0.03 and abs(wrap(gth - th)) < 0.05:
+            self.get_logger().info(f'reached ({gx}, {gy}, {math.degrees(gth):.0f}°) in {now - self.t0:.1f} s · off by {rho * 100:.1f} cm and {math.degrees(wrap(gth - th)):.1f}°')
+            self.goals.pop(0); self.t0 = None; self.pub.publish(Twist()); return
+        v = K_RHO * rho
+        w = K_ALPHA * alpha + K_BETA * beta
+        if abs(alpha) > math.pi / 2: v = -v                 # الهدف ورا: ارجع لورا بدل ما تلف كتير
+        c = Twist(); c.linear.x = max(-0.22, min(0.22, v)); c.angular.z = max(-2.0, min(2.0, w))
+        self.pub.publish(c)
+
+
+rclpy.init()
+rclpy.spin(GoToPose())
+`}};_.pursuit={name:"Pure Pursuit: قد إيه تبص لقدام؟",world:"empty",files:{"pursuit.py":`import math
+import rclpy
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
+from geometry_msgs.msg import Twist, PoseStamped
+
+wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi
+PATH = [(0.6 + i * 0.02, 3.0 + 1.0 * math.sin((i * 0.02) * 1.4)) for i in range(240)]   # موجة sin طولها 4.8 متر
+V = 0.18
+
+
+class PurePursuit(Node):
+    """Pure Pursuit: بص على نقطة على المسار قدامك بمسافة L (lookahead)، ولف على قوس يوصلك ليها: κ = 2·sin(α) / L.
+    هنجرّب 3 قيم لـ L، ونقيس بُعد الروبوت الحقيقي عن المسار (cross-track error)."""
+    def __init__(self):
+        super().__init__('pure_pursuit')
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.reset = self.create_publisher(PoseStamped, '/sim/set_pose', 10)
+        self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
+        self.tries = [0.15, 0.4, 0.8]; self.err = []; self.t0 = None; self.i = 0; self.ready = 0
+        self.create_timer(0.05, self.tick)
+        self.pose = None
+
+    def on_truth(self, m):
+        p, q = m.pose.pose.position, m.pose.pose.orientation
+        self.pose = (p.x, p.y, 2 * math.atan2(q.z, q.w))
+
+    def start(self):
+        s = PoseStamped(); s.pose.position.x, s.pose.position.y = PATH[0]
+        th = math.atan2(PATH[1][1] - PATH[0][1], PATH[1][0] - PATH[0][0]) + 0.3      # بادئ مايل شوية عن المسار
+        s.pose.orientation.z, s.pose.orientation.w = math.sin(th / 2), math.cos(th / 2)
+        self.reset.publish(s); self.i = 0; self.err = []; self.ready = 10
+
+    def tick(self):
+        if self.pose is None: return
+        if not self.tries: self.pub.publish(Twist()); return
+        if self.t0 is None: self.start(); self.t0 = self.get_clock().now().nanoseconds / 1e9; return
+        if self.ready: self.ready -= 1; self.pub.publish(Twist()); return
+        L = self.tries[0]; x, y, th = self.pose
+        # أقرب نقطة على المسار (بندوّر قدام آخر نقطة بس)، و ده الـ cross-track error
+        near = min(range(self.i, min(self.i + 40, len(PATH))), key=lambda k: math.hypot(PATH[k][0] - x, PATH[k][1] - y))
+        self.i = near; self.err.append(math.hypot(PATH[near][0] - x, PATH[near][1] - y))
+        j = near
+        while j < len(PATH) - 1 and math.hypot(PATH[j][0] - x, PATH[j][1] - y) < L: j += 1
+        if near >= len(PATH) - 3:
+            t = self.get_clock().now().nanoseconds / 1e9 - self.t0
+            self.get_logger().info(f'lookahead {L:.2f} m: average error {sum(self.err) / len(self.err) * 100:4.1f} cm, worst {max(self.err) * 100:4.1f} cm, {t:.1f} s')
+            self.tries.pop(0); self.t0 = None; self.pub.publish(Twist()); return
+        alpha = wrap(math.atan2(PATH[j][1] - y, PATH[j][0] - x) - th)
+        c = Twist(); c.linear.x = V; c.angular.z = max(-2.5, min(2.5, V * 2 * math.sin(alpha) / L))
+        self.pub.publish(c)
+
+
+rclpy.init()
+rclpy.spin(PurePursuit())
+`}};_.limits={name:"حدود سرعة العجل",world:"empty",files:{"limits.py":`import math
+import rclpy
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
+from geometry_msgs.msg import Twist
+
+B = 0.160
+WHEEL_MAX = 0.22                     # أقصى سرعة لكل عجلة (m/s)
+
+
+def clip_each(v, w):                 # الغلط الشائع: كل عجلة تتقص لوحدها
+    vl, vr = v - w * B / 2, v + w * B / 2
+    vl, vr = max(-WHEEL_MAX, min(WHEEL_MAX, vl)), max(-WHEEL_MAX, min(WHEEL_MAX, vr))
+    return (vl + vr) / 2, (vr - vl) / B
+
+
+def scale_both(v, w):                # الصح: صغّر الاتنين بنفس النسبة، فالانحناء (ω/v) يفضل زي ما هو
+    vl, vr = v - w * B / 2, v + w * B / 2
+    k = max(1.0, abs(vl) / WHEEL_MAX, abs(vr) / WHEEL_MAX)
+    return v / k, w / k
+
+
+class Limits(Node):
+    """الأمر: v = 0.2 و ω = 1.5، يعني دايرة نص قطرها v/ω = 13 سم. بس العجلة اليمين محتاجة 0.32 m/s وأقصاها 0.22.
+    نقص الأمر بطريقتين، ونقيس الدايرة الحقيقية اللي الروبوت عملها."""
+    def __init__(self):
+        super().__init__('limits')
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
+        self.tries = [('clip each wheel', clip_each), ('scale both', scale_both)]; self.pose = None; self.t0 = None; self.track = []
+        self.create_timer(0.05, self.tick)
+
+    def on_truth(self, m):
+        p, q = m.pose.pose.position, m.pose.pose.orientation
+        self.pose = (p.x, p.y)
+
+    def tick(self):
+        if self.pose is None: return
+        if not self.tries: self.pub.publish(Twist()); return
+        name, f = self.tries[0]
+        now = self.get_clock().now().nanoseconds / 1e9
+        if self.t0 is None: self.t0 = now; self.track = []
+        v, w = f(0.2, 1.5)
+        if now - self.t0 < 2 * math.pi / w + 0.5:
+            c = Twist(); c.linear.x = v; c.angular.z = w; self.pub.publish(c); self.track.append(self.pose); return
+        xs = [p[0] for p in self.track[10:]]; ys = [p[1] for p in self.track[10:]]
+        r = ((max(xs) - min(xs)) + (max(ys) - min(ys))) / 4
+        self.get_logger().info(f'{name:15s}: v={v:.3f} ω={w:.3f} → circle radius {r * 100:.1f} cm (wanted {0.2 / 1.5 * 100:.1f} cm)')
+        self.tries.pop(0); self.t0 = None; self.pub.publish(Twist())
+
+
+rclpy.init()
+rclpy.spin(Limits())
+`}};_.calib={name:"معايرة المشي المستقيم",world:"empty",files:{"calib.py":`import math
+import rclpy
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
+from geometry_msgs.msg import Twist, PoseStamped
+
+T = 8.0                              # كل تجربة: 8 ثواني على خط مستقيم بسرعة 0.2
+
+
+class Calib(Node):
+    """معايرة: العجلتين مش متطابقتين، فالأمر "امشي مستقيم" بيطلع قوس. نمشي، نقيس الانحراف من الحقيقة (ground truth)،
+    نحسب trim (ω صغيرة بتعوّض)، ونعيد. 3 جولات: من غير تعويض، بعد أول تعويض، بعد التاني."""
+    def __init__(self):
+        super().__init__('calib')
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.reset = self.create_publisher(PoseStamped, '/sim/set_pose', 10)
+        self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
+        self.trim = 0.0; self.run = 0; self.t0 = None; self.pose = None; self.wait = 0
+        self.create_timer(0.05, self.tick)
+
+    def on_truth(self, m):
+        p, q = m.pose.pose.position, m.pose.pose.orientation
+        self.pose = (p.x, p.y, 2 * math.atan2(q.z, q.w))
+
+    def tick(self):
+        if self.pose is None or self.run >= 3: self.pub.publish(Twist()); return
+        now = self.get_clock().now().nanoseconds / 1e9
+        if self.t0 is None:
+            s = PoseStamped(); s.pose.position.x, s.pose.position.y = 0.5, 2.0; s.pose.orientation.w = 1.0
+            self.reset.publish(s); self.t0 = now; self.wait = 10; return
+        if self.wait: self.wait -= 1; self.t0 = now; self.pub.publish(Twist()); return
+        if now - self.t0 < T:
+            c = Twist(); c.linear.x = 0.2; c.angular.z = self.trim; self.pub.publish(c); return
+        x, y, th = self.pose
+        self.get_logger().info(f'run {self.run + 1}: trim {self.trim:+.4f} rad/s → went {x - 0.5:.2f} m, sideways {y - 2.0:+.3f} m, heading {math.degrees(th):+.1f}°')
+        self.trim -= th / T          # الانحراف في الاتجاه ÷ الزمن = قد إيه الروبوت بيلف لوحده
+        self.run += 1; self.t0 = None; self.pub.publish(Twist())
+
+
+rclpy.init()
+rclpy.spin(Calib())
+`}};_.turn={name:"لف 90°: P ولا PD؟",world:"empty",files:{"turn.py":`import math
+import rclpy
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
+from sensor_msgs.msg import Imu
+from geometry_msgs.msg import Twist
+
+wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi
+TRIES = [('P  Kp=2', 2.0, 0.0), ('P  Kp=6', 6.0, 0.0), ('PD Kp=6 Kd=0.5', 6.0, 0.5)]
+
+
+class Turn(Node):
+    """لف 90° في مكانك، 4 مرات، بتلات متحكمات. الـ P بياخد الغلط في الاتجاه، والـ D بياخد سرعة اللف من الـ gyro.
+    بنقيس من الحقيقة (/ground_truth/odom): أقصى تعدية (overshoot)، والوقت لحد ما يستقر جوه ±2°."""
+    def __init__(self):
+        super().__init__('turn_pd')
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.create_subscription(Odometry, '/odom', self.on_odom, 10)
+        self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
+        self.create_subscription(Imu, '/imu', self.on_imu, 10)
+        self.th = None; self.truth = None; self.rate = 0.0
+        self.k = 0; self.turn = 0; self.goal = None; self.t0 = None; self.over = []; self.settle = []; self.peak = 0; self.inside = None
+        self.create_timer(0.02, self.tick)                # 50 مرة في الثانية
+
+    def on_odom(self, m): q = m.pose.pose.orientation; self.th = 2 * math.atan2(q.z, q.w)
+    def on_truth(self, m): q = m.pose.pose.orientation; self.truth = 2 * math.atan2(q.z, q.w)
+    def on_imu(self, m): self.rate = m.angular_velocity.z
+
+    def tick(self):
+        if self.th is None or self.truth is None: return
+        if self.k >= len(TRIES): self.pub.publish(Twist()); return
+        name, kp, kd = TRIES[self.k]
+        now = self.get_clock().now().nanoseconds / 1e9
+        if self.goal is None: self.goal = wrap(self.th + math.pi / 2); self.goalT = wrap(self.truth + math.pi / 2); self.t0 = now; self.peak = 0; self.inside = None
+        e = wrap(self.goal - self.th)
+        c = Twist(); c.angular.z = kp * e - kd * self.rate     # D على القراية: سرعة اللف من الـ gyro
+        self.pub.publish(c)
+        eT = math.degrees(wrap(self.truth - self.goalT))      # موجبة = عدّى الهدف
+        self.peak = max(self.peak, eT)
+        if abs(eT) < 2: self.inside = self.inside or now
+        else: self.inside = None
+        if now - self.t0 > 3.0:
+            self.over.append(self.peak); self.settle.append((self.inside or now) - self.t0)
+            self.turn += 1; self.goal = None
+            if self.turn == 4:
+                self.get_logger().info(f'{name:15s}: overshoot {sum(self.over) / 4:4.1f}°, settles in {sum(self.settle) / 4:.2f} s')
+                self.k += 1; self.turn = 0; self.over = []; self.settle = []
+
+
+rclpy.init()
+rclpy.spin(Turn())
+`}};_.relay={name:"ضبط أوتوماتيك بالـ relay (Ziegler–Nichols)",world:"empty",files:{"relay.py":`import math
+import rclpy
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
+from sensor_msgs.msg import Imu
+from geometry_msgs.msg import Twist
+
+wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi
+D = 1.5                                            # قوة الـ relay: ω = +D أو −D
+
+
+class Relay(Node):
+    """ضبط أوتوماتيك (Åström–Hägglund 1984): بدل ما تزوّد Kp لحد ما يتذبذب، حط «relay»: لو الاتجاه أقل من الهدف لف بـ +D،
+    لو أكتر لف بـ −D. الروبوت بيتذبذب لوحده، ومن ارتفاع الذبذبة (a) وزمنها (Tu) بنحسب Ku = 4D/(πa).
+    بعدين قواعد Ziegler–Nichols بتدّينا Kp و Kd، ونجرّبهم على لفة 90°."""
+    def __init__(self):
+        super().__init__('relay_tune')
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.create_subscription(Odometry, '/odom', self.on_odom, 10)
+        self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
+        self.create_subscription(Imu, '/imu', self.on_imu, 10)
+        self.th = None; self.truth = None; self.rate = 0.0; self.ref = None; self.sign = 1
+        self.flips = []; self.hi = -9; self.lo = 9; self.peaks = []; self.mode = 'relay'; self.t0 = None
+        self.create_timer(0.02, self.tick)
+
+    def on_odom(self, m): q = m.pose.pose.orientation; self.th = 2 * math.atan2(q.z, q.w)
+    def on_truth(self, m): q = m.pose.pose.orientation; self.truth = 2 * math.atan2(q.z, q.w)
+    def on_imu(self, m): self.rate = m.angular_velocity.z
+
+    def tick(self):
+        if self.th is None or self.truth is None: return
+        now = self.get_clock().now().nanoseconds / 1e9
+        if self.ref is None: self.ref = self.th
+        if self.mode == 'relay':
+            e = wrap(self.ref - self.th)
+            s = 1 if e > 0 else -1
+            if s != self.sign:                       # الـ relay قلب: نسجّل الوقت وأعلى وأوطى نقطة في النص اللي فات
+                self.flips.append(now); self.sign = s
+                if len(self.flips) > 2: self.peaks.append(self.hi - self.lo); self.hi, self.lo = -9, 9
+            self.hi = max(self.hi, -e); self.lo = min(self.lo, -e)
+            c = Twist(); c.angular.z = D * s; self.pub.publish(c)
+            if len(self.flips) >= 12:                # 6 دورات، ونسيب أول دورتين
+                a = sum(self.peaks[2:]) / len(self.peaks[2:]) / 2                 # نص المسافة من القمة للقاع
+                Tu = (self.flips[-1] - self.flips[3]) / ((len(self.flips) - 4) / 2)
+                self.Ku = 4 * D / (math.pi * a); self.Tu = Tu
+                self.get_logger().info(f'relay: swings ±{math.degrees(a):.1f}° every {Tu:.2f} s → Ku = {self.Ku:.1f}, Tu = {Tu:.2f} s')
+                self.sets = [('Ziegler–Nichols PD', 0.8 * self.Ku, 0.1 * self.Ku * Tu),       # Kp = 0.8 Ku، Kd = Kp·Tu/8
+                             ('ZN «no overshoot»', 0.2 * self.Ku, 0.066 * self.Ku * Tu)]
+                self.mode = 'test'; self.turns = 0; self.goal = None; self.pub.publish(Twist())
+            return
+        if self.mode == 'test':
+            name, self.kp, self.kd = self.sets[0]
+            if self.goal is None:
+                self.goal = wrap(self.th + math.pi / 2); self.goalT = wrap(self.truth + math.pi / 2); self.t0 = now; self.peak = 0; self.inside = None
+            c = Twist(); c.angular.z = self.kp * wrap(self.goal - self.th) - self.kd * self.rate; self.pub.publish(c)
+            eT = math.degrees(wrap(self.truth - self.goalT)); self.peak = max(self.peak, eT)
+            self.inside = (self.inside or now) if abs(eT) < 2 else None
+            if now - self.t0 > 3:
+                self.res = getattr(self, 'res', []) + [(self.peak, (self.inside or now) - self.t0)]
+                self.turns += 1; self.goal = None
+                if self.turns == 3:
+                    o = sum(r[0] for r in self.res) / 3; t = sum(r[1] for r in self.res) / 3
+                    self.get_logger().info(f'{name:19s} Kp = {self.kp:5.2f}, Kd = {self.kd:.3f}: overshoot {o:4.1f}°, settles in {t:.2f} s')
+                    self.sets.pop(0); self.turns = 0; self.res = []
+                    if not self.sets: self.mode = 'done'; self.pub.publish(Twist())
+
+
+rclpy.init()
+rclpy.spin(Relay())
+`}};_.linepd={name:"متتبّع خط بـ PD: إيه اللي بيحدد السرعة؟",world:"line",files:{"linepd.py":`import math
+import rclpy
+from rclpy.node import Node
+from nav_msgs.msg import Odometry
+from std_msgs.msg import UInt8MultiArray
+from geometry_msgs.msg import Twist, PoseStamped
+
+TRACK = [(1, 1), (5, 1), (5.6, 1.6), (5.6, 2.4), (5, 3), (1, 3), (0.4, 2.4), (0.4, 1.6), (1, 1)]
+TRIES = [('P  at 0.15', 0.15, 3.0, 0.0, False), ('P  at 0.22', 0.22, 3.0, 0.0, False), ('PD at 0.22', 0.22, 6.0, 0.4, False), ('PD + slow down', 0.22, 6.0, 0.4, True)]
+
+
+def off_track(x, y):                       # أقرب مسافة من الروبوت للخط (من الحقيقة)
+    best = 9
+    for (ax, ay), (bx, by) in zip(TRACK, TRACK[1:]):
+        dx, dy = bx - ax, by - ay; t = max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+        best = min(best, math.hypot(ax + t * dx - x, ay + t * dy - y))
+    return best
+
+
+class LinePD(Node):
+    """3 حساسات بس (0 أو 1)، بس نعمل منهم رقم: الغلط e من −1 (الخط يمين) لـ +1 (الخط شمال)، و ±2 لو ضاع.
+    P: ω = Kp·e. PD: نزوّد Kd·(تغيّر e في الثانية). بنمشي 6.5 متر (نص التراك، فيه 4 كورنرات)، ونجرّب: P بطيء، و P سريع، و PD سريع، و PD سريع بيهدّي في الكورنر."""
+    def __init__(self):
+        super().__init__('line_pd')
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.reset = self.create_publisher(PoseStamped, '/sim/set_pose', 10)
+        self.create_subscription(UInt8MultiArray, '/line_sensors', self.on_line, 10)
+        self.create_subscription(Odometry, '/ground_truth/odom', self.on_truth, 10)
+        self.e = 0.0; self.lastE = 0.0; self.lastT = None; self.pos = None; self.run = None; self.wait = 0
+        self.create_timer(0.02, self.tick)
+
+    def on_truth(self, m): self.pos = (m.pose.pose.position.x, m.pose.pose.position.y)
+
+    def on_line(self, m):
+        left, mid, right = m.data
+        if left and mid: self.e = 0.5
+        elif right and mid: self.e = -0.5
+        elif left: self.e = 1.0
+        elif right: self.e = -1.0
+        elif mid: self.e = 0.0
+        else: self.e = 2.0 if self.e > 0 else -2.0       # ضاع: افتكر كان فين
+        self.lost = getattr(self, 'lost', 0) + (not (left or mid or right))
+
+    def tick(self):
+        if self.pos is None: return
+        now = self.get_clock().now().nanoseconds / 1e9
+        if self.run is None:
+            if not TRIES: self.pub.publish(Twist()); return
+            s = PoseStamped(); s.pose.position.x, s.pose.position.y = 1.6, 1.0; s.pose.orientation.w = 1.0
+            self.reset.publish(s); self.wait = 15; self.run = TRIES.pop(0); self.dist = 0; self.last = None; self.errs = []; self.lost = 0; self.t0 = now; return
+        if self.wait: self.wait -= 1; self.t0 = now; self.last = self.pos; self.lastE = self.e; self.lastT = now; self.pub.publish(Twist()); return
+        name, v, kp, kd, slow = self.run
+        raw = (self.e - self.lastE) / max(1e-3, now - self.lastT); self.lastE = self.e; self.lastT = now
+        self.de = 0.7 * getattr(self, 'de', 0.0) + 0.3 * raw          # D من غير فلتر بيبقى نبضات: low-pass
+        de = self.de
+        if slow: v = v * (1 - 0.35 * abs(self.e))                     # الغلط كبير = كورنر: هدّي
+        c = Twist(); c.linear.x = v; c.angular.z = max(-2.84, min(2.84, kp * self.e + kd * de)); self.pub.publish(c)
+        self.dist += math.hypot(self.pos[0] - self.last[0], self.pos[1] - self.last[1]); self.last = self.pos
+        self.errs.append(off_track(*self.pos))
+        if self.dist > 6.5 or now - self.t0 > 60:
+            self.get_logger().info(f'{name:15s}: {now - self.t0:4.1f} s, off the line {sum(self.errs) / len(self.errs) * 100:3.1f} cm on average, worst {max(self.errs) * 100:4.1f} cm, line lost {self.lost} times')
+            self.run = None; self.pub.publish(Twist())
+
+
+rclpy.init()
+rclpy.spin(LinePD())
+`}};const ks={teleop:{icon:"🎮",level:1,desc:"سوق بالأسهم، واكتب أوامر ros2 في التيرمنال، وnode بتحذّرك قبل ما تخبط.",look:"rqt_graph و ros2 topic echo /odom"},avoid:{icon:"🚧",level:1,desc:"الروبوت بيمشي، ولو فيه حاجة قدامه في الليزر بيلف.",look:"RViz: نقط الـ LaserScan"},line:{icon:"➖",level:1,desc:"3 حساسات تحت الروبوت بتشوف الخط الأسود، والروبوت بيمشي عليه.",look:"ros2 topic echo /line_sensors"},pid:{icon:"🎯",level:2,desc:"P و I و D على المسافة من الحيطة. غيّر المعاملات من التيرمنال وشوف الفرق في الرسم.",look:"rqt_plot: /distance_error"},wall:{icon:"🧱",level:2,desc:"يمشي والحيطة على يمينه على بعد ثابت، بشعاعين ليزر للمسافة والزاوية.",look:"ros2 param set /wall_follower ka 0.0"},goal:{icon:"📍",level:2,desc:"يروح لأربع نقط بالـ odometry. هل وصل فعلًا؟",look:"RViz مع Ground truth"},safety:{icon:"🛑",level:2,desc:"سوّاق متهوّر، و node أمان في النص بتفرمل قبل الخبطة. ملفين = برنامجين.",look:"rqt_graph: /cmd_vel_raw ← → /cmd_vel"},patrol:{icon:"🔁",level:2,desc:"دورية على ممرات المخزن ووقفة عند كل نقطة، لفة ورا لفة.",look:"RViz: الـ odometry بتبعد عن الحقيقة"},team:{icon:"🗺",level:3,desc:"اتنين nodes مع بعض: واحدة بتسوق، والتانية بترسم المسار والعوائق القريبة في RViz.",look:"RViz: Path و Marker"},mecanum:{icon:"🛞",level:2,desc:"روبوت بـ 4 عجل mecanum: يمشي جنب ومايل من غير ما يلف، ويلف حوالين نقطة وهو باصص لها. وبيطبع سرعة كل عجلة.",look:"rqt_plot: linear.x و linear.y"},ekf:{icon:"🎯",level:3,desc:"EKF بيدمج سرعة العجل والـ gyro والليزر على خريطة الأوضة. الـ odometry بتبعد، والـ EKF لأ.",look:"rqt_plot: /ekf/error و /odom_error"},mcl:{icon:"🎲",level:3,desc:"Particle filter: 400 تخمين في المتاهة، وبعد كام لفة كلهم بيتجمعوا عند الروبوت الحقيقي.",look:"RViz: الـ Marker البرتقاني (الجزيئات)"},mapping:{icon:"🗺",level:3,desc:"occupancy grid: كل شعاع ليزر بيقول «هنا فاضي» و«هنا حيطة». بالـ odometry الخريطة بتتلخبط، وبالحقيقة لأ.",look:"RViz: Map"},icp:{icon:"🧩",level:3,desc:"ICP: كل scan بيتركّب على اللي قبله، فالروبوت بيعرف اتحرك قد إيه من الليزر بدل العجل.",look:"rqt_plot: /icp_error و /odom_error"},slam:{icon:"🧭",level:3,desc:"SLAM صغير: بيبني الخريطة ويصلّح مكانه عليها في نفس الوقت.",look:"RViz: Map و Path"},astar:{icon:"⭐",level:3,desc:"A* بيخطط أقصر طريق آمن على خريطة المخزن (ومقارنة بـ Dijkstra)، و pure pursuit يمشي عليه.",look:"RViz: Path و Map"},nav2:{icon:"🧭",level:3,desc:"Nav2 صغير: action و costmap بطبقتين و A* و pure pursuit. الخريطة مافيهاش البراميل، والروبوت بيكتشفهم ويخطط تاني.",look:"RViz: Path و Map"},bc:{icon:"🧑‍🏫",level:3,desc:"المدرّس (wall follower) بيسوق دقيقة ونص، وشبكة عصبية صغيرة بتتعلم منه وبعدين بتسوق لوحدها. وفيه DAgger.",look:"output: الفرق عن المدرّس والخبطات"},qlearn:{icon:"🏆",level:3,desc:"Q-learning: الروبوت بيجرب ويخبط ويتعلم. بعد كام دقيقة بيمشي مسافات أطول من غير ما يخبط.",look:"output: خطوات قبل الخبطة"},lang:{icon:"🗣",level:3,desc:"اكتب للروبوت جملة بالعربي أو الإنجليزي: بيقسمها لمهارات (امشي، لف، دوّر على مكان فاضي، ارجع البيت)، ويسأل الليزر قبل كل مهارة «أقدر؟».",look:"output: الخطة وكل مهارة اتنفذت"},action:{icon:"📦",level:3,desc:"Action server بواجهة Nav2 و client بيبعت 3 أهداف، ويلغي واحد في النص.",look:"ros2 action list والـ output"},kin:{icon:"🛞",level:2,desc:"v و ω ← سرعة كل عجلة، ودايرة نص قطرها v/ω. الروبوت مايقدرش يمشي جنب.",look:"RViz مع Ground truth"},odom:{icon:"📏",level:3,desc:"نفس الـ ticks بتلات طرق تكامل (Euler و midpoint و arc)، وبمعدّلين. الغلط بيكبر مع الـ dt.",look:"output: الغلط بالسنتي لكل طريقة"},gyro:{icon:"🧭",level:3,desc:"مربع 3 لفات: الاتجاه من العجل بيبعد، ومن الـ gyro (بعد معايرة الـ bias) بيفضل مظبوط.",look:"rqt_plot: /imu"},pose:{icon:"📍",level:3,desc:"متحكم ρ و α و β: يوصل للنقطة وهو باصص في اتجاه معيّن، ويرجع لورا لو الهدف وراه.",look:"RViz مع Ground truth"},pursuit:{icon:"🎯",level:3,desc:"مسار موجة و3 قيم lookahead. قريب = دقيق، بعيد = ناعم بس بيقطع المنحنيات.",look:"output: الـ cross-track error"},limits:{icon:"⚖️",level:2,desc:"الأمر أكبر من قدرة العجلة: تقص كل عجلة لوحدها (الدايرة تكبر) ولا تصغّر الاتنين بنفس النسبة (نفس الدايرة)؟",look:"output: نص قطر الدايرة"},calib:{icon:"🔧",level:2,desc:"الروبوت بيميل وهو ماشي مستقيم. نقيس الميل ونحسب trim، ونعيد لحد ما يمشي مستقيم.",look:"output: الانحراف في كل جولة"},turn:{icon:"↪️",level:2,desc:"تلات متحكمات للاتجاه: P هادي، و P قوي بيعدّي الهدف، و PD بالـ gyro بيفرمل قبل ما يوصل.",look:"output: الـ overshoot وزمن الاستقرار"},relay:{icon:"🔁",level:3,desc:"الروبوت بيتذبذب لوحده حوالين الهدف، ومن الذبذبة بنحسب Ku و Tu، وبعدين Kp و Kd بقواعد Ziegler–Nichols.",look:"output: Ku و Tu والنتيجة"},linepd:{icon:"🏁",level:3,desc:"3 حساسات بس. P بطيء، و P سريع، و PD سريع، و PD بيهدّي في الكورنر: مين بيفضل على الخط؟",look:"output: البعد عن الخط من الحقيقة"}},l=e=>document.getElementById(e),D=e=>{const s=l("toast");s.textContent=e,s.hidden=!1,clearTimeout(D.t),D.t=setTimeout(()=>{s.hidden=!0},2600)};if(!self.crossOriginIsolated&&"serviceWorker"in navigator&&location.protocol!=="file:"){let e=!1;try{e=sessionStorage.getItem("coi-tried-sim")==="1"}catch{}if(!e){try{sessionStorage.setItem("coi-tried-sim","1")}catch{}navigator.serviceWorker.register("/coi-sw.js",{scope:"/"}).then(s=>{s.active&&!navigator.serviceWorker.controller?location.reload():navigator.serviceWorker.ready.then(()=>location.reload())}).catch(()=>{})}}const _e=!!self.crossOriginIsolated;document.documentElement.classList.add("labDark");const Ve=()=>{if(innerWidth<=900){l("sim").style.height="";return}l("sim").style.height=Math.max(620,innerHeight-l("sim").getBoundingClientRect().top-scrollY)+"px"};Ve();addEventListener("resize",Ve);let Je="/vendor/pyodide/";{const e=new URLSearchParams(location.search).get("pyo");e&&/^\/[^/]/.test(e)&&(Je=location.origin+e.replace(/\/?$/,"/"))}const Ts=(e,s,t,o)=>[[e,s,e+t,s],[e+t,s,e+t,s+o],[e+t,s+o,e,s+o],[e,s+o,e,s]],X=(e,s)=>Ts(0,0,e,s),Ee={empty:{name:"غرفة فاضية",size:[6,6],walls:X(6,6),boxes:[],cylinders:[],balls:[],lines:[],start:[1,1,0]},corridor:{name:"ممر فيه لفّات",size:[8,5],walls:[...X(8,5),[0,1.2,6.2,1.2],[1.8,2.5,8,2.5],[0,3.8,6.2,3.8]],boxes:[],cylinders:[],balls:[],lines:[],start:[.6,.6,0]},maze:{name:"متاهة",size:[6,6],walls:[...X(6,6),[1.5,0,1.5,4.5],[3,1.5,3,6],[4.5,0,4.5,4.5],[1.5,4.5,2.4,4.5],[3.6,1.5,4.5,1.5]],boxes:[],cylinders:[],balls:[],lines:[],start:[.7,.7,Math.PI/2],goal:[5.3,5.3]},warehouse:{name:"مخزن",size:[10,8],walls:X(10,8),boxes:[[1.5,1.5,2.5,.6],[1.5,3.7,2.5,.6],[1.5,5.9,2.5,.6],[5.5,1.5,3,.6],[5.5,3.7,3,.6],[5.5,5.9,3,.6]],cylinders:[[4.8,4,.15],[9,.8,.2],[.6,7.2,.2]],balls:[],lines:[],start:[.6,.6,0]},arena:{name:"ملعب كورة",size:[5,4],walls:X(5,4),boxes:[],cylinders:[[1.2,2.8,.12],[3.8,1.1,.12]],balls:[[3.2,2.4,.05,"#FF8A1F"]],lines:[],start:[.8,.8,0]},line:{name:"تراك خط أسود",size:[6,4],walls:X(6,4),boxes:[],cylinders:[],balls:[],lines:[[[1,1],[5,1],[5.6,1.6],[5.6,2.4],[5,3],[1,3],[.4,2.4],[.4,1.6],[1,1]]],start:[1.6,1,0]}},ie={burger:{radius:.105,lidar:{x:-.032,range_max:3.5},sonar:{x:.09}},fast:{radius:.12,lidar:{x:0,range_max:8},sonar:{x:.11}},mecanum:{radius:.14,mec:!0,lidar:{x:0,range_max:6},sonar:{x:.13}}};let ge={};try{ge=JSON.parse(localStorage.getItem("robosim-worlds")||"{}")}catch{}const Ae=()=>({...Ee,...Object.fromEntries(Object.entries(ge).map(([e,s])=>["my:"+e,s]))});let U="warehouse",m=structuredClone(Ee[U]),b={},R=null;try{const e=JSON.parse(localStorage.getItem("robosim-files")||"null");e&&Object.keys(e).length&&(b=e)}catch{}Object.keys(b).length||(b={..._.avoid.files});R=Object.keys(b)[0];const Ne=vs(l("editor"),{doc:b[R],onRun:()=>ts(),onChange:e=>{b[R]=e,oe()}}),oe=()=>{try{localStorage.setItem("robosim-files",JSON.stringify(b))}catch{}};function ne(e){Ne.view.dispatch({changes:{from:0,to:Ne.view.state.doc.length,insert:e}})}function V(){const e=l("ftabs");e.innerHTML="";for(const t of Object.keys(b)){const o=document.createElement("button");o.className=t===R?"on":"",o.innerHTML="🐍 "+t+(Object.keys(b).length>1?'<span class="x" title="امسح الملف">✕</span>':""),o.onclick=r=>{if(r.target.classList.contains("x")){confirm("أمسح "+t+"؟")&&(delete b[t],R===t&&(R=Object.keys(b)[0]),ne(b[R]),oe(),V());return}R=t,ne(b[t]),V()},o.ondblclick=()=>{const r=prompt("اسم الملف",t);if(!r||r===t||b[r])return;const n=/\.py$/.test(r)?r:r+".py";b[n]=b[t],delete b[t],R=n,oe(),V()},e.appendChild(o)}const s=document.createElement("button");s.textContent="＋ node",s.title="ملف جديد = برنامج ROS 2 جديد",s.onclick=()=>{let t=1;for(;b["node"+t+".py"];)t++;const o="node"+t+".py";b[o]=`import rclpy
 from rclpy.node import Node
 
 
@@ -1647,25 +2214,25 @@ class MyNode(Node):
 
 rclpy.init()
 rclpy.spin(MyNode())
-`,E=o,ae(y[o]),oe(),J()},e.appendChild(s)}J();function Ts(e){const s=x[e];s&&(M&&Ce(),y={...s.files},E=Object.keys(y)[0],ae(y[E]),oe(),J(),Ze(s.world),s.plots&&(D.length=0,D.push(...s.plots)),j("✨ "+s.name+": دوس ▶ شغّل"))}const Ns={1:"🟢 مبتدئ",2:"🟡 متوسط",3:"🔴 متقدم"};function Ue(){let e="";for(const s of[1,2,3]){e+=`<div class="exLvl">${Ns[s]}</div>`;for(const[t,o]of Object.entries(ks).filter(([,r])=>r.level===s)){const r=x[t],a=Pe()[r.world];e+=`<button class="exCard" data-k="${t}"><span class="t"><span class="ic">${o.icon}</span>${r.name}</span><span class="d">${o.desc}</span>
-        <span class="m"><span>🌍 ${a?a.name:r.world}</span><span dir="ltr">${Object.keys(r.files).length} × .py</span></span><span class="lk">👀 ${o.look}</span></button>`}}n("exGrid").innerHTML=e,n("exGrid").querySelectorAll(".exCard").forEach(s=>s.onclick=()=>{n("exDlg").close(),Ts(s.dataset.k)})}n("exBtn").onclick=()=>{Ue(),n("exDlg").showModal()};n("exClose").onclick=()=>n("exDlg").close();n("exDlg").addEventListener("click",e=>{e.target===n("exDlg")&&n("exDlg").close()});function Ke(){const e=n("worldSel");e.innerHTML="";for(const[s,t]of Object.entries(Pe()))e.insertAdjacentHTML("beforeend",`<option value="${s}">${s.startsWith("my:")?"⭐ ":""}${t.name}</option>`);e.value=U}function Ze(e){const s=Pe()[e];s&&(U=e,m=structuredClone(s),n("worldSel").value=e,K=[],xe=[],b=null,Z(),z&&Ie(),De())}{const e=new URLSearchParams(location.search).get("ex");e&&x[e]&&(y={...x[e].files},E=Object.keys(y)[0],ae(y[E]),J(),U=x[e].world,m=structuredClone(Me[U]),x[e].robot&&(n("robotSel").value=x[e].robot))}Ke();n("worldSel").onchange=()=>{M&&Ce(),Ze(n("worldSel").value)};let me=null,Ae=!1,M=!1,ne=null,Xe=null,X=null,b=null,K=[],xe=[],N=null,re={},ze=[],qe=[],Fe={};const ye=[];function I(e){M&&(ye.push(JSON.stringify(e)),es())}function es(){if(!X||!ye.length)return;const e=new Int32Array(X,0,2);if(Atomics.load(e,0)!==0)return;const s=new TextEncoder().encode(ye.shift());new Uint8Array(X,8,s.length).set(s),Atomics.store(e,1,s.length),Atomics.store(e,0,1),Atomics.notify(new Int32Array(X,0,1),0)}setInterval(es,15);function Ls(){ue&&(ne=new SharedArrayBuffer(12),Xe=new SharedArrayBuffer(16384),X=new SharedArrayBuffer(65536)),me=new Worker(new URL("/assets/py-worker-r1f8Rvp3.js",import.meta.url),{type:"module"}),me.onmessage=e=>{const s=e.data;if(s.type==="ready"){Ae=!0,n("runBtn").disabled=!1,ce(ue?"جاهز":"جاهز (من غير SharedArrayBuffer: التيرمنال والإيقاف المؤقت مش هيشتغلوا)");return}if(s.type==="fail"){ce("مقدرناش نحمّل بايثون");return}if(s.type==="out"){Ge(s.s,s.err);return}if(s.type==="simterm"){Q(s.s);return}if(s.type==="simframe"){Os(JSON.parse(s.s));return}s.type==="done"&&(M=!1,os(),ss(),ce(s.error?"وقف بغلطة":"وقف"),s.error&&!/KeyboardInterrupt/.test(s.error.msg)&&Ge(`
+`,R=o,ne(b[o]),oe(),V()},e.appendChild(s)}V();function Ss(e){const s=_[e];s&&(E&&Ce(),b={...s.files},R=Object.keys(b)[0],ne(b[R]),oe(),V(),Ze(s.world),s.plots&&(j.length=0,j.push(...s.plots)),D("✨ "+s.name+": دوس ▶ شغّل"))}const Ns={1:"🟢 مبتدئ",2:"🟡 متوسط",3:"🔴 متقدم"};function Ue(){let e="";for(const s of[1,2,3]){e+=`<div class="exLvl">${Ns[s]}</div>`;for(const[t,o]of Object.entries(ks).filter(([,r])=>r.level===s)){const r=_[t],n=Ae()[r.world];e+=`<button class="exCard" data-k="${t}"><span class="t"><span class="ic">${o.icon}</span>${r.name}</span><span class="d">${o.desc}</span>
+        <span class="m"><span>🌍 ${n?n.name:r.world}</span><span dir="ltr">${Object.keys(r.files).length} × .py</span></span><span class="lk">👀 ${o.look}</span></button>`}}l("exGrid").innerHTML=e,l("exGrid").querySelectorAll(".exCard").forEach(s=>s.onclick=()=>{l("exDlg").close(),Ss(s.dataset.k)})}l("exBtn").onclick=()=>{Ue(),l("exDlg").showModal()};l("exClose").onclick=()=>l("exDlg").close();l("exDlg").addEventListener("click",e=>{e.target===l("exDlg")&&l("exDlg").close()});function Qe(){const e=l("worldSel");e.innerHTML="";for(const[s,t]of Object.entries(Ae()))e.insertAdjacentHTML("beforeend",`<option value="${s}">${s.startsWith("my:")?"⭐ ":""}${t.name}</option>`);e.value=U}function Ze(e){const s=Ae()[e];s&&(U=e,m=structuredClone(s),l("worldSel").value=e,Q=[],we=[],w=null,Z(),z&&He(),je())}{const e=new URLSearchParams(location.search).get("ex");e&&_[e]&&(b={..._[e].files},R=Object.keys(b)[0],ne(b[R]),V(),U=_[e].world,m=structuredClone(Ee[U]),_[e].robot&&(l("robotSel").value=_[e].robot))}Qe();l("worldSel").onchange=()=>{E&&Ce(),Ze(l("worldSel").value)};let me=null,Me=!1,E=!1,le=null,$e=null,$=null,w=null,Q=[],we=[],N=null,re={},ze=[],qe=[],Fe={};const ye=[];function H(e){E&&(ye.push(JSON.stringify(e)),es())}function es(){if(!$||!ye.length)return;const e=new Int32Array($,0,2);if(Atomics.load(e,0)!==0)return;const s=new TextEncoder().encode(ye.shift());new Uint8Array($,8,s.length).set(s),Atomics.store(e,1,s.length),Atomics.store(e,0,1),Atomics.notify(new Int32Array($,0,1),0)}setInterval(es,15);function Ps(){_e&&(le=new SharedArrayBuffer(12),$e=new SharedArrayBuffer(16384),$=new SharedArrayBuffer(65536)),me=new Worker(new URL("/assets/py-worker-r1f8Rvp3.js",import.meta.url),{type:"module"}),me.onmessage=e=>{const s=e.data;if(s.type==="ready"){Me=!0,l("runBtn").disabled=!1,ce(_e?"جاهز":"جاهز (من غير SharedArrayBuffer: التيرمنال والإيقاف المؤقت مش هيشتغلوا)");return}if(s.type==="fail"){ce("مقدرناش نحمّل بايثون");return}if(s.type==="out"){Ge(s.s,s.err);return}if(s.type==="simterm"){J(s.s);return}if(s.type==="simframe"){Ls(JSON.parse(s.s));return}s.type==="done"&&(E=!1,os(),ss(),ce(s.error?"وقف بغلطة":"وقف"),s.error&&!/KeyboardInterrupt/.test(s.error.msg)&&Ge(`
 `+s.error.msg.split(`
 `).slice(-6).join(`
 `)+`
-`,!0))},me.postMessage({type:"init",url:Qe,ctl:ne,inp:Xe,sim:X})}Ls();const ce=e=>{n("status").textContent=e};function ss(){n("runBtn").disabled=M||!Ae,n("stopBtn").disabled=!M,n("pauseBtn").disabled=n("stepBtn").disabled=!M||!ue}function ts(){if(!Ae||M)return;y[E]=Ne.get(),oe();const e={...m},s=`import robo_sim, json
-robo_sim.launch(json.loads(${JSON.stringify(JSON.stringify(y))}), world=json.loads(${JSON.stringify(JSON.stringify(e))}), robot=${JSON.stringify(n("robotSel").value)}, rtf=${+n("rtf").value})
-`;M=!0,se=!1,n("pauseBtn").textContent="⏸",K=[],xe=[],N=null,ze=[],qe=[],Fe={},re={},D.forEach(t=>re[t]=[]),n("out").textContent="",Q(`
-# ▶ `+Object.keys(y).join(" + ")+" · العالم: "+m.name+`
-`),ne&&(new Uint8Array(ne,0,1)[0]=0),os(),me.postMessage({type:"run",code:s}),ss(),ce("شغّال"),setTimeout(()=>D.forEach(t=>I({op:"plot",spec:t})),1500)}let Le=0;function Ce(){M&&(I({op:"stop"}),clearTimeout(Le),Le=setTimeout(()=>{M&&ne&&(new Uint8Array(ne,0,1)[0]=2)},1500))}function os(){ye.length=0,clearTimeout(Le),X&&Atomics.store(new Int32Array(X,0,2),0,0)}n("runBtn").onclick=ts;n("stopBtn").onclick=Ce;let se=!1;n("pauseBtn").onclick=()=>{se=!se,I({op:se?"pause":"resume"}),n("pauseBtn").textContent=se?"▶":"⏸"};n("stepBtn").onclick=()=>{se=!0,n("pauseBtn").textContent="▶",I({op:"step",dt:.1})};n("rtf").onchange=()=>I({op:"rtf",v:+n("rtf").value});function Ge(e,s){const t=n("out"),o=document.createElement("span");(s||/\[(WARN|ERROR)\]/.test(e))&&(o.className="err"),o.textContent=e,t.appendChild(o),t.childNodes.length>800&&t.removeChild(t.firstChild),t.scrollTop=1e9}function Q(e,s){const t=n("termOut"),o=document.createElement("span");for(s&&(o.className=s),o.textContent=e,t.appendChild(o);t.childNodes.length>1500;)t.removeChild(t.firstChild);n("termBox").scrollTop=1e9}const le=[];let Y=0;Q(`# تيرمنال ros2: جرّب ros2 topic list، ros2 topic echo /odom، ros2 topic hz /scan، ros2 node info /robo_sim، ros2 interface show sensor_msgs/msg/LaserScan
+`,!0))},me.postMessage({type:"init",url:Je,ctl:le,inp:$e,sim:$})}Ps();const ce=e=>{l("status").textContent=e};function ss(){l("runBtn").disabled=E||!Me,l("stopBtn").disabled=!E,l("pauseBtn").disabled=l("stepBtn").disabled=!E||!_e}function ts(){if(!Me||E)return;b[R]=Ne.get(),oe();const e={...m},s=`import robo_sim, json
+robo_sim.launch(json.loads(${JSON.stringify(JSON.stringify(b))}), world=json.loads(${JSON.stringify(JSON.stringify(e))}), robot=${JSON.stringify(l("robotSel").value)}, rtf=${+l("rtf").value})
+`;E=!0,se=!1,l("pauseBtn").textContent="⏸",Q=[],we=[],N=null,ze=[],qe=[],Fe={},re={},j.forEach(t=>re[t]=[]),l("out").textContent="",J(`
+# ▶ `+Object.keys(b).join(" + ")+" · العالم: "+m.name+`
+`),le&&(new Uint8Array(le,0,1)[0]=0),os(),me.postMessage({type:"run",code:s}),ss(),ce("شغّال"),setTimeout(()=>j.forEach(t=>H({op:"plot",spec:t})),1500)}let Pe=0;function Ce(){E&&(H({op:"stop"}),clearTimeout(Pe),Pe=setTimeout(()=>{E&&le&&(new Uint8Array(le,0,1)[0]=2)},1500))}function os(){ye.length=0,clearTimeout(Pe),$&&Atomics.store(new Int32Array($,0,2),0,0)}l("runBtn").onclick=ts;l("stopBtn").onclick=Ce;let se=!1;l("pauseBtn").onclick=()=>{se=!se,H({op:se?"pause":"resume"}),l("pauseBtn").textContent=se?"▶":"⏸"};l("stepBtn").onclick=()=>{se=!0,l("pauseBtn").textContent="▶",H({op:"step",dt:.1})};l("rtf").onchange=()=>H({op:"rtf",v:+l("rtf").value});function Ge(e,s){const t=l("out"),o=document.createElement("span");(s||/\[(WARN|ERROR)\]/.test(e))&&(o.className="err"),o.textContent=e,t.appendChild(o),t.childNodes.length>800&&t.removeChild(t.firstChild),t.scrollTop=1e9}function J(e,s){const t=l("termOut"),o=document.createElement("span");for(s&&(o.className=s),o.textContent=e,t.appendChild(o);t.childNodes.length>1500;)t.removeChild(t.firstChild);l("termBox").scrollTop=1e9}const ae=[];let K=0;J(`# تيرمنال ros2: جرّب ros2 topic list، ros2 topic echo /odom، ros2 topic hz /scan، ros2 node info /robo_sim، ros2 interface show sensor_msgs/msg/LaserScan
 # Ctrl+C يوقّف echo و hz و pub
-`);n("termForm").onsubmit=e=>{e.preventDefault();const s=n("termIn").value.trim();if(s){if(le.push(s),Y=le.length,n("termIn").value="",Q("$ "+s+`
-`,"cmd"),s==="clear"){n("termOut").textContent="";return}if(!M){Q(`(شغّل المحاكاة الأول ▶: الأوامر بتكلّم الـ ROS graph وهو شغال)
-`,"err");return}if(!ue){Q(`(التيرمنال محتاج SharedArrayBuffer: حدّث الصفحة)
-`,"err");return}I({op:"cli",line:s})}};n("termIn").onkeydown=e=>{if(e.key==="ArrowUp"&&Y>0)Y--,n("termIn").value=le[Y],e.preventDefault();else if(e.key==="ArrowDown")Y=Math.min(le.length,Y+1),n("termIn").value=le[Y]||"",e.preventDefault();else if(e.key==="c"&&e.ctrlKey)I({op:"cli",line:"^C"}),e.preventDefault();else if(e.key==="Tab"){e.preventDefault();const s=n("termIn").value,t=s.split(" ").pop(),o=Object.keys(N&&N.topics||{}).concat((N&&N.nodes||[]).map(r=>"/"+r)).filter(r=>r.startsWith(t));o.length===1?n("termIn").value=s.slice(0,s.length-t.length)+o[0]+" ":o.length&&Q(o.join("  ")+`
-`)}};document.querySelectorAll(".btabs [role=tab]").forEach(e=>e.onclick=()=>{document.querySelectorAll(".btabs [role=tab]").forEach(s=>s.setAttribute("aria-selected",s===e)),n("termBox").hidden=e.dataset.b!=="term",n("out").hidden=e.dataset.b!=="out"});n("clrBtn").onclick=()=>{n("termOut").textContent="",n("out").textContent=""};function Os(e){if(e.kind!=="world"){b=e,N=e.graph||N,e.truth_path&&(K=e.truth_path),e.odom_path&&(xe=e.odom_path),ze=e.markers||[],qe=e.paths||[];for(const s of e.maps||[])Fe[s.topic]=s;for(const[s,t]of Object.entries(e.plots||{}))re[s]=t;n("clock").textContent="t = "+e.t.toFixed(2)+" s"+(e.paused?" ⏸":"")+(e.rtf!==1?" ×"+e.rtf:""),n("hud").textContent=`v ${e.v.toFixed(2)} m/s   ω ${e.w.toFixed(2)} rad/s
+`);l("termForm").onsubmit=e=>{e.preventDefault();const s=l("termIn").value.trim();if(s){if(ae.push(s),K=ae.length,l("termIn").value="",J("$ "+s+`
+`,"cmd"),s==="clear"){l("termOut").textContent="";return}if(!E){J(`(شغّل المحاكاة الأول ▶: الأوامر بتكلّم الـ ROS graph وهو شغال)
+`,"err");return}if(!_e){J(`(التيرمنال محتاج SharedArrayBuffer: حدّث الصفحة)
+`,"err");return}H({op:"cli",line:s})}};l("termIn").onkeydown=e=>{if(e.key==="ArrowUp"&&K>0)K--,l("termIn").value=ae[K],e.preventDefault();else if(e.key==="ArrowDown")K=Math.min(ae.length,K+1),l("termIn").value=ae[K]||"",e.preventDefault();else if(e.key==="c"&&e.ctrlKey)H({op:"cli",line:"^C"}),e.preventDefault();else if(e.key==="Tab"){e.preventDefault();const s=l("termIn").value,t=s.split(" ").pop(),o=Object.keys(N&&N.topics||{}).concat((N&&N.nodes||[]).map(r=>"/"+r)).filter(r=>r.startsWith(t));o.length===1?l("termIn").value=s.slice(0,s.length-t.length)+o[0]+" ":o.length&&J(o.join("  ")+`
+`)}};document.querySelectorAll(".btabs [role=tab]").forEach(e=>e.onclick=()=>{document.querySelectorAll(".btabs [role=tab]").forEach(s=>s.setAttribute("aria-selected",s===e)),l("termBox").hidden=e.dataset.b!=="term",l("out").hidden=e.dataset.b!=="out"});l("clrBtn").onclick=()=>{l("termOut").textContent="",l("out").textContent=""};function Ls(e){if(e.kind!=="world"){w=e,N=e.graph||N,e.truth_path&&(Q=e.truth_path),e.odom_path&&(we=e.odom_path),ze=e.markers||[],qe=e.paths||[];for(const s of e.maps||[])Fe[s.topic]=s;for(const[s,t]of Object.entries(e.plots||{}))re[s]=t;l("clock").textContent="t = "+e.t.toFixed(2)+" s"+(e.paused?" ⏸":"")+(e.rtf!==1?" ×"+e.rtf:""),l("hud").textContent=`v ${e.v.toFixed(2)} m/s   ω ${e.w.toFixed(2)} rad/s
 truth (${e.truth[0].toFixed(2)}, ${e.truth[1].toFixed(2)}, ${(e.truth[2]*180/Math.PI).toFixed(0)}°)
 odom  (${e.odom[0].toFixed(2)}, ${e.odom[1].toFixed(2)}, ${(e.odom[2]*180/Math.PI).toFixed(0)}°)`+(e.bump?`
-💥 bumper`:""),T==="graph"&&$e(),Cs()}}setInterval(()=>{De(),T==="plot"&&Ws()},40);let T="world",z=!1,W=!1;const B=n("cvWorld"),fe=n("cvRviz");let g=60,We=20,Be=20;function je(e){const s=e.getBoundingClientRect(),t=devicePixelRatio||1;return(e.width!==Math.round(s.width*t)||e.height!==Math.round(s.height*t))&&(e.width=Math.round(s.width*t),e.height=Math.round(s.height*t)),t}const Rs=()=>innerWidth<=760?112:0;function Z(){const e=n("vbody").getBoundingClientRect(),s=Rs(),[t,o]=m.size;g=Math.max(14,Math.min((e.width-24)/t,(e.height-24-s)/o)),We=(e.width-t*g)/2,Be=s+(e.height-s-o*g)/2}addEventListener("resize",()=>{if(Z(),q){const e=n("three").getBoundingClientRect();q.setSize(e.width,e.height),C.aspect=e.width/e.height,C.updateProjectionMatrix()}});const h=e=>We+e*g,_=e=>n("vbody").getBoundingClientRect().height-Be-e*g;function be(e,s,t,o,r,a,f){if(e.save(),e.translate(h(s),_(t)),e.rotate(-o),e.globalAlpha=f?.45:1,ie[n("robotSel").value].mec){const l=a*.72*g;e.fillStyle=r,e.fillRect(-l,-l*.85,2*l,1.7*l),e.fillStyle="#0B1020";for(const[d,p]of[[1,1],[1,-1],[-1,1],[-1,-1]])e.fillRect(d*l*.62-l*.3,p*l*.98-l*.14,l*.6,l*.28);e.strokeStyle="#FFD43B",e.lineWidth=1.2;for(const[d,p]of[[1,1],[1,-1],[-1,1],[-1,-1]]){const v=d*l*.62,L=p*l*.98,c=d*p;e.beginPath(),e.moveTo(v-l*.2,L-c*l*.1),e.lineTo(v+l*.2,L+c*l*.1),e.stroke()}}else e.fillStyle=r,e.beginPath(),e.arc(0,0,a*g,0,7),e.fill(),e.fillStyle="#0B1020",e.fillRect(-a*.6*g,-a*1.05*g,a*1.2*g,a*.28*g),e.fillRect(-a*.6*g,a*.77*g,a*1.2*g,a*.28*g);e.strokeStyle="#fff",e.lineWidth=2,e.beginPath(),e.moveTo(0,0),e.lineTo(a*g,0),e.stroke(),e.restore()}function Es(e,s,t){const[o,r]=s.size;e.fillStyle="#EEF1F8",e.fillRect(h(0),_(r),o*g,r*g),e.strokeStyle="#D8DEEE",e.lineWidth=1,e.beginPath();for(let a=0;a<=o*2;a++)e.moveTo(h(a/2),_(0)),e.lineTo(h(a/2),_(r));for(let a=0;a<=r*2;a++)e.moveTo(h(0),_(a/2)),e.lineTo(h(o),_(a/2));e.stroke(),e.lineCap="round";for(const a of s.lines||[])e.strokeStyle="#111",e.lineWidth=Math.max(2,.036*g),e.beginPath(),a.forEach(([f,l],d)=>d?e.lineTo(h(f),_(l)):e.moveTo(h(f),_(l))),e.stroke();e.strokeStyle="#3A4466",e.lineWidth=Math.max(3,.05*g),e.beginPath();for(const[a,f,l,d]of s.walls)e.moveTo(h(a),_(f)),e.lineTo(h(l),_(d));e.stroke(),e.fillStyle="#8B95B8";for(const[a,f,l,d]of s.boxes||[])e.fillRect(h(a),_(f+d),l*g,d*g);e.fillStyle="#7884AA";for(const[a,f,l]of s.cylinders||[])e.beginPath(),e.arc(h(a),_(f),l*g,0,7),e.fill();s.goal&&(e.strokeStyle="#18B37E",e.lineWidth=3,e.beginPath(),e.arc(h(s.goal[0]),_(s.goal[1]),.15*g,0,7),e.stroke())}function de(e,s,t,o,r){!s||s.length<2||(e.strokeStyle=t,e.lineWidth=o,e.setLineDash(r||[]),e.beginPath(),s.forEach(([a,f],l)=>l?e.lineTo(h(a),_(f)):e.moveTo(h(a),_(f))),e.stroke(),e.setLineDash([]))}function De(){T==="world"&&!z?Ms():T==="world"&&z?Fs():T==="rviz"&&As()}function Ms(){const e=je(B),s=B.getContext("2d");s.setTransform(e,0,0,e,0,0),s.clearRect(0,0,B.width,B.height),Z(),Es(s,m);const t=ie[n("robotSel").value];if(b){const[o,r,a]=b.truth;if(b.scan){s.strokeStyle="rgba(255,60,60,.18)",s.lineWidth=1,s.beginPath();const f=o+t.lidar.x*Math.cos(a),l=r+t.lidar.x*Math.sin(a);b.scan.r.forEach((d,p)=>{if(d<0||p%3)return;const v=a+b.scan.a0+p*b.scan.da;s.moveTo(h(f),_(l)),s.lineTo(h(f+d*Math.cos(v)),_(l+d*Math.sin(v)))}),s.stroke()}de(s,K,"#18B37E",2);for(const[f,l,d,p]of b.balls||[])s.fillStyle=p,s.beginPath(),s.arc(h(f),_(l),d*g,0,7),s.fill();be(s,o,r,a,"#5B3DF5",t.radius)}else{for(const[f,l,d,p]of m.balls||[])s.fillStyle=p,s.beginPath(),s.arc(h(f),_(l),d*g,0,7),s.fill();const[o,r,a]=m.start;be(s,o,r,a,"#5B3DF5",t.radius)}W&&Ds(s)}const O={grid:!0,robot:!0,tf:!0,scan:!0,odomPath:!0,truth:!1,paths:!0,markers:!0,maps:!0,fixed:"odom"};function Ps(){const e=n("rvizOpts");e.innerHTML='<b>Global Options</b><label>Fixed Frame <select id="rvFixed"><option>odom</option><option value="world">world (ground truth)</option></select></label><b>Displays</b>'+[["grid","Grid"],["robot","RobotModel"],["tf","TF"],["scan","LaserScan /scan"],["odomPath","Odometry (trail)"],["truth","Ground truth (ghost)"],["paths","Path"],["markers","Marker"],["maps","Map"]].map(([s,t])=>`<label><input type="checkbox" data-k="${s}" ${O[s]?"checked":""}> ${t}</label>`).join(""),e.querySelectorAll("input").forEach(s=>s.onchange=()=>{O[s.dataset.k]=s.checked}),n("rvFixed").value=O.fixed,n("rvFixed").onchange=()=>{O.fixed=n("rvFixed").value}}Ps();function As(){const e=je(fe),s=fe.getContext("2d");s.setTransform(e,0,0,e,0,0),Z();const t=fe.width/e,o=fe.height/e;if(s.fillStyle="#303040",s.fillRect(0,0,t,o),O.grid){s.strokeStyle="#4A4A5C",s.lineWidth=1,s.beginPath();for(let p=-20;p<=40;p++)s.moveTo(h(p),0),s.lineTo(h(p),o),s.moveTo(0,_(p)),s.lineTo(t,_(p));s.stroke()}for(const p of Object.values(Fe))O.maps&&qs(s,p);if(!b){s.fillStyle="#AAB",s.font="14px system-ui",s.fillText("شغّل المحاكاة ▶ عشان RViz يستقبل /tf و /scan و /odom",20,30);return}const r=O.fixed==="world",[a,f,l]=r?b.truth:b.odom,d=ie[n("robotSel").value];if(O.truth&&!r&&be(s,b.truth[0],b.truth[1],b.truth[2],"#18B37E",d.radius,!0),O.odomPath&&de(s,r?K:xe,"#FF3B30",2),O.truth&&!r&&de(s,K,"rgba(24,179,126,.6)",2,[6,5]),O.scan&&b.scan){s.fillStyle="#FF2020";const p=a+d.lidar.x*Math.cos(l),v=f+d.lidar.x*Math.sin(l);b.scan.r.forEach((L,c)=>{if(L<0)return;const i=l+b.scan.a0+c*b.scan.da;s.fillRect(h(p+L*Math.cos(i))-1.5,_(v+L*Math.sin(i))-1.5,3,3)})}if(O.paths)for(const p of qe)de(s,p.pts,"#49C2FF",2);if(O.markers)for(const p of ze)zs(s,p);O.robot&&be(s,a,f,l,"#C9CED8",d.radius),O.tf&&(Se(s,0,0,0,"odom",.5),Se(s,a,f,l,"base_footprint",.25,14),Se(s,a+d.lidar.x*Math.cos(l),f+d.lidar.x*Math.sin(l),l,"base_scan",.15,-4))}function Se(e,s,t,o,r,a,f=-4){e.lineWidth=2.5,e.strokeStyle="#FF4040",e.beginPath(),e.moveTo(h(s),_(t)),e.lineTo(h(s+a*Math.cos(o)),_(t+a*Math.sin(o))),e.stroke(),e.strokeStyle="#40E040",e.beginPath(),e.moveTo(h(s),_(t)),e.lineTo(h(s-a*Math.sin(o)),_(t+a*Math.cos(o))),e.stroke(),e.fillStyle="#E8E8F0",e.font="11px ui-monospace, monospace",e.fillText(r,h(s)+6,_(t)+f)}function zs(e,s){const t=`rgba(${s.color[0]*255|0},${s.color[1]*255|0},${s.color[2]*255|0},${s.color[3]||1})`;if(e.fillStyle=t,e.strokeStyle=t,s.type===8||s.type===7||s.type===6)for(const[o,r]of s.pts){const a=Math.max(2,(s.sx||.05)*g);e.fillRect(h(o)-a/2,_(r)-a/2,a,a)}else if(s.type===4||s.type===5)e.lineWidth=Math.max(1,(s.sx||.02)*g),e.beginPath(),s.pts.forEach(([o,r],a)=>a&&(s.type===4||a%2)?e.lineTo(h(o),_(r)):e.moveTo(h(o),_(r))),e.stroke();else if(s.type===2||s.type===3)e.beginPath(),e.arc(h(s.x),_(s.y),Math.max(3,(s.sx||.1)*g/2),0,7),e.fill();else if(s.type===1){const o=(s.sx||.1)*g,r=(s.sy||.1)*g;e.fillRect(h(s.x)-o/2,_(s.y)-r/2,o,r)}else s.type===9?(e.font="13px system-ui",e.fillText(s.text,h(s.x),_(s.y))):s.type===0&&(e.lineWidth=3,e.beginPath(),e.moveTo(h(s.x),_(s.y)),e.lineTo(h(s.x+(s.sx||.3)),_(s.y)),e.stroke())}function qs(e,s){if(!s._img){const t=document.createElement("canvas");t.width=s.w,t.height=s.h;const o=t.getContext("2d"),r=o.createImageData(s.w,s.h);for(let a=0;a<s.h;a++)for(let f=0;f<s.w;f++){const l=s.data[a*s.w+f],d=((s.h-1-a)*s.w+f)*4,p=l<0?128:255-l*2.55;r.data[d]=r.data[d+1]=r.data[d+2]=p,r.data[d+3]=200}o.putImageData(r,0,0),s._img=t}e.imageSmoothingEnabled=!1,e.drawImage(s._img,h(s.ox),_(s.oy+s.h*s.res),s.w*s.res*g,s.h*s.res*g)}let q=null,A=null,C=null,he=null,V=null,Oe=null,Re=[];function Ie(){const e=n("three"),s=e.getBoundingClientRect();q||(q=new ls({antialias:!0}),q.setPixelRatio(devicePixelRatio||1),e.appendChild(q.domElement),C=new is(50,1,.05,100),he=new fs(C,q.domElement)),q.setSize(s.width||600,s.height||400),C.aspect=(s.width||600)/(s.height||400),C.updateProjectionMatrix(),A=new ps,A.background=new ms("#BFD3F2"),A.add(new cs(16777215,4478310,1.1));const t=new ds(16777215,1);t.position.set(3,-4,8),A.add(t);const[o,r]=m.size,a=new F(new He(o,r),new $({color:"#E4E8F2"}));a.position.set(o/2,r/2,0),A.add(a);const f=new hs(Math.max(o,r),Math.max(o,r)*2,12107990,13489123);f.rotation.x=Math.PI/2,f.position.set(Math.max(o,r)/2,Math.max(o,r)/2,.001),A.add(f);const l=new $({color:"#7782A8"});for(const[c,i,u,w]of m.walls){const S=Math.hypot(u-c,w-i)||.01,P=new F(new ve(S,.05,.3),l);P.position.set((c+u)/2,(i+w)/2,.15),P.rotation.z=Math.atan2(w-i,u-c),A.add(P)}for(const[c,i,u,w]of m.boxes||[]){const S=new F(new ve(u,w,.45),new $({color:"#B98A55"}));S.position.set(c+u/2,i+w/2,.225),A.add(S)}for(const[c,i,u]of m.cylinders||[]){const w=new F(new ke(u,u,.5,24),new $({color:"#5D6B9E"}));w.rotation.x=Math.PI/2,w.position.set(c,i,.25),A.add(w)}for(const c of m.lines||[])for(let i=1;i<c.length;i++){const[u,w]=c[i-1],[S,P]=c[i],ee=Math.hypot(S-u,P-w),G=new F(new He(ee,.036),new _s({color:"#111"}));G.position.set((u+S)/2,(w+P)/2,.002),G.rotation.z=Math.atan2(P-w,S-u),A.add(G)}Re=(m.balls||[]).map(([c,i,u,w])=>{const S=new F(new us(u,20,14),new $({color:w}));return S.position.set(c,i,u),A.add(S),S});const d=ie[n("robotSel").value];V=new gs;const p=new F(new ke(d.radius,d.radius,.12,32),new $({color:"#2A2F3E"}));p.rotation.x=Math.PI/2,p.position.z=.08,V.add(p);const v=new F(new ke(.035,.035,.03,20),new $({color:"#5B3DF5"}));v.rotation.x=Math.PI/2,v.position.set(d.lidar.x,0,.16),V.add(v);const L=new F(new ve(.05,.02,.02),new $({color:"#FFD43B"}));L.position.set(d.radius-.02,0,.15),V.add(L),A.add(V),Oe=new ys(new bs,new xs({color:16719904,size:.035})),A.add(Oe),C.up.set(0,0,1),C.position.set(o/2,-r*.55,Math.max(o,r)*.95),he.target.set(o/2,r/2,0),he.update()}function Fs(){q||Ie();const[e,s,t]=b?b.truth:m.start;if(V.position.set(e,s,0),V.rotation.z=t,b&&b.scan){const o=ie[n("robotSel").value],r=e+o.lidar.x*Math.cos(t),a=s+o.lidar.x*Math.sin(t),f=[];b.scan.r.forEach((l,d)=>{if(l<0)return;const p=t+b.scan.a0+d*b.scan.da;f.push(r+l*Math.cos(p),a+l*Math.sin(p),.17)}),Oe.geometry.setAttribute("position",new ws(f,3))}b&&(b.balls||[]).forEach((o,r)=>Re[r]&&Re[r].position.set(o[0],o[1],o[2])),he.update(),q.render(A,C)}n("dimBtn").onclick=()=>{z=!z,n("dimBtn").textContent=z?"2D":"3D",n("three").hidden=!z||T!=="world",n("cvWorld").hidden=z||T!=="world",z&&(W=!1,n("editBtn").classList.remove("on"),n("edTools").hidden=!0,Ie())};let Te=!0;function $e(){if(!N){n("graphBox").innerHTML='<p style="padding:20px;color:#8E9AC2">شغّل المحاكاة ▶ عشان تشوف الـ nodes والـ topics</p>';return}const e=/^\/(tf|tf_static|clock|robot_description|joint_states|parameter_events|rosout)$/,s=Object.entries(N.topics).filter(([c])=>!Te||!e.test(c)),t=N.nodes,o=t.filter(c=>s.some(([,i])=>i.pub.includes(c))&&!s.some(([,i])=>i.sub.includes(c))),r=t.filter(c=>o.includes(c)||c==="robo_sim"),a=t.filter(c=>!r.includes(c)),f=46,l=Math.max(r.length,a.length,s.length)*f+60,d=Math.max(760,n("graphBox").clientWidth-4),p={};r.forEach((c,i)=>p["n:"+c]=[110,50+i*f*Math.max(1,s.length/Math.max(1,r.length))]),a.forEach((c,i)=>p["n:"+c]=[d-110,50+i*f*Math.max(1,s.length/Math.max(1,a.length))]),s.forEach(([c],i)=>p["t:"+c]=[d/2,40+i*f]);let v=`<svg width="${d}" height="${l}" font-family="ui-monospace, monospace" font-size="12"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8E9AC2"/></marker></defs>`;const L=(c,i,u)=>{const[w,S]=p[c],[P,ee]=p[i],G=w+(P>w?85:-85),we=P+(P>w?-95:95);v+=`<path d="M${G},${S} C${(G+we)/2},${S} ${(G+we)/2},${ee} ${we},${ee}" fill="none" stroke="${u}" stroke-width="1.4" marker-end="url(#ah)"/>`};for(const[c,i]of s){for(const u of i.pub)p["n:"+u]&&L("n:"+u,"t:"+c,"#5B7BD5");for(const u of i.sub)p["n:"+u]&&L("t:"+c,"n:"+u,"#18B37E")}for(const c of t){const[i,u]=p["n:"+c];v+=`<ellipse cx="${i}" cy="${u}" rx="88" ry="17" fill="#1D2542" stroke="#7B5CFF"/><text x="${i}" y="${u+4}" text-anchor="middle" fill="#E6EBFF">/${c}</text>`}for(const[c,i]of s){const[u,w]=p["t:"+c];v+=`<rect x="${u-95}" y="${w-15}" width="190" height="30" rx="4" fill="#10162B" stroke="#3A4A7A"/><text x="${u}" y="${w+4}" text-anchor="middle" fill="#B8C4FF">${c}</text><title>${i.type}</title>`}v+="</svg>",n("graphBox").innerHTML=`<div style="padding:6px 10px;color:#8E9AC2;font:12px system-ui;direction:rtl"><label><input type="checkbox" id="gDbg" ${Te?"checked":""}> اخفي الـ topics بتاعة النظام (tf و clock…)</label> · الأزرق: publish، والأخضر: subscribe</div>`+v,n("gDbg").onchange=()=>{Te=n("gDbg").checked,$e()}}const D=["/odom.twist.twist.linear.x","/cmd_vel.linear.x"];{const e=new URLSearchParams(location.search).get("ex");e&&x[e]&&x[e].plots&&(D.length=0,D.push(...x[e].plots))}{let e=null;try{e=localStorage.getItem("robosim-files")}catch{}!e&&!new URLSearchParams(location.search).get("ex")&&setTimeout(()=>{Ue(),n("exDlg").showModal()},300)}const pe=["#FF5A5A","#49C2FF","#18B37E","#FFD43B","#B48CFF","#FF8A1F"];function Cs(){if(!N)return;const e=n("plotList");if(e.dataset.n===String(Object.keys(N.topics).length))return;e.dataset.n=Object.keys(N.topics).length;const s={"nav_msgs/msg/Odometry":["/pose/pose/position/x","/pose/pose/position/y","/twist/twist/linear/x","/twist/twist/angular/z"],"geometry_msgs/msg/Twist":["/linear/x","/angular/z"],"sensor_msgs/msg/Imu":["/angular_velocity/z","/linear_acceleration/x"],"sensor_msgs/msg/Range":["/range"]};e.innerHTML=Object.entries(N.topics).flatMap(([t,o])=>(s[o.type]||[]).map(r=>`<option value="${t}${r}">`)).join("")}n("plotForm").onsubmit=e=>{e.preventDefault();const s=n("plotIn").value.trim();if(!s)return;const o=Object.keys(N&&N.topics||{}).filter(a=>s.startsWith(a+"/")).sort((a,f)=>f.length-a.length)[0];if(!o){j("اكتب topic موجود، زي /odom/twist/twist/linear/x");return}const r=o+"."+s.slice(o.length+1).split("/").join(".");D.includes(r)||D.push(r),re[r]=re[r]||[],I({op:"plot",spec:r}),n("plotIn").value=""};function Ws(){const e=n("cvPlot"),s=je(e),t=e.getContext("2d");t.setTransform(s,0,0,s,0,0);const o=e.width/s,r=e.height/s;t.fillStyle="#10162B",t.fillRect(0,0,o,r);const a=D.map(i=>[i,re[i]||[]]).filter(([,i])=>i.length);if(t.fillStyle="#8E9AC2",t.font="12px ui-monospace, monospace",!a.length){t.fillText(M?"بيجمّع…":"شغّل المحاكاة ▶",20,30);return}const f=a.flatMap(([,i])=>i),l=Math.max(...f.map(i=>i[0])),d=l-20;let p=Math.min(...f.map(i=>i[1])),v=Math.max(...f.map(i=>i[1]));v-p<1e-6&&(v+=.5,p-=.5);const L=i=>50+(i-d)/20*(o-70),c=i=>r-30-(i-p)/(v-p)*(r-50);t.strokeStyle="#26304F",t.beginPath();for(let i=0;i<=4;i++){const u=p+(v-p)*i/4;t.moveTo(50,c(u)),t.lineTo(o-20,c(u)),t.fillText(u.toFixed(2),4,c(u)+4)}t.stroke(),a.forEach(([i,u],w)=>{t.strokeStyle=pe[w%pe.length],t.lineWidth=2,t.beginPath(),u.filter(S=>S[0]>=d).forEach(([S,P],ee)=>ee?t.lineTo(L(S),c(P)):t.moveTo(L(S),c(P))),t.stroke(),t.fillStyle=pe[w%pe.length],t.fillText(i.replace(".","/").split(".").join("/"),60,20+w*16)}),t.fillStyle="#8E9AC2",t.fillText("t (s) · آخر 20 ثانية",o-160,r-8)}document.querySelectorAll(".vtabs [role=tab]").forEach(e=>e.onclick=()=>{T=e.dataset.v,document.querySelectorAll(".vtabs [role=tab]").forEach(s=>s.setAttribute("aria-selected",s===e)),n("cvWorld").hidden=!(T==="world"&&!z),n("three").hidden=!(T==="world"&&z),n("cvRviz").hidden=T!=="rviz",n("graphBox").hidden=T!=="graph",n("plotBox").hidden=T!=="plot",n("rvizOpts").hidden=T!=="rviz",n("optWorld").hidden=T!=="world",n("edTools").hidden=!(T==="world"&&W),n("hud").hidden=T==="graph"||T==="plot",T==="graph"&&$e()});const ns={w:[.2,0],x:[-.2,0],a:[0,1.2],d:[0,-1.2],s:[0,0]};let Ye=null;function Ee(e){if(!M){j("شغّل المحاكاة الأول ▶");return}const[s,t]=ns[e];I({op:"key",v:s,w:t})}document.querySelectorAll(".teleop button").forEach(e=>{e.onpointerdown=()=>{Ee(e.dataset.k),Ye=setInterval(()=>Ee(e.dataset.k),100)},e.onpointerup=e.onpointerleave=()=>{clearInterval(Ye)}});n("vbody").addEventListener("keydown",e=>{const s={ArrowUp:"w",ArrowDown:"x",ArrowLeft:"a",ArrowRight:"d"," ":"s"}[e.key]||e.key.toLowerCase();ns[s]&&(Ee(s),e.preventDefault())});let R="wall",k=null,te=null;const Bs=[["wall","🧱 حيطة"],["box","📦 صندوق"],["cyl","⚪ عمود"],["ball","🟠 كورة"],["line","➖ خط أسود"],["start","🤖 البداية"],["goal","🎯 هدف"],["erase","🧽 امسح"]];function _e(){n("edTools").innerHTML=`<div class="row">${Bs.map(([e,s])=>`<button class="sb${R===e?" on":""}" data-t="${e}">${s}</button>`).join("")}</div>
+💥 bumper`:""),S==="graph"&&Ie(),Cs()}}setInterval(()=>{je(),S==="plot"&&Bs()},40);let S="world",z=!1,B=!1;const W=l("cvWorld"),fe=l("cvRviz");let y=60,Be=20,We=20;function De(e){const s=e.getBoundingClientRect(),t=devicePixelRatio||1;return(e.width!==Math.round(s.width*t)||e.height!==Math.round(s.height*t))&&(e.width=Math.round(s.width*t),e.height=Math.round(s.height*t)),t}const Os=()=>innerWidth<=760?112:0;function Z(){const e=l("vbody").getBoundingClientRect(),s=Os(),[t,o]=m.size;y=Math.max(14,Math.min((e.width-24)/t,(e.height-24-s)/o)),Be=(e.width-t*y)/2,We=s+(e.height-s-o*y)/2}addEventListener("resize",()=>{if(Z(),q){const e=l("three").getBoundingClientRect();q.setSize(e.width,e.height),C.aspect=e.width/e.height,C.updateProjectionMatrix()}});const h=e=>Be+e*y,u=e=>l("vbody").getBoundingClientRect().height-We-e*y;function be(e,s,t,o,r,n,f){if(e.save(),e.translate(h(s),u(t)),e.rotate(-o),e.globalAlpha=f?.45:1,ie[l("robotSel").value].mec){const a=n*.72*y;e.fillStyle=r,e.fillRect(-a,-a*.85,2*a,1.7*a),e.fillStyle="#0B1020";for(const[d,p]of[[1,1],[1,-1],[-1,1],[-1,-1]])e.fillRect(d*a*.62-a*.3,p*a*.98-a*.14,a*.6,a*.28);e.strokeStyle="#FFD43B",e.lineWidth=1.2;for(const[d,p]of[[1,1],[1,-1],[-1,1],[-1,-1]]){const v=d*a*.62,P=p*a*.98,c=d*p;e.beginPath(),e.moveTo(v-a*.2,P-c*a*.1),e.lineTo(v+a*.2,P+c*a*.1),e.stroke()}}else e.fillStyle=r,e.beginPath(),e.arc(0,0,n*y,0,7),e.fill(),e.fillStyle="#0B1020",e.fillRect(-n*.6*y,-n*1.05*y,n*1.2*y,n*.28*y),e.fillRect(-n*.6*y,n*.77*y,n*1.2*y,n*.28*y);e.strokeStyle="#fff",e.lineWidth=2,e.beginPath(),e.moveTo(0,0),e.lineTo(n*y,0),e.stroke(),e.restore()}function Rs(e,s,t){const[o,r]=s.size;e.fillStyle="#EEF1F8",e.fillRect(h(0),u(r),o*y,r*y),e.strokeStyle="#D8DEEE",e.lineWidth=1,e.beginPath();for(let n=0;n<=o*2;n++)e.moveTo(h(n/2),u(0)),e.lineTo(h(n/2),u(r));for(let n=0;n<=r*2;n++)e.moveTo(h(0),u(n/2)),e.lineTo(h(o),u(n/2));e.stroke(),e.lineCap="round";for(const n of s.lines||[])e.strokeStyle="#111",e.lineWidth=Math.max(2,.036*y),e.beginPath(),n.forEach(([f,a],d)=>d?e.lineTo(h(f),u(a)):e.moveTo(h(f),u(a))),e.stroke();e.strokeStyle="#3A4466",e.lineWidth=Math.max(3,.05*y),e.beginPath();for(const[n,f,a,d]of s.walls)e.moveTo(h(n),u(f)),e.lineTo(h(a),u(d));e.stroke(),e.fillStyle="#8B95B8";for(const[n,f,a,d]of s.boxes||[])e.fillRect(h(n),u(f+d),a*y,d*y);e.fillStyle="#7884AA";for(const[n,f,a]of s.cylinders||[])e.beginPath(),e.arc(h(n),u(f),a*y,0,7),e.fill();s.goal&&(e.strokeStyle="#18B37E",e.lineWidth=3,e.beginPath(),e.arc(h(s.goal[0]),u(s.goal[1]),.15*y,0,7),e.stroke())}function de(e,s,t,o,r){!s||s.length<2||(e.strokeStyle=t,e.lineWidth=o,e.setLineDash(r||[]),e.beginPath(),s.forEach(([n,f],a)=>a?e.lineTo(h(n),u(f)):e.moveTo(h(n),u(f))),e.stroke(),e.setLineDash([]))}function je(){S==="world"&&!z?Es():S==="world"&&z?Fs():S==="rviz"&&Ms()}function Es(){const e=De(W),s=W.getContext("2d");s.setTransform(e,0,0,e,0,0),s.clearRect(0,0,W.width,W.height),Z(),Rs(s,m);const t=ie[l("robotSel").value];if(w){const[o,r,n]=w.truth;if(w.scan){s.strokeStyle="rgba(255,60,60,.18)",s.lineWidth=1,s.beginPath();const f=o+t.lidar.x*Math.cos(n),a=r+t.lidar.x*Math.sin(n);w.scan.r.forEach((d,p)=>{if(d<0||p%3)return;const v=n+w.scan.a0+p*w.scan.da;s.moveTo(h(f),u(a)),s.lineTo(h(f+d*Math.cos(v)),u(a+d*Math.sin(v)))}),s.stroke()}de(s,Q,"#18B37E",2);for(const[f,a,d,p]of w.balls||[])s.fillStyle=p,s.beginPath(),s.arc(h(f),u(a),d*y,0,7),s.fill();be(s,o,r,n,"#5B3DF5",t.radius)}else{for(const[f,a,d,p]of m.balls||[])s.fillStyle=p,s.beginPath(),s.arc(h(f),u(a),d*y,0,7),s.fill();const[o,r,n]=m.start;be(s,o,r,n,"#5B3DF5",t.radius)}B&&js(s)}const L={grid:!0,robot:!0,tf:!0,scan:!0,odomPath:!0,truth:!1,paths:!0,markers:!0,maps:!0,fixed:"odom"};function As(){const e=l("rvizOpts");e.innerHTML='<b>Global Options</b><label>Fixed Frame <select id="rvFixed"><option>odom</option><option value="world">world (ground truth)</option></select></label><b>Displays</b>'+[["grid","Grid"],["robot","RobotModel"],["tf","TF"],["scan","LaserScan /scan"],["odomPath","Odometry (trail)"],["truth","Ground truth (ghost)"],["paths","Path"],["markers","Marker"],["maps","Map"]].map(([s,t])=>`<label><input type="checkbox" data-k="${s}" ${L[s]?"checked":""}> ${t}</label>`).join(""),e.querySelectorAll("input").forEach(s=>s.onchange=()=>{L[s.dataset.k]=s.checked}),l("rvFixed").value=L.fixed,l("rvFixed").onchange=()=>{L.fixed=l("rvFixed").value}}As();function Ms(){const e=De(fe),s=fe.getContext("2d");s.setTransform(e,0,0,e,0,0),Z();const t=fe.width/e,o=fe.height/e;if(s.fillStyle="#303040",s.fillRect(0,0,t,o),L.grid){s.strokeStyle="#4A4A5C",s.lineWidth=1,s.beginPath();for(let p=-20;p<=40;p++)s.moveTo(h(p),0),s.lineTo(h(p),o),s.moveTo(0,u(p)),s.lineTo(t,u(p));s.stroke()}for(const p of Object.values(Fe))L.maps&&qs(s,p);if(!w){s.fillStyle="#AAB",s.font="14px system-ui",s.fillText("شغّل المحاكاة ▶ عشان RViz يستقبل /tf و /scan و /odom",20,30);return}const r=L.fixed==="world",[n,f,a]=r?w.truth:w.odom,d=ie[l("robotSel").value];if(L.truth&&!r&&be(s,w.truth[0],w.truth[1],w.truth[2],"#18B37E",d.radius,!0),L.odomPath&&de(s,r?Q:we,"#FF3B30",2),L.truth&&!r&&de(s,Q,"rgba(24,179,126,.6)",2,[6,5]),L.scan&&w.scan){s.fillStyle="#FF2020";const p=n+d.lidar.x*Math.cos(a),v=f+d.lidar.x*Math.sin(a);w.scan.r.forEach((P,c)=>{if(P<0)return;const i=a+w.scan.a0+c*w.scan.da;s.fillRect(h(p+P*Math.cos(i))-1.5,u(v+P*Math.sin(i))-1.5,3,3)})}if(L.paths)for(const p of qe)de(s,p.pts,"#49C2FF",2);if(L.markers)for(const p of ze)zs(s,p);L.robot&&be(s,n,f,a,"#C9CED8",d.radius),L.tf&&(Te(s,0,0,0,"odom",.5),Te(s,n,f,a,"base_footprint",.25,14),Te(s,n+d.lidar.x*Math.cos(a),f+d.lidar.x*Math.sin(a),a,"base_scan",.15,-4))}function Te(e,s,t,o,r,n,f=-4){e.lineWidth=2.5,e.strokeStyle="#FF4040",e.beginPath(),e.moveTo(h(s),u(t)),e.lineTo(h(s+n*Math.cos(o)),u(t+n*Math.sin(o))),e.stroke(),e.strokeStyle="#40E040",e.beginPath(),e.moveTo(h(s),u(t)),e.lineTo(h(s-n*Math.sin(o)),u(t+n*Math.cos(o))),e.stroke(),e.fillStyle="#E8E8F0",e.font="11px ui-monospace, monospace",e.fillText(r,h(s)+6,u(t)+f)}function zs(e,s){const t=`rgba(${s.color[0]*255|0},${s.color[1]*255|0},${s.color[2]*255|0},${s.color[3]||1})`;if(e.fillStyle=t,e.strokeStyle=t,s.type===8||s.type===7||s.type===6)for(const[o,r]of s.pts){const n=Math.max(2,(s.sx||.05)*y);e.fillRect(h(o)-n/2,u(r)-n/2,n,n)}else if(s.type===4||s.type===5)e.lineWidth=Math.max(1,(s.sx||.02)*y),e.beginPath(),s.pts.forEach(([o,r],n)=>n&&(s.type===4||n%2)?e.lineTo(h(o),u(r)):e.moveTo(h(o),u(r))),e.stroke();else if(s.type===2||s.type===3)e.beginPath(),e.arc(h(s.x),u(s.y),Math.max(3,(s.sx||.1)*y/2),0,7),e.fill();else if(s.type===1){const o=(s.sx||.1)*y,r=(s.sy||.1)*y;e.fillRect(h(s.x)-o/2,u(s.y)-r/2,o,r)}else s.type===9?(e.font="13px system-ui",e.fillText(s.text,h(s.x),u(s.y))):s.type===0&&(e.lineWidth=3,e.beginPath(),e.moveTo(h(s.x),u(s.y)),e.lineTo(h(s.x+(s.sx||.3)),u(s.y)),e.stroke())}function qs(e,s){if(!s._img){const t=document.createElement("canvas");t.width=s.w,t.height=s.h;const o=t.getContext("2d"),r=o.createImageData(s.w,s.h);for(let n=0;n<s.h;n++)for(let f=0;f<s.w;f++){const a=s.data[n*s.w+f],d=((s.h-1-n)*s.w+f)*4,p=a<0?128:255-a*2.55;r.data[d]=r.data[d+1]=r.data[d+2]=p,r.data[d+3]=200}o.putImageData(r,0,0),s._img=t}e.imageSmoothingEnabled=!1,e.drawImage(s._img,h(s.ox),u(s.oy+s.h*s.res),s.w*s.res*y,s.h*s.res*y)}let q=null,M=null,C=null,he=null,Y=null,Le=null,Oe=[];function He(){const e=l("three"),s=e.getBoundingClientRect();q||(q=new as({antialias:!0}),q.setPixelRatio(devicePixelRatio||1),e.appendChild(q.domElement),C=new is(50,1,.05,100),he=new fs(C,q.domElement)),q.setSize(s.width||600,s.height||400),C.aspect=(s.width||600)/(s.height||400),C.updateProjectionMatrix(),M=new ps,M.background=new ms("#BFD3F2"),M.add(new cs(16777215,4478310,1.1));const t=new ds(16777215,1);t.position.set(3,-4,8),M.add(t);const[o,r]=m.size,n=new F(new Xe(o,r),new I({color:"#E4E8F2"}));n.position.set(o/2,r/2,0),M.add(n);const f=new hs(Math.max(o,r),Math.max(o,r)*2,12107990,13489123);f.rotation.x=Math.PI/2,f.position.set(Math.max(o,r)/2,Math.max(o,r)/2,.001),M.add(f);const a=new I({color:"#7782A8"});for(const[c,i,g,x]of m.walls){const T=Math.hypot(g-c,x-i)||.01,A=new F(new ve(T,.05,.3),a);A.position.set((c+g)/2,(i+x)/2,.15),A.rotation.z=Math.atan2(x-i,g-c),M.add(A)}for(const[c,i,g,x]of m.boxes||[]){const T=new F(new ve(g,x,.45),new I({color:"#B98A55"}));T.position.set(c+g/2,i+x/2,.225),M.add(T)}for(const[c,i,g]of m.cylinders||[]){const x=new F(new ke(g,g,.5,24),new I({color:"#5D6B9E"}));x.rotation.x=Math.PI/2,x.position.set(c,i,.25),M.add(x)}for(const c of m.lines||[])for(let i=1;i<c.length;i++){const[g,x]=c[i-1],[T,A]=c[i],ee=Math.hypot(T-g,A-x),G=new F(new Xe(ee,.036),new us({color:"#111"}));G.position.set((g+T)/2,(x+A)/2,.002),G.rotation.z=Math.atan2(A-x,T-g),M.add(G)}Oe=(m.balls||[]).map(([c,i,g,x])=>{const T=new F(new _s(g,20,14),new I({color:x}));return T.position.set(c,i,g),M.add(T),T});const d=ie[l("robotSel").value];Y=new gs;const p=new F(new ke(d.radius,d.radius,.12,32),new I({color:"#2A2F3E"}));p.rotation.x=Math.PI/2,p.position.z=.08,Y.add(p);const v=new F(new ke(.035,.035,.03,20),new I({color:"#5B3DF5"}));v.rotation.x=Math.PI/2,v.position.set(d.lidar.x,0,.16),Y.add(v);const P=new F(new ve(.05,.02,.02),new I({color:"#FFD43B"}));P.position.set(d.radius-.02,0,.15),Y.add(P),M.add(Y),Le=new ys(new bs,new ws({color:16719904,size:.035})),M.add(Le),C.up.set(0,0,1),C.position.set(o/2,-r*.55,Math.max(o,r)*.95),he.target.set(o/2,r/2,0),he.update()}function Fs(){q||He();const[e,s,t]=w?w.truth:m.start;if(Y.position.set(e,s,0),Y.rotation.z=t,w&&w.scan){const o=ie[l("robotSel").value],r=e+o.lidar.x*Math.cos(t),n=s+o.lidar.x*Math.sin(t),f=[];w.scan.r.forEach((a,d)=>{if(a<0)return;const p=t+w.scan.a0+d*w.scan.da;f.push(r+a*Math.cos(p),n+a*Math.sin(p),.17)}),Le.geometry.setAttribute("position",new xs(f,3))}w&&(w.balls||[]).forEach((o,r)=>Oe[r]&&Oe[r].position.set(o[0],o[1],o[2])),he.update(),q.render(M,C)}l("dimBtn").onclick=()=>{z=!z,l("dimBtn").textContent=z?"2D":"3D",l("three").hidden=!z||S!=="world",l("cvWorld").hidden=z||S!=="world",z&&(B=!1,l("editBtn").classList.remove("on"),l("edTools").hidden=!0,He())};let Se=!0;function Ie(){if(!N){l("graphBox").innerHTML='<p style="padding:20px;color:#8E9AC2">شغّل المحاكاة ▶ عشان تشوف الـ nodes والـ topics</p>';return}const e=/^\/(tf|tf_static|clock|robot_description|joint_states|parameter_events|rosout)$/,s=Object.entries(N.topics).filter(([c])=>!Se||!e.test(c)),t=N.nodes,o=t.filter(c=>s.some(([,i])=>i.pub.includes(c))&&!s.some(([,i])=>i.sub.includes(c))),r=t.filter(c=>o.includes(c)||c==="robo_sim"),n=t.filter(c=>!r.includes(c)),f=46,a=Math.max(r.length,n.length,s.length)*f+60,d=Math.max(760,l("graphBox").clientWidth-4),p={};r.forEach((c,i)=>p["n:"+c]=[110,50+i*f*Math.max(1,s.length/Math.max(1,r.length))]),n.forEach((c,i)=>p["n:"+c]=[d-110,50+i*f*Math.max(1,s.length/Math.max(1,n.length))]),s.forEach(([c],i)=>p["t:"+c]=[d/2,40+i*f]);let v=`<svg width="${d}" height="${a}" font-family="ui-monospace, monospace" font-size="12"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8E9AC2"/></marker></defs>`;const P=(c,i,g)=>{const[x,T]=p[c],[A,ee]=p[i],G=x+(A>x?85:-85),xe=A+(A>x?-95:95);v+=`<path d="M${G},${T} C${(G+xe)/2},${T} ${(G+xe)/2},${ee} ${xe},${ee}" fill="none" stroke="${g}" stroke-width="1.4" marker-end="url(#ah)"/>`};for(const[c,i]of s){for(const g of i.pub)p["n:"+g]&&P("n:"+g,"t:"+c,"#5B7BD5");for(const g of i.sub)p["n:"+g]&&P("t:"+c,"n:"+g,"#18B37E")}for(const c of t){const[i,g]=p["n:"+c];v+=`<ellipse cx="${i}" cy="${g}" rx="88" ry="17" fill="#1D2542" stroke="#7B5CFF"/><text x="${i}" y="${g+4}" text-anchor="middle" fill="#E6EBFF">/${c}</text>`}for(const[c,i]of s){const[g,x]=p["t:"+c];v+=`<rect x="${g-95}" y="${x-15}" width="190" height="30" rx="4" fill="#10162B" stroke="#3A4A7A"/><text x="${g}" y="${x+4}" text-anchor="middle" fill="#B8C4FF">${c}</text><title>${i.type}</title>`}v+="</svg>",l("graphBox").innerHTML=`<div style="padding:6px 10px;color:#8E9AC2;font:12px system-ui;direction:rtl"><label><input type="checkbox" id="gDbg" ${Se?"checked":""}> اخفي الـ topics بتاعة النظام (tf و clock…)</label> · الأزرق: publish، والأخضر: subscribe</div>`+v,l("gDbg").onchange=()=>{Se=l("gDbg").checked,Ie()}}const j=["/odom.twist.twist.linear.x","/cmd_vel.linear.x"];{const e=new URLSearchParams(location.search).get("ex");e&&_[e]&&_[e].plots&&(j.length=0,j.push(..._[e].plots))}{let e=null;try{e=localStorage.getItem("robosim-files")}catch{}!e&&!new URLSearchParams(location.search).get("ex")&&setTimeout(()=>{Ue(),l("exDlg").showModal()},300)}const pe=["#FF5A5A","#49C2FF","#18B37E","#FFD43B","#B48CFF","#FF8A1F"];function Cs(){if(!N)return;const e=l("plotList");if(e.dataset.n===String(Object.keys(N.topics).length))return;e.dataset.n=Object.keys(N.topics).length;const s={"nav_msgs/msg/Odometry":["/pose/pose/position/x","/pose/pose/position/y","/twist/twist/linear/x","/twist/twist/angular/z"],"geometry_msgs/msg/Twist":["/linear/x","/angular/z"],"sensor_msgs/msg/Imu":["/angular_velocity/z","/linear_acceleration/x"],"sensor_msgs/msg/Range":["/range"]};e.innerHTML=Object.entries(N.topics).flatMap(([t,o])=>(s[o.type]||[]).map(r=>`<option value="${t}${r}">`)).join("")}l("plotForm").onsubmit=e=>{e.preventDefault();const s=l("plotIn").value.trim();if(!s)return;const o=Object.keys(N&&N.topics||{}).filter(n=>s.startsWith(n+"/")).sort((n,f)=>f.length-n.length)[0];if(!o){D("اكتب topic موجود، زي /odom/twist/twist/linear/x");return}const r=o+"."+s.slice(o.length+1).split("/").join(".");j.includes(r)||j.push(r),re[r]=re[r]||[],H({op:"plot",spec:r}),l("plotIn").value=""};function Bs(){const e=l("cvPlot"),s=De(e),t=e.getContext("2d");t.setTransform(s,0,0,s,0,0);const o=e.width/s,r=e.height/s;t.fillStyle="#10162B",t.fillRect(0,0,o,r);const n=j.map(i=>[i,re[i]||[]]).filter(([,i])=>i.length);if(t.fillStyle="#8E9AC2",t.font="12px ui-monospace, monospace",!n.length){t.fillText(E?"بيجمّع…":"شغّل المحاكاة ▶",20,30);return}const f=n.flatMap(([,i])=>i),a=Math.max(...f.map(i=>i[0])),d=a-20;let p=Math.min(...f.map(i=>i[1])),v=Math.max(...f.map(i=>i[1]));v-p<1e-6&&(v+=.5,p-=.5);const P=i=>50+(i-d)/20*(o-70),c=i=>r-30-(i-p)/(v-p)*(r-50);t.strokeStyle="#26304F",t.beginPath();for(let i=0;i<=4;i++){const g=p+(v-p)*i/4;t.moveTo(50,c(g)),t.lineTo(o-20,c(g)),t.fillText(g.toFixed(2),4,c(g)+4)}t.stroke(),n.forEach(([i,g],x)=>{t.strokeStyle=pe[x%pe.length],t.lineWidth=2,t.beginPath(),g.filter(T=>T[0]>=d).forEach(([T,A],ee)=>ee?t.lineTo(P(T),c(A)):t.moveTo(P(T),c(A))),t.stroke(),t.fillStyle=pe[x%pe.length],t.fillText(i.replace(".","/").split(".").join("/"),60,20+x*16)}),t.fillStyle="#8E9AC2",t.fillText("t (s) · آخر 20 ثانية",o-160,r-8)}document.querySelectorAll(".vtabs [role=tab]").forEach(e=>e.onclick=()=>{S=e.dataset.v,document.querySelectorAll(".vtabs [role=tab]").forEach(s=>s.setAttribute("aria-selected",s===e)),l("cvWorld").hidden=!(S==="world"&&!z),l("three").hidden=!(S==="world"&&z),l("cvRviz").hidden=S!=="rviz",l("graphBox").hidden=S!=="graph",l("plotBox").hidden=S!=="plot",l("rvizOpts").hidden=S!=="rviz",l("optWorld").hidden=S!=="world",l("edTools").hidden=!(S==="world"&&B),l("hud").hidden=S==="graph"||S==="plot",S==="graph"&&Ie()});const ls={w:[.2,0],x:[-.2,0],a:[0,1.2],d:[0,-1.2],s:[0,0]};let Ke=null;function Re(e){if(!E){D("شغّل المحاكاة الأول ▶");return}const[s,t]=ls[e];H({op:"key",v:s,w:t})}document.querySelectorAll(".teleop button").forEach(e=>{e.onpointerdown=()=>{Re(e.dataset.k),Ke=setInterval(()=>Re(e.dataset.k),100)},e.onpointerup=e.onpointerleave=()=>{clearInterval(Ke)}});l("vbody").addEventListener("keydown",e=>{const s={ArrowUp:"w",ArrowDown:"x",ArrowLeft:"a",ArrowRight:"d"," ":"s"}[e.key]||e.key.toLowerCase();ls[s]&&(Re(s),e.preventDefault())});let O="wall",k=null,te=null;const Ws=[["wall","🧱 حيطة"],["box","📦 صندوق"],["cyl","⚪ عمود"],["ball","🟠 كورة"],["line","➖ خط أسود"],["start","🤖 البداية"],["goal","🎯 هدف"],["erase","🧽 امسح"]];function ue(){l("edTools").innerHTML=`<div class="row">${Ws.map(([e,s])=>`<button class="sb${O===e?" on":""}" data-t="${e}">${s}</button>`).join("")}</div>
   <div class="row">العرض <input id="edW" type="number" step="0.5" min="2" max="30" value="${m.size[0]}"> الطول <input id="edH" type="number" step="0.5" min="2" max="30" value="${m.size[1]}"> م</div>
   <div class="row"><button class="sb" id="edSave">💾 احفظ</button><button class="sb" id="edExport">⬇ JSON</button><label class="sb">⬆ JSON<input type="file" id="edImport" accept=".json" hidden></label><button class="sb" id="edClear">🗑 فاضي</button></div>
-  <small>اسحب عشان ترسم حيطة أو صندوق، ودوس للعمود والكورة. الخط الأسود: دوس نقطة نقطة، ودبل كليك يخلّصه. كل حاجة على شبكة 5 سم.</small>`,n("edTools").querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>{R=e.dataset.t,te=null,_e()}),n("edW").onchange=n("edH").onchange=()=>{const e=+n("edW").value,s=+n("edH").value;m.walls=m.walls.filter(t=>!rs(t)),m.size=[e,s],m.walls.unshift(...H(e,s)),Z()},n("edSave").onclick=()=>{const e=prompt("اسم العالم",m.name.startsWith("⭐")?m.name:"عالمي");if(e){m.name=e,ge[e]=structuredClone(m);try{localStorage.setItem("robosim-worlds",JSON.stringify(ge))}catch{}U="my:"+e,Ke(),j("💾 اتحفظ")}},n("edExport").onclick=()=>{const e=document.createElement("a");e.href=URL.createObjectURL(new Blob([JSON.stringify(m,null,1)],{type:"application/json"})),e.download=(m.name||"world")+".robosim.json",e.click()},n("edImport").onchange=async e=>{try{const s=JSON.parse(await e.target.files[0].text());if(!s.size||!s.walls)throw 0;m=s,Z(),_e(),j("⬆ اتحمّل")}catch{j("الملف ده مش عالم روبو سيم")}},n("edClear").onclick=()=>{m={name:"عالم جديد",size:m.size,walls:H(...m.size),boxes:[],cylinders:[],balls:[],lines:[],start:[.5,.5,0]},_e()}}const rs=([e,s,t,o])=>{const[r,a]=m.size;return s===0&&o===0||s===a&&o===a||e===0&&t===0||e===r&&t===r};n("editBtn").onclick=()=>{if(M){j("وقّف المحاكاة الأول عشان تعدّل العالم");return}W=!W,n("editBtn").classList.toggle("on",W),n("edTools").hidden=!W,W&&(b=null,K=[],U.startsWith("my:")||(m.name=m.name+" (نسخة)"),_e())};const Ve=e=>Math.round(e*20)/20;function as(e){const s=B.getBoundingClientRect();return[Ve((e.clientX-s.left-We)/g),Ve((s.height-Be-(e.clientY-s.top))/g)]}B.addEventListener("pointerdown",e=>{if(!W)return;const[s,t]=as(e);R==="wall"||R==="box"||R==="start"?k=[s,t,s,t]:R==="cyl"?m.cylinders.push([s,t,.15]):R==="ball"?m.balls.push([s,t,.05,"#FF8A1F"]):R==="goal"?m.goal=[s,t]:R==="line"?te?te.push([s,t]):(te=[[s,t]],m.lines.push(te)):R==="erase"&&js(s,t)});B.addEventListener("dblclick",()=>{te=null});B.addEventListener("pointermove",e=>{if(k){const[s,t]=as(e);k[2]=s,k[3]=t}});B.addEventListener("pointerup",()=>{if(!k)return;const[e,s,t,o]=k;k=null,R==="wall"&&Math.hypot(t-e,o-s)>.04?m.walls.push([e,s,t,o]):R==="box"&&Math.abs(t-e)>.04&&Math.abs(o-s)>.04?m.boxes.push([Math.min(e,t),Math.min(s,o),Math.abs(t-e),Math.abs(o-s)]):R==="start"&&(m.start=[e,s,Math.hypot(t-e,o-s)>.04?Math.atan2(o-s,t-e):m.start[2]])});function js(e,s){const t=(o,r,a,f)=>{const l=a-o,d=f-r,p=l*l+d*d||1e-9,v=Math.max(0,Math.min(1,((e-o)*l+(s-r)*d)/p));return Math.hypot(e-o-v*l,s-r-v*d)<.1};m.walls=m.walls.filter(o=>rs(o)||!t(...o)),m.boxes=m.boxes.filter(([o,r,a,f])=>!(e>o&&e<o+a&&s>r&&s<r+f)),m.cylinders=m.cylinders.filter(([o,r,a])=>Math.hypot(e-o,s-r)>a+.05),m.balls=m.balls.filter(([o,r])=>Math.hypot(e-o,s-r)>.12),m.lines=m.lines.filter(o=>!o.some(([r,a],f)=>f&&t(o[f-1][0],o[f-1][1],r,a)))}function Ds(e){k&&R==="wall"&&(e.strokeStyle="#7B5CFF",e.lineWidth=4,e.beginPath(),e.moveTo(h(k[0]),_(k[1])),e.lineTo(h(k[2]),_(k[3])),e.stroke()),k&&R==="box"&&(e.fillStyle="rgba(123,92,255,.4)",e.fillRect(h(Math.min(k[0],k[2])),_(Math.max(k[1],k[3])),Math.abs(k[2]-k[0])*g,Math.abs(k[3]-k[1])*g))}Z();De();
+  <small>اسحب عشان ترسم حيطة أو صندوق، ودوس للعمود والكورة. الخط الأسود: دوس نقطة نقطة، ودبل كليك يخلّصه. كل حاجة على شبكة 5 سم.</small>`,l("edTools").querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>{O=e.dataset.t,te=null,ue()}),l("edW").onchange=l("edH").onchange=()=>{const e=+l("edW").value,s=+l("edH").value;m.walls=m.walls.filter(t=>!rs(t)),m.size=[e,s],m.walls.unshift(...X(e,s)),Z()},l("edSave").onclick=()=>{const e=prompt("اسم العالم",m.name.startsWith("⭐")?m.name:"عالمي");if(e){m.name=e,ge[e]=structuredClone(m);try{localStorage.setItem("robosim-worlds",JSON.stringify(ge))}catch{}U="my:"+e,Qe(),D("💾 اتحفظ")}},l("edExport").onclick=()=>{const e=document.createElement("a");e.href=URL.createObjectURL(new Blob([JSON.stringify(m,null,1)],{type:"application/json"})),e.download=(m.name||"world")+".robosim.json",e.click()},l("edImport").onchange=async e=>{try{const s=JSON.parse(await e.target.files[0].text());if(!s.size||!s.walls)throw 0;m=s,Z(),ue(),D("⬆ اتحمّل")}catch{D("الملف ده مش عالم روبو سيم")}},l("edClear").onclick=()=>{m={name:"عالم جديد",size:m.size,walls:X(...m.size),boxes:[],cylinders:[],balls:[],lines:[],start:[.5,.5,0]},ue()}}const rs=([e,s,t,o])=>{const[r,n]=m.size;return s===0&&o===0||s===n&&o===n||e===0&&t===0||e===r&&t===r};l("editBtn").onclick=()=>{if(E){D("وقّف المحاكاة الأول عشان تعدّل العالم");return}B=!B,l("editBtn").classList.toggle("on",B),l("edTools").hidden=!B,B&&(w=null,Q=[],U.startsWith("my:")||(m.name=m.name+" (نسخة)"),ue())};const Ye=e=>Math.round(e*20)/20;function ns(e){const s=W.getBoundingClientRect();return[Ye((e.clientX-s.left-Be)/y),Ye((s.height-We-(e.clientY-s.top))/y)]}W.addEventListener("pointerdown",e=>{if(!B)return;const[s,t]=ns(e);O==="wall"||O==="box"||O==="start"?k=[s,t,s,t]:O==="cyl"?m.cylinders.push([s,t,.15]):O==="ball"?m.balls.push([s,t,.05,"#FF8A1F"]):O==="goal"?m.goal=[s,t]:O==="line"?te?te.push([s,t]):(te=[[s,t]],m.lines.push(te)):O==="erase"&&Ds(s,t)});W.addEventListener("dblclick",()=>{te=null});W.addEventListener("pointermove",e=>{if(k){const[s,t]=ns(e);k[2]=s,k[3]=t}});W.addEventListener("pointerup",()=>{if(!k)return;const[e,s,t,o]=k;k=null,O==="wall"&&Math.hypot(t-e,o-s)>.04?m.walls.push([e,s,t,o]):O==="box"&&Math.abs(t-e)>.04&&Math.abs(o-s)>.04?m.boxes.push([Math.min(e,t),Math.min(s,o),Math.abs(t-e),Math.abs(o-s)]):O==="start"&&(m.start=[e,s,Math.hypot(t-e,o-s)>.04?Math.atan2(o-s,t-e):m.start[2]])});function Ds(e,s){const t=(o,r,n,f)=>{const a=n-o,d=f-r,p=a*a+d*d||1e-9,v=Math.max(0,Math.min(1,((e-o)*a+(s-r)*d)/p));return Math.hypot(e-o-v*a,s-r-v*d)<.1};m.walls=m.walls.filter(o=>rs(o)||!t(...o)),m.boxes=m.boxes.filter(([o,r,n,f])=>!(e>o&&e<o+n&&s>r&&s<r+f)),m.cylinders=m.cylinders.filter(([o,r,n])=>Math.hypot(e-o,s-r)>n+.05),m.balls=m.balls.filter(([o,r])=>Math.hypot(e-o,s-r)>.12),m.lines=m.lines.filter(o=>!o.some(([r,n],f)=>f&&t(o[f-1][0],o[f-1][1],r,n)))}function js(e){k&&O==="wall"&&(e.strokeStyle="#7B5CFF",e.lineWidth=4,e.beginPath(),e.moveTo(h(k[0]),u(k[1])),e.lineTo(h(k[2]),u(k[3])),e.stroke()),k&&O==="box"&&(e.fillStyle="rgba(123,92,255,.4)",e.fillRect(h(Math.min(k[0],k[2])),u(Math.max(k[1],k[3])),Math.abs(k[2]-k[0])*y,Math.abs(k[3]-k[1])*y))}Z();je();
