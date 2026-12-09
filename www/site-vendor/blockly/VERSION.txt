@@ -1,0 +1,2 @@
+blockly 10.4.3 (Apache-2.0, https://github.com/google/blockly)
+Copied from node_modules/blockly so Robo Journey & Robo Block load locally and offline without cdn.jsdelivr.net.
