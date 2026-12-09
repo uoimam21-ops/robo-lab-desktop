@@ -19,15 +19,16 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <script src="/site-bar.js" defer></script>
   <script src="/spot.js" defer></script>
-  <script type="module" crossorigin src="/assets/montage-B0u2MKp2.js"></script>
+  <script type="module" crossorigin src="/assets/montage-U7E3SKbr.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-D7HrI6pR.js">
-  <link rel="modulepreload" crossorigin href="/assets/common-DZsr9deK.js">
+  <link rel="modulepreload" crossorigin href="/assets/common-3ZaQzOkt.js">
+  <link rel="modulepreload" crossorigin href="/assets/space-pan-ByDRSoIn.js">
   <link rel="modulepreload" crossorigin href="/assets/gest-C55zHO3v.js">
   <link rel="modulepreload" crossorigin href="/assets/fonts-BTYzBcCs.js">
   <link rel="modulepreload" crossorigin href="/assets/spot-steps-C9iX8YrD.js">
   <link rel="modulepreload" crossorigin href="/assets/kbfix-DXdTXjVo.js">
-  <link rel="stylesheet" crossorigin href="/assets/montage-DJpQ2Wxe.css">
+  <link rel="stylesheet" crossorigin href="/assets/montage-DqCFZY3l.css">
   <link rel="stylesheet" crossorigin href="/assets/lab-Ctwmy4wI.css">
 </head>
 <body class="mtg">
@@ -64,6 +65,7 @@
           <label class="addBox"><input type="file" id="fileIn" accept="image/*,video/*,audio/*" multiple hidden><i>➕</i><span>صور وفيديو من جهازي</span></label>
           <label class="addBox camOnly"><input type="file" id="camIn" accept="image/*,video/*" capture="environment" hidden><i>📷</i><span>صوّر دلوقتي</span></label>
           <button type="button" class="addBox" id="artBtn"><i>🎨</i><span>من روبو الرسام</span></button>
+          <button type="button" class="addBox" id="bdlBtn"><i>🏞</i><span>خلفيات روبو</span></button>
         </div>
         <p class="hint">دوس على أي صورة أو فيديو يتحط عند الخط الأحمر، أو اسحبه لتحت على الطبقة اللي عايزها.</p>
         <div class="lib" id="lib"></div>
@@ -81,10 +83,11 @@
       </section>
       <section class="mpane" data-pane="sound" hidden>
         <button class="btn ghost small rec" id="recBtn">🎙 سجّل صوتك</button>
+        <button class="btn ghost small rec" id="ttsBtn" title="اكتب كلام بالعربي المصري أو بالإنجليزي، وروبو يقوله بصوت طبيعي">🗣 صوت روبو من الكتابة</button>
+        <h3>🎵 موسيقى روبو</h3><div id="musBox" class="musBox"></div>
         <h3>مؤثرات صوتية</h3>
         <p class="hint">دوس ▶ تسمعها، ودوس على اسمها تتحط عند الخط الأحمر.</p>
         <div class="sfxGrid" id="sfxList"></div>
-        <p class="hint">🎶 الموسيقى قريب.</p>
       </section>
       <section class="mpane" data-pane="tpl" hidden>
         <p class="hint">فيديو جاهز تحط فيه صورك: دوس على قالب، وبعدين اختار صورة لكل 📷.</p>
@@ -235,6 +238,20 @@
   </div>
 </div>
 
+<div class="modal" id="artHowModal" hidden>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="ahT">
+    <div class="mHead"><h2 id="ahT">🎨 الرسمة جاية من روبو الرسام</h2><button class="x" id="artHowX" aria-label="إغلاق">✕</button></div>
+    <p class="sub">فيها <b id="artHowN"></b> طبقات. تحطها إزاي؟</p>
+    <div class="artHow"><button type="button" class="btn ghost" id="artHow1">🖼 صورة واحدة</button><button type="button" class="btn run" id="artHowL">🗂 كل طبقة لوحدها<small>تحرّك وتكبّر وتعمل حركة لكل طبقة، زي After Effects</small></button></div>
+  </div>
+</div>
+<div class="modal" id="bdlModal" hidden>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="bdlT">
+    <div class="mHead"><h2 id="bdlT">🏞 خلفيات روبو</h2><button class="x" id="bdlClose" aria-label="إغلاق">✕</button></div>
+    <p class="sub">خلفيات مجانية من روبو إيجيبت: دوس على خلفية تتحط عند الخط الأحمر.</p>
+    <div class="artGrid" id="bdlList"></div>
+  </div>
+</div>
 <div class="modal" id="artModal" hidden>
   <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="arT">
     <div class="mHead"><h2 id="arT">🎨 رسوماتي من روبو الرسام</h2><button class="x" id="artClose" aria-label="إغلاق">✕</button></div>

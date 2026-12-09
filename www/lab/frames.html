@@ -3,16 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>روبو فريمز: الإطارات والدوران والدراع بإيدك | Robo Egypt</title>
-<meta name="description" content="روبو فريمز: معمل تفاعلي لرياضيات الحركة. حرّك وضع الروبوت في 2D، ولف طيارة بزوايا Euler وشوف الـ gimbal lock، وجرّب الـ quaternion، وابني سلسلة إطارات map ← odom ← base_link ← camera، وحرّك دراع بمفصلين بالـ inverse kinematics.">
+<title>روبو فريمز: الإطارات والدوران والـ quaternion والدراع زي RViz TF و MATLAB Robotics | Robo Egypt</title>
+<meta name="description" content="روبو فريمز: معمل تفاعلي لرياضيات الحركة زي RViz TF و MATLAB Robotics Toolbox، في المتصفح ومن غير كود: حرّك وضع الروبوت في 2D، ولف طيارة بزوايا Euler وشوف الـ gimbal lock، وجرّب الـ quaternion، وابني سلسلة إطارات map ← odom ← base_link ← camera، وحرّك دراع بمفصلين بالـ inverse kinematics.">
+<meta name="keywords" content="quaternion, زوايا Euler, gimbal lock, الإطارات TF, RViz TF, MATLAB Robotics Toolbox, inverse kinematics, رياضيات الروبوتات, kinematics">
 <link rel="canonical" href="https://roboegypt.com/lab/frames">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Robo Egypt">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="روبو فريمز: الإطارات والدوران والـ quaternion والدراع زي RViz TF و MATLAB Robotics">
+<meta property="og:description" content="معمل تفاعلي لرياضيات الحركة زي RViz TF و MATLAB Robotics Toolbox: Euler و gimbal lock و quaternion وسلسلة الإطارات والدراع بالـ IK، في المتصفح. من Robo Egypt.">
+<meta property="og:url" content="https://roboegypt.com/lab/frames">
 <meta name="theme-color" content="#0F1426">
 <link rel="icon" type="image/svg+xml" href="/assets/labs/frames-logo.svg">
 <script src="/site-bar.js" defer></script>
-  <script type="module" crossorigin src="/assets/frames-CWgW-y-9.js"></script>
+  <script type="module" crossorigin src="/assets/frames-DgKGO2FX.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/assets/OrbitControls-bvEIIdDm.js">
-  <link rel="stylesheet" crossorigin href="/assets/frames-BEVg743a.css">
+  <link rel="modulepreload" crossorigin href="/assets/OrbitControls-Ccfjx7wg.js">
+  <link rel="stylesheet" crossorigin href="/assets/frames-LfN1BcjL.css">
   <link rel="stylesheet" crossorigin href="/assets/lab-Ctwmy4wI.css">
 </head>
 <body class="frBody">
@@ -42,12 +49,16 @@
       <div id="three" class="vc" hidden></div>
       <div class="hint" id="hint"></div>
       <div class="warn" id="warn" hidden></div>
+      <div class="cheer" id="cheer" role="status" hidden></div>
     </section>
     <aside class="frSide" aria-label="التحكم">
       <h2 id="mTitle"></h2>
       <p class="mNote" id="mNote"></p>
       <div id="ctl"></div>
+      <div class="goals" id="goals"></div>
       <div class="readout" id="out" dir="ltr"></div>
+      <div class="codeBar"><button type="button" class="sb" id="codeBtn">🐍 الكود (Python)</button><button type="button" class="sb" id="copyBtn">📋 انسخ</button></div>
+      <pre class="code" id="code" dir="ltr" hidden></pre>
       <a class="lessonLink" id="lesson" href="/learn/robotics/11">📖 الدرس</a>
     </aside>
   </div>
