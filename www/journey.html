@@ -2693,9 +2693,11 @@ const DAY_CITIES={k:{days:35,robo:["circ1"],robo3:["circG","circ1"],order:["game
        {robo:[["circE",0,22],["ard",0,31],["ard2",0,16]],games:[["py",0,40],["py2",0,32],["pyg",0,20]],third:[["pnts",0,9],["d3s",0,14],["mtgs",0,12]]},
        {robo:[["ard3",0,20]],games:[["py4",0,20]],third:[["d3s",14,18],["pnts",9,12],["mtgs",12,15]]},
        // «🧩 التصميم بالبلوكات» (9 Dec 2026): 2 more days after them, 3 block designs a day
-       {third:[["d3s",18,24]],days:2}],
+       {third:[["d3s",18,24]],days:2},
+       // Web (26) + Python AI (22) + Generative AI (9): 8 days appended after existing phases so no student's days shift
+       {robo:[["pyai",0,22],["ai4",0,9]],games:[["web",0,26]]}],
      order:["games","robo","third"],min:45,
-     t:{games:["🐍",["بايثون","Python"]]},desc:["أول ٣ أيام مراجعة على المحترفين (روبوتكس وأسئلة). وبعدها كل يوم ٣–٤ تحديات بايثون و٣–٤ تحديات روبوتكس (الدوائر ثم أردوينو)، من السهل للصعب، وإبداع ومراجعة من بنك التحديات. أول ما تخلّص يوم، اللي بعده يفتح.","The first 3 days review the Pros' City (robotics and questions). Then every day has 3–4 Python and 3–4 robotics challenges (circuits, then Arduino), from easy to hard, something creative and a review from the challenge bank. The next day opens as soon as you finish one."]}};
+     t:{games:["🐍",["بايثون","Python"]]},desc:["أول ٣ أيام مراجعة على المحترفين (روبوتكس وأسئلة). وبعدها كل يوم ٣–٤ تحديات بايثون وتصميم مواقع و٣–٤ تحديات روبوتكس (الدوائر ثم أردوينو والذكاء الاصطناعي)، من السهل للصعب، وإبداع ومراجعة من بنك التحديات. أول ما تخلّص يوم، اللي بعده يفتح.","The first 3 days review the Pros' City (robotics and questions). Then every day has 3–4 Python & web challenges and 3–4 robotics challenges (circuits, Arduino and AI), from easy to hard, something creative and a review from the challenge bank. The next day opens as soon as you finish one."]}};
 const DAY_T={robo:["🤖",["روبوتكس","Robotics"]],games:["🎮",["برمجة الألعاب","Game coding"]],third:["✨",["إبداع","Create"]]};
 const dayT=(k,p)=>((DAY_CITIES[k]||{}).t||{})[p]||DAY_T[p];
 const DPARTS=k=>(DAY_CITIES[k]||{}).order||["robo","games","third"];
@@ -3728,7 +3730,7 @@ function ytHook(k){const fr=document.querySelector("#vwrap iframe");if(!fr||!/yo
   const hi=()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:"listening",id:"rv",channel:"widget"}),"*");fr.contentWindow.postMessage(JSON.stringify({event:"command",func:"addEventListener",args:["onStateChange"],id:"rv",channel:"widget"}),"*")}catch(e){}};
   fr.addEventListener("load",()=>{hi();setTimeout(hi,800)});
   if(ytMsg)removeEventListener("message",ytMsg);
-  ytMsg=e=>{if(!/youtube/.test(e.origin)||e.source!==fr.contentWindow)return;let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(_){return}
+  ytMsg=e=>{if(!/^https:\/\/(?:www\.)?youtube(?:-nocookie)?\.com$/.test(e.origin)||e.source!==fr.contentWindow)return;let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(_){return}
     const st=d&&(d.event==="onStateChange"?d.info:d.event==="infoDelivery"&&d.info&&d.info.playerState);if(st!==0)return;
     removeEventListener("message",ytMsg);ytMsg=null;markVid(k);const w=$("vwrap");if(!w)return;const c=t(),src=fr.src;
     w.innerHTML='<div class="vend"><b>🎉 '+esc(c.vEnd)+'</b><div class="gmacts"><button class="chip ghost" id="vAgain">'+esc(c.vAgain)+'</button><button class="btn lprim" id="vGo">'+esc(c.xTry)+'</button></div></div>';
