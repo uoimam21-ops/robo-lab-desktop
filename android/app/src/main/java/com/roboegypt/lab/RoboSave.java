@@ -77,7 +77,10 @@ public class RoboSave {
         File f = files.get(id); String name = names.get(id), mime = mimes.get(id);
         if (f == null) return "";
         try {
-            if (Build.VERSION.SDK_INT >= 29) return toMediaStore(f, name, mime);
+            if (Build.VERSION.SDK_INT >= 29) {
+                try { return toMediaStore(f, name, mime); }
+                catch (Exception e) { return share(f, name, mime); } // fallback to share on OEM MediaStore MIME restriction
+            }
             return share(f, name, mime);
         } catch (Exception e) { return ""; }
         finally { drop(id); }
@@ -95,7 +98,12 @@ public class RoboSave {
         v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
         v.put(MediaStore.MediaColumns.RELATIVE_PATH, rel + "/" + FOLDER);
         v.put(MediaStore.MediaColumns.IS_PENDING, 1);
-        Uri u = cr.insert(coll, v);
+        Uri u = null;
+        try { u = cr.insert(coll, v); } catch (Exception ignored) {}
+        if (u == null && "downloads".equals(where)) {
+            v.put(MediaStore.MediaColumns.MIME_TYPE, "application/octet-stream");
+            try { u = cr.insert(coll, v); } catch (Exception ignored) {}
+        }
         if (u == null) throw new Exception("insert failed");
         try (InputStream in = new FileInputStream(f); OutputStream out = cr.openOutputStream(u)) {
             byte[] buf = new byte[65536]; int n; while ((n = in.read(buf)) > 0) out.write(buf, 0, n);

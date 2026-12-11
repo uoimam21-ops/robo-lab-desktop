@@ -17,7 +17,7 @@ function show(where, src) {
   if (where === 'journey' && !navigator.onLine) { netMessage(); return; }   // no half-working journey offline (spec: never open what can't work)
   cur = where;
   $('tabJ').classList.toggle('on', where === 'journey'); $('tabL').classList.toggle('on', where === 'lab'); $('tabS').classList.toggle('on', where === 'learn');
-  if (where === 'home') { view.hidden = true; $('homeView').hidden = false; document.title = (window.roboPrefs && roboPrefs.en() ? 'Robo Journey' : 'رحلة روبو') + ' | Robo Egypt'; if (location.hash) history.replaceState(null, '', location.pathname); return; }
+  if (where === 'home') { renderRecents(); view.hidden = true; $('homeView').hidden = false; document.title = (window.roboPrefs && roboPrefs.en() ? 'Robo Journey' : 'رحلة روبو') + ' | Robo Egypt'; if (location.hash) history.replaceState(null, '', location.pathname); return; }
   $('homeView').hidden = true; view.hidden = false;
   const want = src || PAGES[where];
   try { if (view.contentWindow && view.contentWindow.location.pathname === want.split('#')[0]) { view.focus(); return; } } catch (_) {}
@@ -43,7 +43,7 @@ view.addEventListener('load', () => {
     // screen (the phone's Back button / the lab's logo come back here)
     // (Android's WebView is never isolated, even full screen, and answers input() itself: stay under the bar there)
     if (window.roboDesktop && /^\/lab\/(python|code)\.html$/.test(p) && !w.crossOriginIsolated) { location.href = p + w.location.search; return; }
-    const inLab = p.startsWith('/lab/') && !/roboblock/.test(p);   // Robo Painter is a lab too
+    const inLab = p.startsWith('/lab/');   // Robo Block & Robo Painter are standalone labs too
     const inLearn = p === '/launcher/learn.html';
     $('tabL').classList.toggle('on', inLab); $('tabJ').classList.toggle('on', !inLab && !inLearn); $('tabS').classList.toggle('on', inLearn);
     document.title = w.document.title || document.title;
@@ -66,6 +66,52 @@ document.addEventListener('robo-lang', () => { try { if (!view.hidden && view.co
 $('netX').onclick = () => { $('netMsg').hidden = true; clearTimeout(netT); };
 $('offPill').onclick = netMessage;
 addEventListener('online', net); addEventListener('offline', net); net();
+
+// «📂 مشاريعي السابقة» on the home screen: scan saved projects across all labs in localStorage
+const REC_LABS = [
+  ['robo-free', '/lab/roboblock.html?go=free&p=', '🧱', 'روبو بلوك', 'Robo Block', '#6E33E0'],
+  ['robo-painter', '/lab/painter.html?p=', '🎨', 'روبو الرسام', 'Robo Painter', '#D9468F'],
+  ['robo-lab-3d', '/lab/3d.html?p=', '🧊', 'روبو كاد', 'Robo CAD', '#1E5BD8'],
+  ['robo-lab-ard', '/lab/arduino.html?p=', '🤖', 'روبو ميكر', 'Robo Maker', '#0B8A60'],
+  ['robo-lab-circ', '/lab/circuits.html?p=', '⚡', 'روبو سيركتس', 'Robo Circuits', '#C2410C'],
+  ['robo-lab-py', '/lab/python.html?p=', '🐍', 'روبو بايثون', 'Robo Python', '#2557C9'],
+  ['robo-lab-web', '/lab/web.html?p=', '🌐', 'روبو ويب', 'Robo Web', '#1A8A34'],
+  ['robo-code', '/lab/code.html?p=', '💻', 'روبو كود', 'Robo Code', '#0F766E'],
+  ['robo-apps-v1', '/lab/apps.html?p=', '📱', 'روبو تطبيقات', 'Robo Apps', '#4C97FF'],
+  ['robo-jr-projects', '/lab/junior.html?p=', '🐣', 'روبو جونيور', 'Robo Junior', '#E06A00'],
+  ['robo-lab-ai', '/lab/ai.html?p=', '🧠', 'الذكاء الاصطناعي', 'AI Lab', '#7A2FE0'],
+];
+function escH(t) { return String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function renderRecents() {
+  const sec = $('recents'), grid = $('recGrid');
+  if (!sec || !grid) return;
+  const en = window.roboPrefs && roboPrefs.en();
+  const items = [];
+  for (const [key, base, ic, ar, enN, col] of REC_LABS) {
+    try {
+      const raw = localStorage.getItem(key); if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      const list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.list) ? parsed.list : []);
+      for (const p of list) {
+        if (!p || !p.id) continue;
+        items.push({ id: p.id, name: p.name || p.title || (en ? 'My project' : 'مشروعي'), t: Number(p.t || p.updated || 0), url: base + encodeURIComponent(p.id), ic, lab: en ? enN : ar, col });
+      }
+    } catch (_) {}
+  }
+  items.sort((a, b) => b.t - a.t);
+  const top = items.slice(0, 12);
+  sec.hidden = !top.length;
+  if (!top.length) { grid.innerHTML = ''; return; }
+  grid.innerHTML = top.map(it =>
+    '<button type="button" class="recCard" data-url="' + escH(it.url) + '" style="--rc:' + it.col + '">' +
+    '<span class="recIc">' + it.ic + '</span>' +
+    '<span class="recInfo"><b dir="auto">' + escH(it.name) + '</b><small>' + escH(it.lab) + '</small></span>' +
+    '</button>'
+  ).join('');
+  grid.querySelectorAll('.recCard').forEach(b => {
+    b.onclick = () => show('lab', b.dataset.url);
+  });
+}
 
 // open where the address says (#journey / #lab), else the two cards
 const h = location.hash.slice(1); if (PAGES[h]) show(h); else show('home');
