@@ -2473,27 +2473,36 @@ async function googleDesktop(G){const c=t();
   if(!j||!j.access_token){aMsg(c.acErr);return}
   const {data,error}=await sb.auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});if(error){aMsg(c.acErr);return}
   sbUser=data.user;await loadMe();acctMsg="";hudAcct();renderAcct()}
-const nativeG=()=>{if(!GOOGLE_WEB_ID)return null;const C=capOf(window)||capOf(HOSTW);if(!C||!C.getPlatform||C.getPlatform()!=="android")return null;if(C.isPluginAvailable&&!C.isPluginAvailable("SocialLogin"))return null;return C.Plugins&&C.Plugins.SocialLogin||null};
+const nativeG=()=>{if(!GOOGLE_WEB_ID)return null;if(typeof HOSTW.__roboGoogle==="function")return HOSTW.__roboGoogle;const C=capOf(window)||capOf(HOSTW);if(!C||!C.getPlatform||C.getPlatform()!=="android")return null;if(C.isPluginAvailable&&!C.isPluginAvailable("SocialLogin"))return null;return C.Plugins&&C.Plugins.SocialLogin||null};
 let nativeGReady=null;
+const withTmo=(p,ms,lbl)=>Promise.race([Promise.resolve(p),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout:"+lbl)),ms))]);
 async function googleNative(SL){const c=t(),btn=$("gBtn");
   if(btn)btn.disabled=true;
-  gMsg(L2("⏳ جاري فتح حساب جوجل…","⏳ Opening Google Sign-In…"),true);
+  gMsg(L2("⏳ جاري تهيئة جوجل…","⏳ Preparing Google Sign-In…"),true);
   try{
-    try{nativeGReady=nativeGReady||SL.initialize({google:{webClientId:GOOGLE_WEB_ID,mode:"online"}});await nativeGReady}
-    catch(e){nativeGReady=null;gMsg(c.acErr+(e&&e.message?" ("+e.message.slice(0,110)+")":""));return}
     const raw=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
     let hashed=raw;
     try{if(crypto.subtle)hashed=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)))].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(_){}
-    const pickTok=r=>(r&&r.result&&r.result.idToken)||(r&&r.value&&r.value.idToken)||(r&&r.idToken)||null;
     let tok=null,lastErr="",userCanceled=false;
-    const t0=Date.now();
-    try{const r=await SL.login({provider:"google",options:{style:"standard",nonce:hashed}});tok=pickTok(r)}
-    catch(e){lastErr=String(e&&e.message||e);const elapsed=Date.now()-t0;
-      if(/cancel/i.test(lastErr)&&elapsed>600){userCanceled=true}
-      else{
-        const t1=Date.now();
-        try{const r2=await SL.login({provider:"google",options:{style:"bottom",nonce:hashed,filterByAuthorizedAccounts:false,autoSelectEnabled:false}});tok=pickTok(r2)}
-        catch(e2){const em=String(e2&&e2.message||e2);if(/cancel/i.test(em)&&Date.now()-t1>600)userCanceled=true;else lastErr=em||lastErr}}}
+    if(typeof SL==="function"){
+      // Run on TOP Capacitor window (launcher/home.js) so Android native-bridge callbacks never hang across iframe
+      const r=await SL(GOOGLE_WEB_ID,hashed,s=>gMsg(s,true));
+      if(r&&r.ok&&r.idToken){tok=r.idToken}
+      else{userCanceled=!!(r&&r.cancelled);lastErr=(r&&r.error)||"no-token"}
+    }else{
+      try{nativeGReady=nativeGReady||withTmo(SL.initialize({google:{webClientId:GOOGLE_WEB_ID,mode:"online",skipAuthOnlyAuthorizationAfterSignIn:true}}),12000,"init");await nativeGReady}
+      catch(e){nativeGReady=null;gMsg(c.acErr+(e&&e.message?" ("+e.message.slice(0,110)+")":""));return}
+      gMsg(L2("⏳ جاري فتح نافذة جوجل…","⏳ Opening Google chooser…"),true);
+      const pickTok=r=>(r&&r.result&&r.result.idToken)||(r&&r.value&&r.value.idToken)||(r&&r.idToken)||null;
+      const t0=Date.now();
+      try{const r=await withTmo(SL.login({provider:"google",options:{style:"bottom",nonce:hashed,filterByAuthorizedAccounts:false,autoSelectEnabled:false}}),25000,"login-bottom");tok=pickTok(r)}
+      catch(e){lastErr=String(e&&e.message||e);const elapsed=Date.now()-t0;
+        if(/cancel/i.test(lastErr)&&elapsed>600){userCanceled=true}
+        else{
+          const t1=Date.now();
+          try{const r2=await withTmo(SL.login({provider:"google",options:{style:"standard",nonce:hashed}}),25000,"login-standard");tok=pickTok(r2)}
+          catch(e2){const em=String(e2&&e2.message||e2);if(/cancel/i.test(em)&&Date.now()-t1>600)userCanceled=true;else lastErr=em||lastErr}}}
+    }
     if(!tok){gMsg(userCanceled?L2("تم إلغاء اختيار الحساب.","Google sign-in was cancelled."):c.acErr+(lastErr?" ("+lastErr.slice(0,120)+")":""));return}
     gMsg(L2("⏳ جاري تأكيد الحساب…","⏳ Signing in…"),true);
     let {data,error}=await sb.auth.signInWithIdToken({provider:"google",token:tok,nonce:raw});
@@ -5834,7 +5843,7 @@ function miniCirc(st,lv){const u=(lv.tool==="3d"?"/lab/3d.html":lv.tool==="ard"?
   labVideoBtn(st.querySelector(".circbar"),lv.tool);
   // a phone (Youssef, 30 Nov 2026: «اللي يبدأ الرحلة من التليفون بيشوفها صعبة»): the circuits lab opens big by itself, the whole screen
   // for the table and the parts, with the task in its bar and «✕ صغّر» to come back
-  if(lv.k==="circ"&&matchMedia("(pointer:coarse)").matches&&innerWidth<700)circFull(st,true)}
+  if((lv.k==="circ"||lv.k==="lab")&&matchMedia("(pointer:coarse)").matches&&innerWidth<700)circFull(st,true)}
 /* the lab's video (Youssef, 30 Nov 2026: «هضيف للشرح ده فيديوهات… ونستخدم الشرح ده جوا الرحلة»): when the office has put a YouTube
    link for this lab's tour in /admin/videos (table lab_videos), «🎬 شرح المعمل» sits by «كبّر المعمل» and plays it in a card */
 const LAB_OF={undefined:"circuits",ard:"arduino","3d":"3d",jr:"junior",web:"web",mtg:"montage",pnt:"painter",app:"apps",ai:"ai"};let labVids=null;
@@ -6514,7 +6523,7 @@ function learnTab(st,lv){const m=mode,i=L;let html=null;
   bar.innerHTML='<button type="button" role="tab" data-tab="learn">📖 '+esc(L2("الشرح","Explanation"))+'</button><button type="button" role="tab" data-tab="do">'+(lv.k==="lab"?"🎨 ":"🧪 ")+esc(L2("التحدي","The challenge"))+'</button>';
   const pane=document.createElement("div");pane.className="lvlearn";pane.innerHTML=html;st.prepend(pane);st.prepend(bar);
   // a phone opens the circuits lab on the whole screen: the explanation reads in the page, the challenge goes back to the whole screen
-  const big=lv.k==="circ"&&matchMedia("(pointer:coarse)").matches&&innerWidth<700;
+  const big=(lv.k==="circ"||lv.k==="lab")&&matchMedia("(pointer:coarse)").matches&&innerWidth<700;
   const set=on=>{if(big)circFull(st,!on);st.classList.toggle("learnOn",on);bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String((b.dataset.tab==="learn")===on)));
     if(on){const fit=()=>{const b=pane.querySelector(".lvpic.tall");if(b)b.style.setProperty("--k",b.clientWidth/900)};fit();setTimeout(fit,60)}};
   bar.onclick=e=>{const b=e.target.closest("button");if(b)set(b.dataset.tab==="learn")};
