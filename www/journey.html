@@ -295,7 +295,9 @@ body.on-landing .hud,body.on-landing #soundBtn,body.on-landing #trainerPanel{dis
 .atabs button{flex:1;border:0;background:none;padding:9px;border-radius:10px;font:inherit;font-weight:800;color:var(--muted);cursor:pointer}
 .atabs button[aria-selected="true"]{background:var(--panel);color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .atabs.wide{max-width:640px}
-.gbtn{background:var(--panel);color:var(--ink);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px}
+.gbtn{background:var(--panel)!important;color:var(--ink)!important;border:2px solid #CBD5E1!important;border-radius:14px;min-height:48px;box-shadow:0 2px 6px rgba(15,23,42,.08);display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.gbtn:active{transform:translateY(1px)}.gbtn:disabled{opacity:.68;cursor:wait}
+.gmsg{text-align:center;font-size:13.5px;margin:-4px 0 0;line-height:1.5}.gmsg[hidden]{display:none}
 .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .aform{display:flex;flex-direction:column;gap:10px;text-align:start}
 .aform label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
@@ -1860,7 +1862,11 @@ Object.assign(T.en,{ctGo:"Start the test",ctLater:"Not now",ctTitle:n=>"Entry te
 try{if(!localStorage.getItem("bibo-kid"))ensurePlace(false)}catch(e){}
 const specPlay=side=>tracksOfAge()[side].filter(m=>WORLD_META[m]&&WORLD_META[m].play);
 const loggedKid=()=>!!(typeof sbUser!=="undefined"&&sbUser&&cloudKid);
-const needLogin=m=>!prog.all&&!staffOpen()&&!loggedKid()&&specPlay(specOf(m)).indexOf(m)>0;
+// First 3 days of Robo Journey (days 1..3, i.e. d = 0, 1, 2) are open without logging in (Youssef, 11 Dec 2026)
+const GUEST_FREE_DAYS=3;
+const guestDayLock=d=>!prog.all&&!staffOpen()&&!loggedKid()&&d>=GUEST_FREE_DAYS;
+function levelInFreeGuestDay(m,i){try{const k=cityKey();if(!dayOn(k)||cityOfWorld(m)!==k)return false;const days=daysOf(k);if(!days)return false;const lim=Math.min(GUEST_FREE_DAYS,days.length);if(i!=null){const d=dayOfLevel(k,m,i);return d>=0&&d<lim}for(let d=0;d<lim;d++)for(const p of ["robo","games","third"])if((days[d][p]||[]).some(([a])=>a===m))return true;return false}catch(e){return false}}
+const needLogin=(m,i)=>{if(prog.all||staffOpen()||loggedKid())return false;const k=cityKey();if(dayOn(k)&&cityOfWorld(m)===k){if(i!=null){const d=dayOfLevel(k,m,i);if(d>=0)return d>=GUEST_FREE_DAYS}return !levelInFreeGuestDay(m)}return specPlay(specOf(m)).indexOf(m)>0};
 /* ---------- PAID CONTENT (phase 4, approved by Youssef 10 Nov 2026): the first world of each side is free; the rest needs an
    active subscription for this child (or an academy class). The server applies the same rule before it records points
    (award_xp + kid_has_access), so locked worlds can't earn points, board places or certificates. Tests, Hour of Code and
@@ -1870,8 +1876,8 @@ let kidAccess={id:null,paid:false};
    مجانًا مؤقتًا»). The server agrees: migration 081 marks its worlds free in journey_worlds. To end it: FREE_CITIES=[] and undo 081. */
 const FREE_CITIES=["k"];
 const needPay=m=>!prog.all&&!staffOpen()&&loggedKid()&&!(kidAccess.id===cloudKid&&kidAccess.paid)&&!FREE_CITIES.includes(cityOfWorld(m))&&specPlay(specOf(m)).indexOf(m)>0;
-const gated=m=>needLogin(m)||needPay(m);
-function gateNudge(m){if(needLogin(m))loginNudge();else payNudge()}
+const gated=(m,i)=>needLogin(m,i)||needPay(m);
+function gateNudge(m,i){if(needLogin(m,i))loginNudge(true);else payNudge()}
 async function loadAccess(k){kidAccess={id:k.id,paid:!!k.class_id};if(!sb)return;if(kidAccess.paid){loadLessons();startPickSoon();return}
   try{const {data,error}=await sb.rpc("kid_has_access",{p_student:k.id});if(cloudKid!==k.id||error)return;kidAccess={id:k.id,paid:!!data};loadLessons();if(view==="home")renderHome();startPickSoon()}catch(e){}}
 /* ---------- START WITH PYTHON OR BLOCKS (Youssef, 12 Nov 2026). A subscribed child aged 10+ chooses, the first time the journey
@@ -2241,9 +2247,10 @@ function renderLanding(){const c=LT(),el=$("landing");
   el.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();const t2=$(a.dataset.go);if(t2)t2.scrollIntoView({behavior:reduce?"auto":"smooth"})});
   el.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{landTrack=+b.dataset.tr;renderLanding();$("l1").scrollIntoView({block:"start"})});
   const go=()=>{if(cloudKid&&sbUser&&prog.age){show("home");renderHome();return}if(!prog.age&&landAge){pickedAge=landAge;renderAges()}show("acct")};
-  $("lStart").onclick=go;$("lStart2").onclick=go;$("lLogin").onclick=()=>{acctTab="login";go()};$("lCreate").onclick=()=>{acctTab="reg";go()};$("lHoc").onclick=hocStart;
-  el.querySelectorAll("button[data-join]").forEach(b=>b.onclick=()=>b.dataset.join==="hoc"?hocStart():go());
-  $("lTrackGo").onclick=()=>{if(!prog.age){const ag=[6,8,11,13][landTrack];landAge=ag}go()};
+  const goStart=()=>{if(prog.age){show("home");renderHome();return}if(landAge){pickedAge=landAge;renderAges()}show(sbUser?"acct":"signup")};
+  $("lStart").onclick=goStart;$("lStart2").onclick=goStart;$("lLogin").onclick=()=>{acctTab="login";go()};$("lCreate").onclick=()=>{acctTab="reg";go()};$("lHoc").onclick=hocStart;
+  el.querySelectorAll("button[data-join]").forEach(b=>b.onclick=()=>b.dataset.join==="hoc"?hocStart():goStart());
+  $("lTrackGo").onclick=()=>{if(!prog.age){const ag=[6,8,11,13][landTrack];landAge=ag}goStart()};
 }
 let landAge=null;
 
@@ -2372,6 +2379,7 @@ function renderAcct(){const c=t(),el=$("acct");
   if(!sbUser){el.innerHTML='<div class="ob-card acard">'+logoImg("mark",90)+'<h2>'+esc(c.acTitle)+'</h2><p class="sub">'+esc(c.acLead)+'</p>'+
     '<div class="atabs" role="tablist"><button role="tab" data-at="login" aria-selected="'+(acctTab==="login")+'">'+esc(c.acLogin)+'</button><button role="tab" data-at="reg" aria-selected="'+(acctTab==="reg")+'">'+esc(c.acReg)+'</button>'+(WA_ON?'<button role="tab" data-at="wa" aria-selected="'+(acctTab==="wa")+'">💬 '+esc(c.acWa)+'</button>':'')+'</div>'+
     '<button class="btn gbtn" id="gBtn" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'+esc(c.acGoogle)+'</button>'+
+    '<p class="amsg gmsg" id="gMsg" role="alert" hidden></p>'+
     '<div class="or"><span>'+esc(c.acOr)+'</span></div>'+
     (acctTab==="wa"&&WA_ON?waFormHTML():
     '<form id="aForm" class="aform" novalidate>'+(acctTab==="reg"?'<label>'+esc(c.acName)+'<input id="aName" autocomplete="name" required></label><label>'+esc(c.acPhone)+'<input id="aPhone" type="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" required></label>':"")+
@@ -2438,6 +2446,7 @@ function waBind(){const c=t();if($("wBack"))$("wBack").onclick=()=>{waStep=0;acc
     sbUser=data.user;await loadMe();if(sbProfile&&!sbProfile.phone){await sb.from("profiles").update({phone:waPhone,full_name:sbProfile.full_name||waName}).eq("id",sbUser.id);sbProfile.phone=waPhone}
     waStep=0;acctMsg="";hudAcct();renderAcct()}}
 function aMsg(m,ok){acctMsg=m;const e=$("aMsg");if(e){e.textContent=m;e.classList.toggle("ok",!!ok)}}
+function gMsg(m,ok){aMsg(m,ok);const g=$("gMsg");if(g){g.hidden=!m;g.textContent=m;g.classList.toggle("ok",!!ok)}}
 // inside the Robo Lab app (Windows/Mac/Android) the page isn't on roboegypt.com: Google sign-in can't come back to it, and e-mail links open the website
 // in the app the journey opens inside the home's frame (16 Nov 2026), and Capacitor / roboDesktop live on that home page, not in the
 // frame: without looking there the journey thought it was the website and showed «Google» sign-in, which Google blocks in apps
@@ -2464,19 +2473,42 @@ async function googleDesktop(G){const c=t();
   if(!j||!j.access_token){aMsg(c.acErr);return}
   const {data,error}=await sb.auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});if(error){aMsg(c.acErr);return}
   sbUser=data.user;await loadMe();acctMsg="";hudAcct();renderAcct()}
-const nativeG=()=>{if(!GOOGLE_WEB_ID)return null;const C=capOf(window)||capOf(HOSTW);return C&&C.getPlatform&&C.getPlatform()==="android"&&C.Plugins&&C.Plugins.SocialLogin||null};
+const nativeG=()=>{if(!GOOGLE_WEB_ID)return null;const C=capOf(window)||capOf(HOSTW);if(!C||!C.getPlatform||C.getPlatform()!=="android")return null;if(C.isPluginAvailable&&!C.isPluginAvailable("SocialLogin"))return null;return C.Plugins&&C.Plugins.SocialLogin||null};
 let nativeGReady=null;
-async function googleNative(SL){const c=t();
-  try{nativeGReady=nativeGReady||SL.initialize({google:{webClientId:GOOGLE_WEB_ID,mode:"online"}});await nativeGReady}catch(e){nativeGReady=null;aMsg(c.acErr);return}
-  const raw=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
-  const hashed=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)))].map(b=>b.toString(16).padStart(2,"0")).join("");
-  let tok=null;try{const r=await SL.login({provider:"google",options:{nonce:hashed}});tok=r&&r.result&&r.result.idToken}catch(e){if(!/cancel/i.test(String(e&&e.message||e)))aMsg(c.acErr);return}
-  if(!tok){aMsg(c.acErr);return}
-  const {data,error}=await sb.auth.signInWithIdToken({provider:"google",token:tok,nonce:raw});if(error){aMsg(c.acErr);return}
-  sbUser=data.user;await loadMe();acctMsg="";hudAcct();renderAcct()}
-async function googleIn(){try{await sbLoad()}catch(e){aMsg(t().acNoNet);return}
-  {const SL=APP&&nativeG();if(SL)return googleNative(SL)}{const DG=APP&&deskG();if(DG)return googleDesktop(DG)}
-  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:backUrl(),queryParams:{prompt:"select_account"}}});   /* always ask which Google account: on the lab computers the open one is the academy's (26 Nov 2026) */if(error)aMsg(t().acErr)}
+async function googleNative(SL){const c=t(),btn=$("gBtn");
+  if(btn)btn.disabled=true;
+  gMsg(L2("⏳ جاري فتح حساب جوجل…","⏳ Opening Google Sign-In…"),true);
+  try{
+    try{nativeGReady=nativeGReady||SL.initialize({google:{webClientId:GOOGLE_WEB_ID,mode:"online"}});await nativeGReady}
+    catch(e){nativeGReady=null;gMsg(c.acErr+(e&&e.message?" ("+e.message.slice(0,110)+")":""));return}
+    const raw=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
+    let hashed=raw;
+    try{if(crypto.subtle)hashed=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)))].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(_){}
+    const pickTok=r=>(r&&r.result&&r.result.idToken)||(r&&r.value&&r.value.idToken)||(r&&r.idToken)||null;
+    let tok=null,lastErr="",userCanceled=false;
+    const t0=Date.now();
+    try{const r=await SL.login({provider:"google",options:{style:"standard",nonce:hashed}});tok=pickTok(r)}
+    catch(e){lastErr=String(e&&e.message||e);const elapsed=Date.now()-t0;
+      if(/cancel/i.test(lastErr)&&elapsed>600){userCanceled=true}
+      else{
+        const t1=Date.now();
+        try{const r2=await SL.login({provider:"google",options:{style:"bottom",nonce:hashed,filterByAuthorizedAccounts:false,autoSelectEnabled:false}});tok=pickTok(r2)}
+        catch(e2){const em=String(e2&&e2.message||e2);if(/cancel/i.test(em)&&Date.now()-t1>600)userCanceled=true;else lastErr=em||lastErr}}}
+    if(!tok){gMsg(userCanceled?L2("تم إلغاء اختيار الحساب.","Google sign-in was cancelled."):c.acErr+(lastErr?" ("+lastErr.slice(0,120)+")":""));return}
+    gMsg(L2("⏳ جاري تأكيد الحساب…","⏳ Signing in…"),true);
+    let {data,error}=await sb.auth.signInWithIdToken({provider:"google",token:tok,nonce:raw});
+    if(error&&/nonce/i.test(error.message||"")){({data,error}=await sb.auth.signInWithIdToken({provider:"google",token:tok,nonce:hashed}))}
+    if(error&&/nonce/i.test(error.message||"")){({data,error}=await sb.auth.signInWithIdToken({provider:"google",token:tok}))}
+    if(error){gMsg(c.acErr+(error.message?" ("+error.message.slice(0,120)+")":""));return}
+    sbUser=data.user;await loadMe();acctMsg="";hudAcct();renderAcct()
+  }catch(err){gMsg(c.acErr+(err&&err.message?" ("+String(err.message).slice(0,120)+")":""))}
+  finally{if(btn)btn.disabled=false}}
+async function googleIn(){const btn=$("gBtn");if(btn)btn.disabled=true;gMsg(L2("⏳ جاري الاتصال بجوجل…","⏳ Connecting to Google…"),true);
+  try{await sbLoad()}catch(e){if(btn)btn.disabled=false;gMsg(t().acNoNet);return}
+  {const SL=APP&&nativeG();if(SL)return googleNative(SL)}
+  {const DG=APP&&deskG();if(DG){if(btn)btn.disabled=false;return googleDesktop(DG)}}
+  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:backUrl(),queryParams:{prompt:"select_account"}}});   /* always ask which Google account: on the lab computers the open one is the academy's (26 Nov 2026) */
+  if(error){if(btn)btn.disabled=false;gMsg(t().acErr+(error.message?" ("+error.message.slice(0,100)+")":""))}}
 async function acctSubmit(e){e.preventDefault();const c=t(),raw=$("aEmail").value.trim(),pw=$("aPass").value;
   // a mobile number logs in like on the site: <phone>@phone.roboegypt.com
   const ph=acctTab==="login"&&!/@/.test(raw)?egPhone(raw):"",em=ph?ph+"@phone.roboegypt.com":raw.toLowerCase();
@@ -2778,7 +2810,10 @@ function dayHTML(k){const days=daysOf(k),now=dayNow(k),day=days[now.d],N=days.le
   // older than this city (the placement rule): the entry test is offered here, on top, not under all the days (28 Nov 2026 review)
   const cto=!now.all&&!prog.all&&ctTarget(),ctTop=cto?'<div class="ctTop"><span aria-hidden="true">🚪</span><div><b>'+esc(t().ctPlanT(t().cityName[cto]))+'</b><p>'+esc(t().ctPlanP(t().cityName[k]))+'</p></div><button class="btn lprim" data-ct="1">'+esc(t().ctGo)+' ←</button></div>':"";
   const te=k===TRIAL_CITY&&trialOn()?trialEnd():0,trial=te?'<p class="trialNote">🎁 '+esc(L2("هدية أسبوعين: كل تحديات المدينة مفتوحة لك لحد "+new Date(te).toLocaleDateString("ar-EG",{day:"numeric",month:"long"})+". امشي مع الأيام، أو العب أي تحدي.","A two-week gift: every challenge of the city is open until "+new Date(te).toLocaleDateString("en-GB",{day:"numeric",month:"long"})+". Follow the days, or play any challenge."))+'</p>':"";
-  return ctTop+'<section class="dayplan" aria-labelledby="dayT">'+trial+'<div class="dhead"><h2 id="dayT">🗓️ '+esc(head)+'</h2><small>'+esc((now.d<((DAY_CITIES[k].phases||[])[0]||{}).days?(newHere(k)?L2("🧭 يوم تمهيد: بنتعلّم الأساسيات من الأول بالأمثلة، حوالي "+num(dayMin(day))+" دقيقة","🧭 A warm-up day: the basics from the start, with examples, about "+dayMin(day)+" minutes"):L2("🔁 يوم مراجعة على المدينة اللي فاتت، حوالي "+num(dayMin(day))+" دقيقة","🔁 A review day of the last city, about "+dayMin(day)+" minutes")):L2("النهارده حوالي "+num(dayMin(day))+" دقيقة","Today: about "+dayMin(day)+" minutes")))+'</small></div>'+
+  const gLocked=guestDayLock(now.d);
+  const gNote=!loggedKid()&&!prog.all&&!staffOpen()?(gLocked?'<div class="ctTop"><span aria-hidden="true">🔑</span><div><b>'+esc(L2("أنهيت الـ ٣ أيام المجانية بدون تسجيل!","You finished the 3 free days without sign-in!"))+'</b><p>'+esc(L2("سجّل دخولك مجانًا دلوقتي عشان تكمّل من اليوم الرابع وتحفظ تقدّمك ونجومك.","Sign in for free now to continue from Day 4 and save your progress and stars."))+'</p></div><button class="btn lprim" data-glogin="1">'+esc(L2("سجّل دخولك ←","Sign in →"))+'</button></div>'
+    :'<p class="trialNote">🆓 '+esc(L2("أول ٣ أيام في رحلة روبو مفتوحة بدون تسجيل دخول (يوم "+num(now.d+1)+" من "+num(GUEST_FREE_DAYS)+").","The first 3 days of Robo's Journey are open without signing in (Day "+(now.d+1)+" of "+GUEST_FREE_DAYS+")."))+'</p>'):"";
+  return ctTop+'<section class="dayplan" aria-labelledby="dayT">'+trial+gNote+'<div class="dhead"><h2 id="dayT">🗓️ '+esc(head)+'</h2><small>'+esc((now.d<((DAY_CITIES[k].phases||[])[0]||{}).days?(newHere(k)?L2("🧭 يوم تمهيد: بنتعلّم الأساسيات من الأول بالأمثلة، حوالي "+num(dayMin(day))+" دقيقة","🧭 A warm-up day: the basics from the start, with examples, about "+dayMin(day)+" minutes"):L2("🔁 يوم مراجعة على المدينة اللي فاتت، حوالي "+num(dayMin(day))+" دقيقة","🔁 A review day of the last city, about "+dayMin(day)+" minutes")):L2("النهارده حوالي "+num(dayMin(day))+" دقيقة","Today: about "+dayMin(day)+" minutes")))+'</small></div>'+
     '<div class="ddots" aria-label="'+esc(L2("الأيام","Days"))+'">'+dots+'</div><div class="dparts">'+(now.all?"":DPARTS(k).map(part).join("")+bankPart(k,now.d,now.wait,!firstP))+'</div></section>'}
 function bankPart(k,d,wait,next){const ok=bankOk(k,d);
   return '<div class="dpart'+(ok?" ok":"")+'" style="--wc:#E0457B"><span class="dpi" aria-hidden="true">🎲</span><div class="dpx"><small>'+esc(L2("مراجعة","Review"))+'</small><b>'+esc(L2("بنك التحديات","Challenge bank"))+'</b><span class="sub">'+esc(L2("تحدٍّ واحد مما تعلّمته","One challenge from what you learned"))+'</span></div>'+
@@ -2792,8 +2827,8 @@ function daysPlanHTML(k){const days=daysOf(k),now=dayNow(k),st=dayState(k),staff
       '<div class="bubbles">'+L.map(([m,i])=>{prog.solved[m]=prog.solved[m]||[];return lessonVid(m,i)+bubble(m,i,nextOf(m),titlesOf(m))}).join("")+'</div></div>'};
   const bankRow=(d,later)=>{const ok=bankOk(k,d);return '<div class="srow"><span class="sico" aria-hidden="true">🎲</span><span class="sname">'+esc(L2("مراجعة","Review"))+'<br><small class="sub">'+esc(L2("بنك التحديات: تحدٍّ واحد","Challenge bank: one challenge"))+'</small></span><div class="bubbles">'+
     (ok?'<span class="stone done" aria-label="'+esc(L2("تم","Done"))+'">✓</span>':later||d!==now.d?'<span class="stone" aria-hidden="true">'+(later?"🔒":"🎲")+'</span>':'<button class="stone next" data-bank="1" aria-label="'+esc(L2("تحدٍّ من البنك","A bank challenge"))+'">🎲</button>')+'</div></div>'};
-  const items=days.map((day,d)=>{const done=d<st.done,cur=d===now.d&&!now.all,later=!staff&&(d>now.d||(d===now.d&&now.wait&&!done));
-    const tag=done?'<span class="pt done">'+esc(L2("خلصته","Done"))+'</span>':cur&&!now.wait?'<span class="pt here">'+esc(L2("⭐ اليوم","⭐ Today"))+'</span>':'<span class="pt later">'+esc(later?L2("🔒 لاحقًا","🔒 Later"):L2("مفتوح","Open"))+'</span>';
+  const items=days.map((day,d)=>{const done=d<st.done,cur=d===now.d&&!now.all,gLock=guestDayLock(d),later=!staff&&(d>now.d||(d===now.d&&now.wait&&!done));
+    const tag=done?'<span class="pt done">'+esc(L2("خلصته","Done"))+'</span>':gLock?'<span class="pt later">'+esc(L2("🔑 بعد التسجيل","🔑 Sign in"))+'</span>':cur&&!now.wait?'<span class="pt here">'+esc(L2("⭐ اليوم","⭐ Today"))+'</span>':'<span class="pt later">'+esc(later?L2("🔒 لاحقًا","🔒 Later"):L2("مفتوح","Open"))+'</span>';
     const n=["robo","games","third"].reduce((a,p)=>a+day[p].filter(([m,i])=>(prog.solved[m]||[])[i]||passed(m,i)).length,0)+(bankOk(k,d)?1:0),tot=day.robo.length+day.games.length+day.third.length+1;
     return '<details class="pw'+(done?" ok":"")+(later?" locked":"")+'" style="--wc:'+(cur?"#5B3DF5":done?"#12A150":"#8A93B8")+'"'+(cur?" open":"")+'><summary class="pwsum"><span class="pnum">'+(done?"✓":num(d+1))+'</span><span class="pico" aria-hidden="true">🗓️</span>'+
       '<span class="ptt"><b>'+esc(L2("يوم ","Day ")+num(d+1))+'</b><small>'+num(n)+' / '+num(tot)+esc(L2(" تحدي"," challenges"))+'</small><span class="pbar" aria-hidden="true"><i style="width:'+Math.round(n/tot*100)+'%"></i></span></span>'+tag+'<span class="pchev" aria-hidden="true">▾</span></summary>'+
@@ -2829,13 +2864,13 @@ function renderHome(){setTimeout(oldPick,300);setTimeout(startHere,700);if(!prog
     const dayK=!homeSpec&&dayShow(cityKey());if(dayK)cont=dayHTML(cityKey());if(!homeSpec){loadMissions();cont=hwHTML()+cont}
     wl.className="hm";wl.innerHTML=cont+(homeSpec?specHTML(homeSpec):(dayK?daysPlanHTML(cityKey()):planHTML())+cityHTML()+missionsHTML()+bankHTML()+nextCitiesHTML())+
       '<button class="hocchip" id="hocChip">'+esc(t().hocCard)+' ←</button>'}
-  wl.querySelectorAll(".stone[data-m]").forEach(b=>{b.disabled=false;b.onclick=()=>{const m=b.dataset.m,i=+b.dataset.i;if(!levelOpen(m,i)){lockedWhy(m,i);return}if(gated(m)){gateNudge(m);return}openLevel(m,i)}});wl.querySelectorAll("[data-plan]").forEach(b=>b.onclick=openPlan);wl.querySelectorAll("[data-utest]").forEach(b=>b.onclick=()=>utestStart(b.dataset.utest));
+  wl.querySelectorAll(".stone[data-m]").forEach(b=>{b.disabled=false;b.onclick=()=>{const m=b.dataset.m,i=+b.dataset.i;if(!levelOpen(m,i)){lockedWhy(m,i);return}if(gated(m,i)){gateNudge(m,i);return}openLevel(m,i)}});wl.querySelectorAll("[data-plan]").forEach(b=>b.onclick=openPlan);wl.querySelectorAll("[data-utest]").forEach(b=>b.onclick=()=>utestStart(b.dataset.utest));
   wl.querySelectorAll("[data-vid]").forEach(b=>b.onclick=()=>openVid(b.dataset.vid));wl.querySelectorAll("[data-quiz]").forEach(b=>b.onclick=()=>openQuiz(b.dataset.quiz));
-  wl.querySelectorAll("[data-course]").forEach(b=>b.onclick=()=>{if(needLogin(b.dataset.course)){loginNudge();return}homeCourse=b.dataset.course;renderHome();window.scrollTo(0,0)});
+  wl.querySelectorAll("[data-course]").forEach(b=>b.onclick=()=>{if(needLogin(b.dataset.course)){loginNudge(true);return}homeCourse=b.dataset.course;renderHome();window.scrollTo(0,0)});
   wl.querySelectorAll("[data-cert]").forEach(b=>b.onclick=()=>openCert(b.dataset.cert));
   wl.querySelectorAll("[data-boss]").forEach(b=>b.onclick=()=>bossOpen(b.dataset.boss));
   wl.querySelectorAll("[data-test]").forEach(b=>b.onclick=()=>startTest(b.dataset.test));
-  wl.querySelectorAll("[data-ct]").forEach(b=>b.onclick=ctStart);wl.querySelectorAll("[data-mission]").forEach(b=>b.onclick=()=>missionOpen(+b.dataset.mission));wl.querySelectorAll("[data-hwm]").forEach(b=>b.onclick=()=>{const m=b.dataset.hwm,i=+b.dataset.hwi;if(gated(m)){gateNudge(m);return}openLevel(m,i,true)});wl.querySelectorAll("[data-bank]").forEach(b=>b.onclick=bankOpen);
+  wl.querySelectorAll("[data-ct]").forEach(b=>b.onclick=ctStart);wl.querySelectorAll("[data-mission]").forEach(b=>b.onclick=()=>missionOpen(+b.dataset.mission));wl.querySelectorAll("[data-hwm]").forEach(b=>b.onclick=()=>{const m=b.dataset.hwm,i=+b.dataset.hwi;if(gated(m,i)){gateNudge(m,i);return}openLevel(m,i,true)});wl.querySelectorAll("[data-bank]").forEach(b=>b.onclick=()=>{if(dayOn(cityKey())&&guestDayLock(dayNow(cityKey()).d)){loginNudge(true);return}bankOpen()});wl.querySelectorAll("[data-glogin]").forEach(b=>b.onclick=()=>{acctTab="login";show("acct")});
   wl.querySelectorAll("[data-map]").forEach(b=>b.onclick=()=>countryMap(null));wl.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>storyOpen(b.dataset.story));loadLeaders();
   wl.querySelectorAll(".bld[data-course]").forEach(g=>{const go=()=>{homeCourse=g.dataset.course;renderHome();window.scrollTo(0,0)};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
   litCheck();storyCheck();
@@ -2845,7 +2880,7 @@ function renderHome(){setTimeout(oldPick,300);setTimeout(startHere,700);if(!prog
   wl.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const m=b.dataset.go;if(gated(m)){gateNudge(m);return}openLevel(m,Math.max(0,nextOf(m)))});
   if($("covGo"))$("covGo").onclick=()=>openLevel(homeCourse,nextOf(homeCourse));
   if($("contGo"))$("contGo").onclick=()=>openLevel($("contGo").dataset.m,+$("contGo").dataset.i);
-  wl.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{const m=b.dataset.day,i=+b.dataset.di;if(gated(m)){gateNudge(m);return}openLevel(m,i,true)});
+  wl.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{const m=b.dataset.day,i=+b.dataset.di;if(gated(m,i)){gateNudge(m,i);return}openLevel(m,i,true)});
   if($("hocChip"))$("hocChip").onclick=hocStart;
   wl.querySelectorAll("[data-city]").forEach(b=>b.onclick=()=>{const k=b.dataset.city;if(!cityOpen(k)){sfx("bump");toast("🔒 "+esc(t().cityLockedMsg));return}
     prog.city=k;homeSpec=null;saveProg();renderHud&&renderHud();renderHome();window.scrollTo(0,0)});
@@ -6063,8 +6098,8 @@ function renderTrStrip(){const el=$("trStrip");if(!el)return;if(lang!=="ar"||isP
   if(trTab&&!groups[trTab])trTab=null;
   el.innerHTML='<div class="trhead"><b>'+esc(t().trStripT)+'</b><div class="trtabs" role="tablist">'+order.map(c=>'<button role="tab" class="trtab'+(c===trTab?' on':'')+'" aria-selected="'+(c===trTab)+'" data-trc="'+c+'" style="--cc:'+(SK_COL[c]||"#4C97FF")+'"><i></i>'+esc(TR_CAT[c]||c)+'</button>').join("")+'</div></div>'+(trTab?'<div class="trlist">'+groups[trTab].join("")+'</div>':'<small class="trhint">دوس على أي قسم عشان تشوف ترجمة بلوكاته 👆</small>');
   el.querySelectorAll("[data-trc]").forEach(btn=>btn.onclick=()=>{trTab=trTab===btn.dataset.trc?null:btn.dataset.trc;renderTrStrip()})}
-function loginNudge(){const c=t();gmOpen('<span class="robo-art" data-mood="happy" style="width:86px" aria-hidden="true"></span><h2>🔑</h2><p>'+esc(c.gLoginNeed)+'</p><div class="gmacts"><button class="btn lprim" id="lnGo">'+esc(LT().login)+'</button><button class="chip ghost" id="gmX">'+esc(c.xClose)+'</button></div>');
-  $("lnGo").onclick=()=>{gmClose();acctTab="reg";show("acct")};$("gmX").onclick=gmClose}
+function loginNudge(after3){const c=t();const msg=after3&&dayOn(cityKey())?L2("أحسنت! أول ٣ أيام في رحلة روبو مفتوحة بدون تسجيل دخول. سجّل دخولك مجانًا دلوقتي عشان تكمّل من اليوم الرابع وتحفظ نجومك وتقدّمك!","Awesome! The first 3 days of Robo's Journey are open without signing in. Sign in for free now to continue from Day 4 and save your stars and progress!"):c.gLoginNeed;gmOpen('<span class="robo-art" data-mood="happy" style="width:86px" aria-hidden="true"></span><h2>🔑</h2><p>'+esc(msg)+'</p><div class="gmacts"><button class="btn lprim" id="lnGo">'+esc(LT().login)+'</button><button class="chip ghost" id="gmX">'+esc(c.xClose)+'</button></div>');
+  $("lnGo").onclick=()=>{gmClose();acctTab="login";show("acct")};$("gmX").onclick=gmClose}
 /* ---------- Hour of Code: 10 short puzzles from several worlds, then a certificate ---------- */
 // the Hour of Code depends on age: Robo Junior up to 7, Scratch (Robo Block) 8–12, then Python or electric circuits
 const HOC_SETS={jr:[0,1,3,7,11,16,20,22,6,26].map(i=>["sjrpics",i]),
@@ -6498,9 +6533,9 @@ function learnTab(st,lv){const m=mode,i=L;let html=null;
    there goes on to the challenge. Not in the Explorers' City (their worlds have picture steps of their own) and not for staff. */
 function lessonIntro(m,i){try{if(cityKey()==="k"||staffOpen()||m==="free"||BOSS_OF[m])return false;G();const ls=lessonsOf(m).find(x=>x.idx[0]===i);if(!ls)return false;
   const k=m+"|"+ls.k;if(prog.vid[k]||ls.idx.some(j=>(prog.solved[m]||[])[j]))return false;openRead(k);return true}catch(e){return false}}
-function openLevel(m,i,force){clearTimeout(autoT);if(!dayBlocks(m,i)&&lessonIntro(m,i))return;if(dayBlocks(m,i)){const now=dayNow(cityKey());if(view!=="home"){show("home");renderHome()}sfx("bump");toast("🗓️ "+esc(now.wait?L2("أحسنت! أنهيت تحديات اليوم. التحديات الجديدة تفتح غدًا","Well done! You finished today's challenges. New ones open tomorrow"):L2("هذا التحدي من يوم قادم","This challenge is from a later day")));return}if(m!=="free")freeUrl(false);else setTimeout(()=>freeUrl(true));
+function openLevel(m,i,force){clearTimeout(autoT);if(!force&&gated(m,i)){gateNudge(m,i);return}if(!dayBlocks(m,i)&&lessonIntro(m,i))return;if(dayBlocks(m,i)){const now=dayNow(cityKey());if(view!=="home"){show("home");renderHome()}sfx("bump");toast("🗓️ "+esc(now.wait?L2("أحسنت! أنهيت تحديات اليوم. التحديات الجديدة تفتح غدًا","Well done! You finished today's challenges. New ones open tomorrow"):L2("هذا التحدي من يوم قادم","This challenge is from a later day")));return}if(m!=="free")freeUrl(false);else setTimeout(()=>freeUrl(true));
   if(running||(!force&&!levelOpen(m,i)))return;
-  if(!force&&gated(m)){gateNudge(m);return}
+  if(!force&&gated(m,i)){gateNudge(m,i);return}
   if(THEORY_TX[m]&&!placing&&!hoc&&!theoryDone(m)){theoryIntro(m,i);return}
   if(!placing&&!hoc&&!utest&&safetyNeed(m)){safetyOpen(m,()=>openLevel(m,i,force));return}
   if(!placing&&!hoc&&projStoryNeed(m,i)){projStoryOpen(m,i,force);return}   

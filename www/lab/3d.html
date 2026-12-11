@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <script src="/site-bar.js" defer></script>
   <script src="/spot.js" defer></script>
-  <script type="module" crossorigin src="/assets/d3-DENoGmUM.js"></script>
+  <script type="module" crossorigin src="/assets/d3-7LdjNb6N.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-D7HrI6pR.js">
   <link rel="modulepreload" crossorigin href="/assets/OrbitControls-Ccfjx7wg.js">
@@ -32,10 +32,11 @@
   <link rel="modulepreload" crossorigin href="/assets/task-peek-pvl45LCS.js">
   <link rel="modulepreload" crossorigin href="/assets/spot-steps-C9iX8YrD.js">
   <link rel="modulepreload" crossorigin href="/assets/projio-BCCn1OfU.js">
-  <link rel="modulepreload" crossorigin href="/assets/i18n-BupWPzZR.js">
-  <link rel="modulepreload" crossorigin href="/assets/common-VaiiqIeN.js">
+  <link rel="modulepreload" crossorigin href="/assets/labui-CRJHxxNZ.js">
+  <link rel="modulepreload" crossorigin href="/assets/i18n-D139ajg0.js">
+  <link rel="modulepreload" crossorigin href="/assets/common-BuUFQDEs.js">
   <link rel="modulepreload" crossorigin href="/assets/space-pan-ByDRSoIn.js">
-  <link rel="modulepreload" crossorigin href="/assets/lab-tours-BHokxAxC.js">
+  <link rel="modulepreload" crossorigin href="/assets/lab-tours-BXTj51Oz.js">
   <link rel="modulepreload" crossorigin href="/assets/kbfix-DXdTXjVo.js">
   <link rel="stylesheet" crossorigin href="/assets/d3-D9Xud3x2.css">
   <link rel="stylesheet" crossorigin href="/assets/lab-BQ5-0Ux4.css">
@@ -54,6 +55,13 @@
 
 <main class="d3" id="d3">
   <aside class="shapes" aria-label="الأشكال">
+    <!-- the holes first, then solid shapes, then draw/blocks & presets -->
+    <h2>فتحة</h2>
+    <p class="sub">حط الفتحة جوه الشكل، وهي بتخرّمه على طول</p>
+    <div class="sgrid" id="holeList"></div>
+    <h2>الأشكال</h2>
+    <p class="sub">دوس على شكل يتحط على السطح، أو اسحبه وحطه في المكان اللي انت عايزه. «نص» كمان: اسحبه، وبعدين اكتب الكلمة وغيّر شكلها.</p>
+    <div class="sgrid" id="shapeList"></div>
     <h2>ارسم واكتب</h2>
     <div class="tools3" role="group" aria-label="أدوات الرسم والنص">
       <button class="btn ghost small" id="drawFree" title="ارسم شكل بصباعك أو بالماوس، ويبقى مجسّم">✏️ رسم حر</button>
@@ -62,13 +70,6 @@
       <button class="btn ghost small" id="impBtn" title="حوّل رسمة SVG (من روبو الرسام مثلًا) لمجسّم، أو افتح ملف STL">⬆ استيراد</button>
     </div>
     <div class="txtrow" id="txtRow" hidden><select id="txtFont" aria-label="نوع الخط"></select><input id="txtIn" dir="auto" maxlength="24" placeholder="روبو Robo" aria-label="النص"><button class="btn run small" id="txtAdd" aria-label="ضيف النص">➕ نص</button></div>
-    <!-- the holes first in the list (Youssef, 16 Nov 2026) -->
-    <h2>فتحة</h2>
-    <p class="sub">حط الفتحة جوه الشكل، وهي بتخرّمه على طول</p>
-    <div class="sgrid" id="holeList"></div>
-    <h2>الأشكال</h2>
-    <p class="sub">دوس على شكل يتحط على السطح، أو اسحبه وحطه في المكان اللي انت عايزه. «نص» كمان: اسحبه، وبعدين اكتب الكلمة وغيّر شكلها.</p>
-    <div class="sgrid" id="shapeList"></div>
     <h2>نماذج جاهزة</h2>
     <p class="sub">روبو وعربية وبيت… كل جزء بلونه، وتقدر تغيّره</p>
     <div class="sgrid" id="presetList"></div>
