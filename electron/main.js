@@ -214,6 +214,6 @@ ipcMain.handle('robo:info', () => ({ version: app.getVersion(), electron: proces
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
-  app.whenReady().then(() => { registerProtocol(); arduino.setup(); linux.setup(); serial.setup(); google.setup(() => win); menu(); createWindow(); updates.checkForUpdates(win); setTimeout(ota.check, 15000); setInterval(ota.check, 6 * 3600 * 1000); });
+  app.whenReady().then(() => { registerProtocol(); require('./screen').setup(); arduino.setup(); linux.setup(); serial.setup(); google.setup(() => win); menu(); createWindow(); updates.checkForUpdates(win); setTimeout(ota.check, 15000); setInterval(ota.check, 6 * 3600 * 1000); });
   app.on('window-all-closed', () => app.quit());
 }
