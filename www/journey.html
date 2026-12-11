@@ -2328,9 +2328,10 @@ function openMode(){kids=[];if(cloudKid){cloudKid=null;try{localStorage.removeIt
   // admin, trainer, secretary: no «name and age» page (Youssef, 19 Nov 2026); the lab computer still asks each child for a name
   if(sbProfile&&sbProfile.role!=="lab"&&!prog.age){const a=12;prog.name=prog.name||String(sbProfile.full_name||"").split(" ")[0]||(lang==="ar"?"المدرب":"Coach");prog.age=a;prog.track=trackForAge(a);try{ensurePlace(false)}catch(e){}
     saveProgLocal();applyText();if(view==="signup"||view==="acct"||view==="landing"){show("home");renderHome()}applyCityQ();return}
-  saveProgLocal();applyText();applyCityQ()}
+  saveProgLocal();applyText();try{renderAges()}catch(e){}applyCityQ()}
 // lab computer: «طالب جديد» clears the last child and asks the next one for a name
-function labNext(){prog=freshProg(true);try{localStorage.removeItem("bibo-kid")}catch(e){}cloudKid=null;saveProgLocal();applyText();
+const labPc=()=>{try{return !!sbProfile&&sbProfile.role==="lab"}catch(e){return false}};
+function labNext(){pickedCity="";pickedAge=0;try{renderAges()}catch(e){}prog=freshProg(true);try{localStorage.removeItem("bibo-kid")}catch(e){}cloudKid=null;saveProgLocal();applyText();
   $("suName").value="";show("signup")}
 const genCode=()=>{const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=new Uint8Array(6);crypto.getRandomValues(r);return Array.from(r,x=>A[x%A.length]).join("")};
 // progress for one child: pull from the server (newer wins), push changes back a moment after each save
@@ -6151,17 +6152,18 @@ let pickedAge=0;
 let pickedCity="";
 function renderAges(){$("ageGrid").innerHTML=[5,6,7,8,9,10,11,12,13,14,15,OLD_AGE].map(a=>'<button type="button" class="age" data-a="'+a+'" aria-pressed="'+(a===pickedAge)+'"'+(a===OLD_AGE?' aria-label="'+esc(L2("أكبر من ١٥","Over 15"))+'"':"")+'>'+(a===OLD_AGE?num(15)+"+":num(a))+'</button>').join("");
   $("ageGrid").querySelectorAll(".age").forEach(b=>b.onclick=()=>{pickedAge=+b.dataset.a;$("errAge").textContent="";renderAges();$("ageGrid").querySelector('[data-a="'+pickedAge+'"]').focus()});
-  // older than 15: they pick the city to start in
-  const cp=$("cityPick");cp.hidden=pickedAge!==OLD_AGE;
-  if(!cp.hidden)cp.innerHTML='<legend class="oblabel">'+esc(L2("تحب تبدأ من أنهي مدينة؟","Which town do you want to start in?"))+'</legend><div class="cpGrid">'+["j","t","s"].map(c=>'<button type="button" class="cpB" data-c="'+c+'" aria-pressed="'+(c===pickedCity)+'"><span aria-hidden="true">'+CITY_ICON[c]+'</span><b>'+esc(t().cityName[c])+'</b><small>'+esc(L2({j:"بلوكات وأردوينو وذكاء اصطناعي",t:"مشاريع أكبر وأردوينو أصعب",s:"بايثون وكود حقيقي"}[c],{j:"Blocks, Arduino and AI",t:"Bigger projects, harder Arduino",s:"Python and real code"}[c]))+'</small></button>').join("")+'</div>';
+  // older than 15: they pick the city to start in. On a lab computer every child picks the town, any of them (Youssef, 11 Dec 2026:
+  // «اجهزة المعمل تقدر تفتح اى مدينه الطالب يخترها»)
+  const lab=labPc(),cp=$("cityPick");cp.hidden=!lab&&pickedAge!==OLD_AGE;
+  if(!cp.hidden)cp.innerHTML='<legend class="oblabel">'+esc(lab?L2("هتلعب في أنهي مدينة النهارده؟","Which town will you play in today?"):L2("تحب تبدأ من أنهي مدينة؟","Which town do you want to start in?"))+'</legend><div class="cpGrid">'+(lab?CITY_KEYS:["j","t","s"]).map(c=>'<button type="button" class="cpB" data-c="'+c+'" aria-pressed="'+(c===pickedCity)+'"><span aria-hidden="true">'+CITY_ICON[c]+'</span><b>'+esc(t().cityName[c])+'</b><small>'+esc(L2({k:"ألعاب ودوائر من ٥ سنين",j:"بلوكات وأردوينو وذكاء اصطناعي",t:"مشاريع أكبر وأردوينو أصعب",s:"بايثون وكود حقيقي"}[c],{k:"Games and circuits from age 5",j:"Blocks, Arduino and AI",t:"Bigger projects, harder Arduino",s:"Python and real code"}[c]))+'</small></button>').join("")+'</div>';
   cp.querySelectorAll(".cpB").forEach(b=>b.onclick=()=>{pickedCity=b.dataset.c;$("errAge").textContent="";renderAges()})}
 $("suName").addEventListener("input",()=>{$("errName").textContent=""});
 $("suForm").addEventListener("submit",e=>{e.preventDefault();const nm=$("suName").value.trim().slice(0,28);let bad=false;
   if(!nm){$("errName").textContent=t().errName;bad=true}
   if(!pickedAge){$("errAge").textContent=t().errAge;bad=true}
-  else if(pickedAge===OLD_AGE&&!pickedCity){$("errAge").textContent=L2("اختار المدينة اللي تبدأ منها","Pick the town to start in");bad=true}
+  else if((pickedAge===OLD_AGE||labPc())&&!pickedCity){$("errAge").textContent=L2("اختار المدينة اللي تبدأ منها","Pick the town to start in");bad=true}
   if(bad){(!nm?$("suName"):$("ageGrid").querySelector(".age")).focus();return}
-  prog.name=nm;prog.age=pickedAge;if(pickedAge===OLD_AGE)prog.pickCity=pickedCity;else delete prog.pickCity;prog.track=trackForAge(pickedAge);delete prog.place;ensurePlace(false);saveProg();applyText();show("home");renderHome();window.scrollTo(0,0)});   // straight to day 1 (28 Nov 2026): the plan screen's button was under the fold
+  prog.name=nm;prog.age=pickedAge;if(pickedAge===OLD_AGE)prog.pickCity=pickedCity;else delete prog.pickCity;prog.track=trackForAge(pickedAge);delete prog.place;ensurePlace(false);if(labPc()&&pickedCity){prog.city=pickedCity;homeCourse=null;homeSpec=null}saveProg();applyText();show("home");renderHome();window.scrollTo(0,0)});   // straight to day 1 (28 Nov 2026): the plan screen's button was under the fold
 $("planGo").onclick=()=>{$("placeRes").hidden=true;show("home");renderHome()};
 $("sGames").onclick=()=>{prog.side="games";saveProg();renderHome()};
 $("sRobo").onclick=()=>{prog.side="robo";saveProg();renderHome()};
