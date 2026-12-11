@@ -14,13 +14,26 @@ import org.json.JSONObject;
 import android.content.Intent;
 import java.util.Collections;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginHandle;
+import ee.forgr.capacitor.social.login.GoogleProvider;
+import ee.forgr.capacitor.social.login.ModifiedMainActivityForSocialLoginPlugin;
+import ee.forgr.capacitor.social.login.SocialLoginPlugin;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.webkit.PermissionRequest;
+import com.getcapacitor.BridgeWebChromeClient;
 import com.getcapacitor.BridgeWebViewClient;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 
-public class MainActivity extends BridgeActivity {
+public class MainActivity extends BridgeActivity implements ModifiedMainActivityForSocialLoginPlugin {
     private OtaUpdater ota;
     private RoboBT bt;   // Robo Controller: classic Bluetooth to the Arduino (RoboBT.java)
+    private static final int REQ_MEDIA = 7305;
+    private PermissionRequest pendingMediaReq;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -65,6 +78,36 @@ public class MainActivity extends BridgeActivity {
             }
         });
 
+        // Camera & microphone permissions for AI Lab & Robo Block inside WebView (Android 10-15)
+        bridge.getWebView().setWebChromeClient(new BridgeWebChromeClient(bridge) {
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                runOnUiThread(() -> {
+                    String[] resources = request.getResources();
+                    List<String> need = new ArrayList<>();
+                    for (String r : resources) {
+                        if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)
+                                && checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                            need.add(Manifest.permission.CAMERA);
+                        }
+                        if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)
+                                && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                            need.add(Manifest.permission.RECORD_AUDIO);
+                        }
+                    }
+                    if (need.isEmpty()) {
+                        request.grant(resources);
+                    } else {
+                        if (pendingMediaReq != null) {
+                            try { pendingMediaReq.deny(); } catch (Exception ignored) {}
+                        }
+                        pendingMediaReq = request;
+                        requestPermissions(need.toArray(new String[0]), REQ_MEDIA);
+                    }
+                });
+            }
+        });
+
         ota.checkLater();
         bridge.getWebView().addJavascriptInterface(new RoboInput(), "RoboInput");
         bt = new RoboBT(this, bridge.getWebView());
@@ -105,14 +148,41 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
+        if (code == REQ_MEDIA && pendingMediaReq != null) {
+            PermissionRequest req = pendingMediaReq;
+            pendingMediaReq = null;
+            List<String> granted = new ArrayList<>();
+            for (String r : req.getResources()) {
+                if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)
+                        && checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) granted.add(r);
+                else if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)
+                        && checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) granted.add(r);
+                else if (!PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r) && !PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) granted.add(r);
+            }
+            if (!granted.isEmpty()) req.grant(granted.toArray(new String[0]));
+            else req.deny();
+            return;
+        }
         if (bt != null) bt.onPermission(code, res);
     }
 
     @Override
-    protected void onActivityResult(int code, int res, Intent data) {
+    public void onActivityResult(int code, int res, Intent data) {
         super.onActivityResult(code, res, data);
+        if (code >= GoogleProvider.REQUEST_AUTHORIZE_GOOGLE_MIN && code < GoogleProvider.REQUEST_AUTHORIZE_GOOGLE_MAX) {
+            PluginHandle pluginHandle = getBridge().getPlugin("SocialLogin");
+            if (pluginHandle != null) {
+                Plugin plugin = pluginHandle.getInstance();
+                if (plugin instanceof SocialLoginPlugin) {
+                    ((SocialLoginPlugin) plugin).handleGoogleLoginIntent(code, data);
+                }
+            }
+        }
         if (bt != null) bt.onResult(code, res, data);
     }
+
+    @Override
+    public void IHaveModifiedTheMainActivityForTheUseWithSocialLoginPlugin() {}
 
     @Override
     public void onDestroy() {

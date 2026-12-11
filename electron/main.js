@@ -62,7 +62,9 @@ function fileFor(pathname) {
   if (p === '/' || p === '/home' || p === '/index.html') return path.join(LAUNCHER, 'home.html');   // the app's home: two cards + a bar that stays
   if (p === '/lab' || p === '/lab/' || p === '/lab/index.html') return path.join(LAUNCHER, 'index.html');
   if (p.startsWith('/launcher/')) return safe(LAUNCHER, p.slice('/launcher'.length));
-  if (p === '/journey' || p === '/journey.html' || p === '/lab/roboblock') p = '/lab/roboblock.html';
+  if (p === '/journey' || p === '/journey.html') p = '/journey.html';
+  if (p === '/lab/roboblock') p = '/lab/roboblock.html';
+  if (p === '/lab/painter') p = '/lab/painter.html';
   if (p.startsWith('/vendor/fonts/css2')) p = '/vendor/fonts/fonts.css';
   const o = ota.fileFor(p); if (o) return o;   // a newer copy downloaded by the live update
   let f = safe(ROOT, p);

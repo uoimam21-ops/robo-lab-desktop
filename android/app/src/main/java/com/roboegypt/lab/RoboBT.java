@@ -39,11 +39,16 @@ public class RoboBT {
     private final WebView web;
     private volatile BluetoothSocket sock;
     private volatile OutputStream out;
+    private volatile String devName = "";
 
     public RoboBT(Activity act, WebView web) { this.act = act; this.web = web; }
 
     private void js(final String code) { act.runOnUiThread(() -> web.evaluateJavascript(code, null)); }
-    private void state(boolean on, String name) { js("window.__btState&&__btState(" + on + "," + JSONObject.quote(name == null ? "" : name) + ")"); }
+    private void dispatch(String fn, String args) {
+        String qfn = JSONObject.quote(fn);
+        js("(function(){try{var f=document.getElementById('view');var w=f&&f.contentWindow;if(w&&typeof w[" + qfn + "]==='function')w[" + qfn + "](" + args + ");}catch(e){}try{if(typeof window[" + qfn + "]==='function')window[" + qfn + "](" + args + ");}catch(e){}})()");
+    }
+    private void state(boolean on, String name) { devName = on && name != null ? name : ""; dispatch("__btState", on + "," + JSONObject.quote(name == null ? "" : name)); }
     private void toast(final String t) { act.runOnUiThread(() -> Toast.makeText(act, t, Toast.LENGTH_LONG).show()); }
 
     private BluetoothAdapter adapter() {
@@ -75,7 +80,7 @@ public class RoboBT {
             ArrayList<String> l = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
             if (l != null && !l.isEmpty()) t = l.get(0);
         }
-        js("window.__heard&&__heard(" + JSONObject.quote(t) + ")");
+        dispatch("__heard", JSONObject.quote(t));
     }
 
     @SuppressWarnings("MissingPermission")
@@ -143,12 +148,13 @@ public class RoboBT {
         if (sock == sk) { hangUp(); state(false, ""); }
     }
 
-    private void recv(String t) { js("window.__btRecv&&__btRecv(" + JSONObject.quote(t) + ")"); }
+    private void recv(String t) { dispatch("__btRecv", JSONObject.quote(t)); }
 
     void hangUp() {
         try { if (sock != null) sock.close(); } catch (Exception ignored) { }
         sock = null;
         out = null;
+        devName = "";
     }
 
     @JavascriptInterface
@@ -159,6 +165,9 @@ public class RoboBT {
 
     @JavascriptInterface
     public boolean connected() { return sock != null; }
+
+    @JavascriptInterface
+    public String deviceName() { return devName == null ? "" : devName; }
 
     @JavascriptInterface
     public void send(final String text) {
@@ -178,7 +187,7 @@ public class RoboBT {
             i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang == null || lang.isEmpty() ? "ar-EG" : lang);
             i.putExtra(RecognizerIntent.EXTRA_PROMPT, lang != null && lang.toLowerCase(Locale.ROOT).startsWith("en") ? "Speak now…" : "اتكلم دلوقتي…");
             try { act.startActivityForResult(i, REQ_SPEAK); }
-            catch (Exception e) { toast("الموبايل ده مفيهوش تحويل الكلام لكلام مكتوب"); js("window.__heard&&__heard('')"); }
+            catch (Exception e) { toast("الموبايل ده مفيهوش تحويل الكلام لكلام مكتوب"); dispatch("__heard", JSONObject.quote("")); }
         });
     }
 }
