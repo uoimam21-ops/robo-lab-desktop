@@ -117,3 +117,69 @@ function renderRecents() {
 const h = location.hash.slice(1); if (PAGES[h]) show(h); else show('home');
 if (window.roboDesktop) window.roboDesktop.info().then((i) => { $('ver').textContent = 'v' + i.version; }).catch(() => {});
 })();
+
+// Native Android Google Sign-In executed on the TOP Capacitor WebView document (home.html)
+// so Capacitor's native-bridge callbacks never hang across the <iframe id="view"> boundary,
+// and skipAuthOnlyAuthorizationAfterSignIn avoids BridgeActivity AuthorizationClient hangs.
+window.__roboGoogle = async function(webClientId, nonce, onStep) {
+  const C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform() || C.getPlatform() !== 'android') {
+    return { ok: false, error: 'not-android-capacitor' };
+  }
+  const hasPlugin = (C.isPluginAvailable && C.isPluginAvailable('SocialLogin'))
+    || (Array.isArray(C.PluginHeaders) && C.PluginHeaders.some(h => h && h.name === 'SocialLogin'));
+  const callSL = (method, opts) => {
+    if (C.Plugins && C.Plugins.SocialLogin && typeof C.Plugins.SocialLogin[method] === 'function') {
+      return C.Plugins.SocialLogin[method](opts);
+    }
+    if (typeof C.nativePromise === 'function') {
+      return C.nativePromise('SocialLogin', method, opts);
+    }
+    return Promise.reject(new Error('SocialLogin bridge missing'));
+  };
+  if (!hasPlugin && !(C.Plugins && C.Plugins.SocialLogin)) {
+    return { ok: false, error: 'SocialLogin plugin not installed' };
+  }
+  const tmo = (p, ms, tag) => Promise.race([
+    Promise.resolve(p),
+    new Promise((_, rej) => setTimeout(() => rej(new Error('timeout:' + tag)), ms))
+  ]);
+  const pickTok = r => (r && r.result && r.result.idToken) || (r && r.value && r.value.idToken) || (r && r.idToken) || null;
+  const en = window.roboPrefs && roboPrefs.en();
+  try {
+    if (onStep) onStep(en ? '⏳ Initializing Google…' : '⏳ تهيئة جوجل…');
+    if (!window.__roboGoogleInit) {
+      window.__roboGoogleInit = tmo(callSL('initialize', {
+        google: { webClientId, mode: 'online', skipAuthOnlyAuthorizationAfterSignIn: true }
+      }), 10000, 'init');
+    }
+    await window.__roboGoogleInit;
+  } catch (e) {
+    window.__roboGoogleInit = null;
+    return { ok: false, error: 'init: ' + String(e && e.message || e) };
+  }
+
+  let lastErr = '';
+  // Try bottom sheet (with filterByAuthorizedAccounts: false) first, then standard Google chooser
+  const attempts = [
+    ['bottom', { style: 'bottom', nonce, filterByAuthorizedAccounts: false, autoSelectEnabled: false }],
+    ['standard', { style: 'standard', nonce }],
+  ];
+  for (const [label, opts] of attempts) {
+    if (onStep) onStep(en ? '⏳ Choose your Google account…' : '⏳ اختار حساب جوجل…');
+    const t0 = Date.now();
+    try {
+      const r = await tmo(callSL('login', { provider: 'google', options: opts }), 25000, 'login-' + label);
+      const tok = pickTok(r);
+      if (tok) return { ok: true, idToken: tok };
+      lastErr = label + ':empty-token';
+    } catch (e) {
+      const em = String(e && e.message || e);
+      if (/cancel/i.test(em) && Date.now() - t0 > 600) {
+        return { ok: false, cancelled: true, error: em };
+      }
+      lastErr = label + ':' + em;
+    }
+  }
+  return { ok: false, error: lastErr || 'google-login-failed' };
+};
