@@ -1,4 +1,4 @@
-import{O as o,b as u}from"./index-CKqX49xf.js";import{i as f}from"./i18n-D139ajg0.js";const e=(t,n)=>f?n:t,i=(t,n,a,s,l)=>({label:t,type:"function",detail:n,info:a,apply:s,boost:l}),r=(t,n,a="constant")=>({label:t,type:a,info:n}),p=[o(`void setup() {
+import{O as o,b as u}from"./index-CKqX49xf.js";import{i as f}from"./i18n-JTer1C2S.js";const e=(t,n)=>f?n:t,i=(t,n,a,s,l)=>({label:t,type:"function",detail:n,info:a,apply:s,boost:l}),r=(t,n,a="constant")=>({label:t,type:a,info:n}),p=[o(`void setup() {
 	\${}
 }
 

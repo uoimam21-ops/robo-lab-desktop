@@ -16,20 +16,20 @@
 <meta name="theme-color" content="#0F1426">
 <link rel="icon" type="image/svg+xml" href="/assets/labs/sim-logo.svg">
 <script src="/site-bar.js" defer></script>
-  <script type="module" crossorigin src="/assets/sim-bwc2jiFB.js"></script>
+  <script type="module" crossorigin src="/assets/sim-d7NK3gCo.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/assets/labui-CRJHxxNZ.js">
-  <link rel="modulepreload" crossorigin href="/assets/OrbitControls-Ccfjx7wg.js">
+  <link rel="modulepreload" crossorigin href="/assets/labui-U_yh5XTp.js">
+  <link rel="modulepreload" crossorigin href="/assets/OrbitControls-BJhtX41p.js">
   <link rel="modulepreload" crossorigin href="/assets/index-CKqX49xf.js">
   <link rel="modulepreload" crossorigin href="/assets/index-BLSzdm_9.js">
   <link rel="modulepreload" crossorigin href="/assets/cm-debug-Dn0BTBCF.js">
-  <link rel="modulepreload" crossorigin href="/assets/i18n-D139ajg0.js">
-  <link rel="modulepreload" crossorigin href="/assets/cm-complete-Dn-RUn86.js">
-  <link rel="modulepreload" crossorigin href="/assets/py-editor-BspdM2xC.js">
+  <link rel="modulepreload" crossorigin href="/assets/i18n-JTer1C2S.js">
+  <link rel="modulepreload" crossorigin href="/assets/cm-complete-IysfAfti.js">
+  <link rel="modulepreload" crossorigin href="/assets/py-editor-Dn3_COww.js">
   <link rel="modulepreload" crossorigin href="/assets/apk-make-Dx8IJ4Hy.js">
   <link rel="modulepreload" crossorigin href="/assets/ask-box-BuLgZdWh.js">
-  <link rel="stylesheet" crossorigin href="/assets/sim-BvbPy05L.css">
-  <link rel="stylesheet" crossorigin href="/assets/lab-IuX4RUQn.css">
+  <link rel="stylesheet" crossorigin href="/assets/sim-EPYtQham.css">
+  <link rel="stylesheet" crossorigin href="/assets/lab-COaCuwqp.css">
 </head>
 <body class="simBody">
 <header class="top">
@@ -69,6 +69,7 @@
         <button role="tab" data-v="rviz">🧭 RViz</button>
         <button role="tab" data-v="graph">🕸 rqt_graph</button>
         <button role="tab" data-v="plot">📈 rqt_plot</button>
+        <button role="tab" data-v="cam">📷 الكاميرا</button>
         <span class="grow"></span>
         <span class="vopt" id="optWorld"><button class="sb" id="dimBtn" title="2D / 3D">3D</button><button class="sb" id="editBtn" title="عدّل العالم">✏️ عدّل</button></span>
       </div>
@@ -78,6 +79,7 @@
         <canvas id="cvRviz" class="vc" hidden></canvas>
         <div id="graphBox" class="vc graph" hidden></div>
         <div id="plotBox" class="vc plot" hidden><form id="plotForm" dir="ltr"><input id="plotIn" placeholder="/odom/twist/twist/linear/x" list="plotList"><datalist id="plotList"></datalist><button class="sb">＋</button></form><canvas id="cvPlot"></canvas></div>
+        <div id="camBox" class="vc cam" hidden><div class="camBar" dir="ltr"><select id="camTopic" aria-label="Image topic"></select><span id="camInfo"></span></div><canvas id="cvCam"></canvas></div>
         <div class="hud" id="hud" dir="ltr"></div>
         <div class="rvizOpts" id="rvizOpts" hidden dir="ltr"></div>
         <div class="edTools" id="edTools" hidden></div>

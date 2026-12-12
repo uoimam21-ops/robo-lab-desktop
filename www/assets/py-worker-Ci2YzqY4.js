@@ -912,24 +912,29 @@ def _stamp(t): ns = int((_rr_epoch() + t) * 1e9); return RR_msgs.TimeMsg(sec=ns 
 class Geo:
     def __init__(self, W):
         segs = [tuple(s) for s in W.get("walls", [])]
+        self.nwall = len(segs)
         for b in W.get("boxes", []): segs += [tuple(s) for s in _rect(*b)]
         self.circles = [tuple(c[:3]) for c in W.get("cylinders", [])]
         S = np.array(segs, dtype=float) if segs else np.zeros((0, 4)); self.S = S
         self.lines = [np.array(l, dtype=float) for l in W.get("lines", [])]
-    def ray(self, ox, oy, ang, rmax, balls=()):
-        """distances from (ox, oy) along every angle in \`ang\` (numpy), to the nearest wall, box, cylinder or ball"""
-        dx, dy = np.cos(ang), np.sin(ang); best = np.full(ang.shape, np.inf)
+    def ray(self, ox, oy, ang, rmax, balls=(), kinds=False):
+        """distances from (ox, oy) along every angle in \`ang\` (numpy), to the nearest wall, box, cylinder or ball
+        (kinds=True: also what was hit, 0 wall, 1 box, 2 cylinder or ball — the camera colours it)"""
+        dx, dy = np.cos(ang), np.sin(ang); best = np.full(ang.shape, np.inf); kind = np.zeros(ang.shape)
         if len(self.S):
             x1, y1, x2, y2 = self.S[:, 0][None], self.S[:, 1][None], self.S[:, 2][None], self.S[:, 3][None]
             ex, ey = x2 - x1, y2 - y1; den = dx[:, None] * ey - dy[:, None] * ex
             with np.errstate(divide="ignore", invalid="ignore"):
                 t = ((x1 - ox) * ey - (y1 - oy) * ex) / den; u = ((x1 - ox) * dy[:, None] - (y1 - oy) * dx[:, None]) / den
             t = np.where((np.abs(den) > 1e-12) & (t > 0) & (u >= 0) & (u <= 1), t, np.inf); best = np.minimum(best, t.min(axis=1))
+            if kinds: kind = np.where(t.argmin(axis=1) >= self.nwall, 1.0, 0.0)
         for cx, cy, r in list(self.circles) + [(b[0], b[1], b[2]) for b in balls]:
             fx, fy = ox - cx, oy - cy; bq = fx * dx + fy * dy; c = fx * fx + fy * fy - r * r; disc = bq * bq - c
             with np.errstate(invalid="ignore"): t = -bq - np.sqrt(disc)
-            best = np.minimum(best, np.where((disc >= 0) & (t > 0), t, np.inf))
-        return np.minimum(best, rmax * 2)
+            tt = np.where((disc >= 0) & (t > 0), t, np.inf)
+            if kinds: kind = np.where(tt < best, 2.0, kind)
+            best = np.minimum(best, tt)
+        return (np.minimum(best, rmax * 2), kind) if kinds else np.minimum(best, rmax * 2)
     def hits(self, x, y, r):
         """is a circle of radius r at (x, y) touching a wall/box/cylinder? returns the push-out vector or None"""
         push = np.zeros(2); hit = False
@@ -968,6 +973,9 @@ class Sim:
             self.p_imu = n.create_publisher(RR_msgs.Imu, "/imu", 10); self.p_range = n.create_publisher(RR_msgs.Range, "/range", 10)
             self.p_bump = n.create_publisher(RR_msgs.STD["Bool"], "/bumper", 10); self.p_line = n.create_publisher(RR_msgs.STD["UInt8MultiArray"], "/line_sensors", 10)
             self.p_js = n.create_publisher(RR_msgs.JointState, "/joint_states", 10); self.p_clock = n.create_publisher(RR_msgs.ClockMsg, "/clock", 10)
+            # Part 8 (Dec 2026): a front camera, /camera/image_raw (sensor_msgs/Image, rgb8, 160×120, 10 Hz, 62° wide), drawn by casting
+            # one ray per column like an old 3D game: walls, boxes, cylinders and balls in their colours, far things smaller
+            self.p_cam = n.create_publisher(RR_msgs.Image, "/camera/image_raw", 2)
             self.p_desc = n.create_publisher(RR_msgs.STD["String"], "/robot_description", QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
             n.create_subscription(RR_msgs.Twist, "/cmd_vel", self.on_cmd, 10)
             # Part 16 (Dec 2026), like Gazebo: /reset_simulation (std_srvs/Empty) puts the robot back at the start, and
@@ -975,7 +983,7 @@ class Sim:
             n.create_service(RR_msgs.EmptySrv, "/reset_simulation", self.on_reset)
             n.create_subscription(RR_msgs.PoseStamped, "/sim/set_pose", self.on_set_pose, 10)
             n.create_timer(self.dt, self.physics); n.create_timer(1 / self.R["odom_rate"], self.pub_odom); n.create_timer(1 / L["rate"], self.pub_scan)
-            n.create_timer(1 / I["rate"], self.pub_imu); n.create_timer(1 / S["rate"], self.pub_range); n.create_timer(0.02, self.pub_misc); n.create_timer(0.01, self.pub_clock)
+            n.create_timer(1 / I["rate"], self.pub_imu); n.create_timer(1 / S["rate"], self.pub_range); n.create_timer(0.02, self.pub_misc); n.create_timer(0.01, self.pub_clock); n.create_timer(0.1, self.pub_camera)
             for k, v in dict(wheel_separation=self.R["wheel_separation"], wheel_radius=self.R["wheel_radius"], max_linear_velocity=self.R["max_v"], max_angular_velocity=self.R["max_w"], cmd_vel_timeout=0.5).items(): n.declare_parameter(k, v)
         self.p_desc.publish(RR_msgs.STD["String"](data=self.urdf))
         st = [_tf(p, c, 0.0, *xyz, rpy[2]) for name, typ, p, c, xyz, rpy in parse_urdf(self.urdf) if typ == "fixed"]
@@ -1074,6 +1082,33 @@ class Sim:
         self.p_bump.publish(RR_msgs.STD["Bool"](data=self.bump)); L = self.R["line"]; c, s = math.cos(self.th), math.sin(self.th)
         pts = [(self.x + L["x"] * c - k * L["spacing"] * s, self.y + L["x"] * s + k * L["spacing"] * c) for k in (1, 0, -1)]   # left, middle, right
         self.p_line.publish(RR_msgs.STD["UInt8MultiArray"](data=[1 if self.geo.on_line(px, py) else 0 for px, py in pts]))
+    def render(self, W=160, H=120, fov=1.08, hc=0.10):
+        """the camera picture as a numpy array (H, W, 3): one ray per column; things stand on the floor, nearer = taller"""
+        img = np.empty((H, W, 3), np.uint8); img[: H // 2] = (205, 222, 240); img[H // 2:] = (150, 150, 140)        # sky-ish wall far away / floor
+        rows = np.arange(H)[:, None]; img[H // 2:] = np.clip(150 - (rows[H // 2:] - H // 2) * 0.6, 90, 160).astype(np.uint8)[..., None].repeat(3, 2)
+        f = (W / 2) / math.tan(fov / 2); cx = self.x + 0.09 * math.cos(self.th); cy_ = self.y + 0.09 * math.sin(self.th)
+        cols = np.arange(W); ang = self.th + np.arctan((W / 2 - cols - 0.5) / f)
+        d, kind = self.geo.ray(cx, cy_, ang, 20.0, (), kinds=True)
+        perp = d * np.cos(ang - self.th)                                   # no fish-eye
+        HT = {0: 0.5, 1: 0.3, 2: 0.4}; COL = {0: (226, 226, 230), 1: (176, 120, 70), 2: (70, 120, 200)}
+        def column(c, dist, h, colr):
+            top = int(H / 2 - f * (h - hc) / dist); bot = int(H / 2 + f * hc / dist)
+            shade = max(0.45, 1 - dist / 9); img[max(0, top):max(0, min(H, bot)), c] = [int(v * shade) for v in colr]
+        for c in range(W):
+            if np.isfinite(perp[c]) and perp[c] < 19: column(c, perp[c], HT[int(kind[c])], COL[int(kind[c])])
+        for bx, by, br, *rest in self.balls:                               # balls: a disc on the floor, in front of what's behind
+            dx, dy = bx - cx, by - cy_; ahead = dx * math.cos(self.th) + dy * math.sin(self.th)
+            if ahead < 0.05: continue
+            side = -dx * math.sin(self.th) + dy * math.cos(self.th)
+            u = W / 2 - f * side / ahead; v = H / 2 + f * (hc - br) / ahead; rad = f * br / ahead
+            if u + rad < 0 or u - rad >= W: continue
+            yy, xx = np.ogrid[:H, :W]; m = (xx + 0.5 - u) ** 2 + (yy + 0.5 - v) ** 2 <= rad * rad
+            m &= (np.where(np.isfinite(perp), perp, 99)[None, :] > ahead)     # hidden behind a nearer wall
+            hexc = (rest[0] if rest else "#FF8A1F").lstrip("#"); img[m] = [int(hexc[i:i + 2], 16) for i in (0, 2, 4)]
+        return img
+    def pub_camera(self):
+        img = self.render(); m = RR_msgs.Image(height=img.shape[0], width=img.shape[1], encoding="rgb8", is_bigendian=0, step=img.shape[1] * 3, data=img.tobytes())
+        m.header.frame_id = "camera_link"; m.header.stamp = _stamp(RR.now()); self.p_cam.publish(m)
     def pub_clock(self): self.p_clock.publish(RR_msgs.ClockMsg(clock=_stamp(RR.now())))
     def state(self):
         return dict(t=round(RR.now(), 3), truth=[round(self.x, 4), round(self.y, 4), round(self.th, 4)], odom=[round(self.ox, 4), round(self.oy, 4), round(self.oth, 4)],
@@ -1112,6 +1147,7 @@ _real_time = lambda: _rr._g['_REAL']['time'](); _real_sleep = lambda s: _rr._g['
 class _Watch:
     def __init__(self, sim):
         self.sim = sim; self.hz = {}; self.plots = {}; self.markers = {}; self.paths = {}; self.maps = {}
+        self.img_topic = None; self.img = None; self.img_sub = None; self.img_sent = 0.0      # rqt_image_view (Part 8, Dec 2026)
         with RR.process("_rviz"):
             self.n = RR_msgs.Node("rviz2")
         self.subs = {}
@@ -1151,6 +1187,13 @@ class _Watch:
             except Exception: pass
             del buf[:-400]
         self.n.create_subscription(p.mtype, topic, cb, 10)
+    def image(self, topic):           # the page's 📷 tab: one Image topic at a time («» = off)
+        if topic == self.img_topic: return
+        if self.img_sub is not None:
+            try: self.n.destroy_subscription(self.img_sub)
+            except Exception: pass
+        self.img_sub = None; self.img = None; self.img_topic = topic or None
+        if topic: self.img_sub = self.n.create_subscription(RR_msgs.Image, topic, lambda m: setattr(self, "img", m), 2)
     def extras(self):
         K = _rr._K_ref()
         for p in K.pubs:
@@ -1167,7 +1210,12 @@ class _Watch:
                 maps.append(dict(topic=t, frame=m.header.frame_id, res=m.info.resolution, w=m.info.width, h=m.info.height, ox=m.info.origin.position.x, oy=m.info.origin.position.y, data=list(m.data)))
                 m._sent = True
         plots = {k: v[-200:] for k, v in self.plots.items() if v}
-        return dict(markers=mk, paths=paths, maps=maps, plots=plots)
+        out = dict(markers=mk, paths=paths, maps=maps, plots=plots, images=sorted({p.topic for p in K.pubs if p.alive and p.mtype.__name__ == "Image"}))
+        m = self.img; now = _real_time()
+        if m is not None and now - self.img_sent > 0.2 and m.encoding in ("rgb8", "bgr8", "mono8"):    # 5 pictures a second is plenty for the eye
+            import base64; self.img_sent = now
+            out["image"] = dict(topic=self.img_topic, w=m.width, h=m.height, enc=m.encoding, data=base64.b64encode(bytes(m.data)).decode())
+        return out
 
 # ------------------------------------------------------------------ \`ros2\` on the page's terminal
 class CLI:
@@ -1400,6 +1448,7 @@ def _command(c, page, sim, cli, watch):
     elif op == "stop": page.stop = True
     elif op == "cli": cli.run(c.get("line", ""))
     elif op == "plot": watch.plot(c.get("spec", ""))
+    elif op == "image": watch.image(c.get("topic", ""))
     elif op == "teleport": sim.x, sim.y, sim.th = float(c["x"]), float(c["y"]), float(c.get("th", sim.th))
     elif op == "goal":                                   # RViz's «2D Goal Pose» tool: a PoseStamped on /goal_pose, like rviz2 (Dec 2026)
         if not hasattr(sim, "_goalp"):
@@ -1921,8 +1970,8 @@ locals_ = _Mod("locals")
 for _n, _v in list(globals().items()):
     if _n.isupper() and isinstance(_v, int): setattr(locals_, _n, _v)
 locals_.Rect, locals_.Color = Rect, Color
-`;let a=null,i=null,T=null,h=null,g=null,_=null;const l=(s,e={})=>self.postMessage({type:s,...e});let d=[];const y=()=>{d.length&&(l("turtle",{steps:d}),d=[])};self._tstep=(s,e,n,t,o,c,r,p)=>{d.push([s,e,n,t,o,c,r,p]),d.length>=100&&y()},self._tcmd=(s,e,n)=>{d.push({cmd:s,a:e,b:n})};const w=new TextDecoder;self._rimg=s=>l("img",{png:s});let u=null;self._simframe=s=>l("simframe",{s}),self._simterm=s=>l("simterm",{s}),self._simwait=s=>{u&&Atomics.wait(new Int32Array(u,0,1),0,0,s)},self._simpoll=()=>{if(!u)return null;const s=new Int32Array(u,0,2);if(Atomics.load(s,0)!==1)return null;const e=w.decode(new Uint8Array(u,8,Atomics.load(s,1)).slice());return Atomics.store(s,0,0),e};const L=/^[ \t]*(?:import|from)[ \t]+pygame\b/m;let m=0,x=null;self._gopen=(s,e,n)=>{y(),l("gopen",{w:s,h:e,cap:n})},self._gcap=s=>l("gcap",{cap:s}),self._gcursor=s=>l("gcursor",{v:s}),self._gframe=s=>l("gframe",{ops:s}),self._gsleep=s=>{s=Math.max(0,Math.min(1e4,+s||0)),_&&Atomics.wait(new Int32Array(_,16,1),0,0,s)},self._gpump=()=>{if(!_)return"";const s=new Int32Array(_),e=Atomics.load(s,0);if(e===m)return"";e-m>256&&(m=e-256);const n=[];for(;m<e;m++){const t=16+m%256*4;n.push([s[t],s[t+1],s[t+2],s[t+3]])}return JSON.stringify(n)};let v={};self._gasset=s=>{const e=t=>String(t).toLowerCase().replace(/\s+/g,"_"),n=Object.prototype.hasOwnProperty.call(v,s)?s:Object.keys(v).find(t=>e(t)===e(s));return n?JSON.stringify(Object.assign({n},v[n])):""},self._gsound=(s,e)=>{let n={};try{n=JSON.parse(e)}catch{}l("gsound",{cmd:s,a:n})},self._gmouse=()=>{if(!_)return"[0,0,0]";const s=new Int32Array(_);return"["+s[1]+","+s[2]+","+s[3]+"]"},self._gmeasure=(s,e)=>{try{return x||(x=new OffscreenCanvas(4,4).getContext("2d")),x.font=e,Math.ceil(x.measureText(s).width)}catch{return s.length*10}};const R=/^[ \t]*(?:import|from)[ \t]+(?:robo_sim|rclpy|tf2_ros|tf2_geometry_msgs|rosbag2_py|robo_ros|turtlesim|std_msgs|geometry_msgs|sensor_msgs|example_interfaces|std_srvs|builtin_interfaces)\b/m,S="scipy-1.12.0-cp312-cp312-pyodide_2024_0_wasm32.whl",N=["/vendor/pyodide/","https://fastly.jsdelivr.net/pyodide/v0.26.4/full/"];let E="",k=null;const b={messageCallback:()=>{},errorCallback:()=>{}};async function z(s){if(!(!/^[ \t]*(?:import|from)[ \t]+(?:scipy|sklearn)\b/m.test(s)||a.loadedPackages.scipy)){if(k===null)try{const e=await fetch(E+S,{method:"HEAD"});k=e.ok&&!/html/i.test(e.headers.get("content-type")||"")}catch{k=!1}if(!k){l("out",{s:`⏳ بنحمّل مكتبة scipy أول مرة (حوالي 47 ميجا)…
-`,sys:1}),await a.loadPackage(["numpy","openblas"],b);for(const e of N){try{await a.loadPackage(e+S,b)}catch{}if(a.loadedPackages.scipy)return}}}}function O(s){const e=Math.random().toString(36).slice(2)+Date.now().toString(36);for(l("input",{prompt:s,id:e});;){const n=new XMLHttpRequest;try{n.open("GET","/__robo_input__?id="+e,!1),n.send(null)}catch{throw new Error("NO_INPUT")}if(n.status!==200)throw new Error("NO_INPUT");if(n.responseText!=="\0AGAIN")return n.responseText==="\0STOP"?null:n.responseText}}self._rinput=s=>{if(y(),!i)return O(String(s));const e=new Int32Array(i,4,1),n=new Int32Array(i,8,1);if(Atomics.store(e,0,0),l("input",{prompt:String(s)}),Atomics.wait(e,0,0),Atomics.load(e,0)===2)return Atomics.store(e,0,0),null;const t=w.decode(new Uint8Array(T,0,Atomics.load(n,0)).slice());return Atomics.store(e,0,0),t};let f=null,K=new Set;const I=s=>{g&&Atomics.wait(new Int32Array(g,4,1),0,0,s)};self._rwant=s=>f==="step"||f==="slow"||f==="bp"&&K.has(s),self._rpause=(s,e)=>{y();const n=f!=="slow"&&!!g;if(l("pause",{line:s,vars:e,wait:n}),!n){I(f==="slow"?380:0);return}const t=new Int32Array(g,0,1);for(Atomics.store(t,0,0);;){Atomics.wait(t,0,0,250);const o=Atomics.load(t,0);if(o===1){f="step";break}if(o===2){f="bp";break}if(o===3||i&&new Uint8Array(i,0,1)[0])break}l("resume",{})};const C=String.raw`
+`;let a=null,i=null,T=null,h=null,g=null,_=null;const o=(s,e={})=>self.postMessage({type:s,...e});let d=[];const y=()=>{d.length&&(o("turtle",{steps:d}),d=[])};self._tstep=(s,e,n,t,l,c,r,p)=>{d.push([s,e,n,t,l,c,r,p]),d.length>=100&&y()},self._tcmd=(s,e,n)=>{d.push({cmd:s,a:e,b:n})};const w=new TextDecoder;self._rimg=s=>o("img",{png:s});let u=null;self._simframe=s=>o("simframe",{s}),self._simterm=s=>o("simterm",{s}),self._simwait=s=>{u&&Atomics.wait(new Int32Array(u,0,1),0,0,s)},self._simpoll=()=>{if(!u)return null;const s=new Int32Array(u,0,2);if(Atomics.load(s,0)!==1)return null;const e=w.decode(new Uint8Array(u,8,Atomics.load(s,1)).slice());return Atomics.store(s,0,0),e};const L=/^[ \t]*(?:import|from)[ \t]+pygame\b/m;let m=0,x=null;self._gopen=(s,e,n)=>{y(),o("gopen",{w:s,h:e,cap:n})},self._gcap=s=>o("gcap",{cap:s}),self._gcursor=s=>o("gcursor",{v:s}),self._gframe=s=>o("gframe",{ops:s}),self._gsleep=s=>{s=Math.max(0,Math.min(1e4,+s||0)),_&&Atomics.wait(new Int32Array(_,16,1),0,0,s)},self._gpump=()=>{if(!_)return"";const s=new Int32Array(_),e=Atomics.load(s,0);if(e===m)return"";e-m>256&&(m=e-256);const n=[];for(;m<e;m++){const t=16+m%256*4;n.push([s[t],s[t+1],s[t+2],s[t+3]])}return JSON.stringify(n)};let v={};self._gasset=s=>{const e=t=>String(t).toLowerCase().replace(/\s+/g,"_"),n=Object.prototype.hasOwnProperty.call(v,s)?s:Object.keys(v).find(t=>e(t)===e(s));return n?JSON.stringify(Object.assign({n},v[n])):""},self._gsound=(s,e)=>{let n={};try{n=JSON.parse(e)}catch{}o("gsound",{cmd:s,a:n})},self._gmouse=()=>{if(!_)return"[0,0,0]";const s=new Int32Array(_);return"["+s[1]+","+s[2]+","+s[3]+"]"},self._gmeasure=(s,e)=>{try{return x||(x=new OffscreenCanvas(4,4).getContext("2d")),x.font=e,Math.ceil(x.measureText(s).width)}catch{return s.length*10}};const R=/^[ \t]*(?:import|from)[ \t]+(?:robo_sim|rclpy|tf2_ros|tf2_geometry_msgs|rosbag2_py|robo_ros|turtlesim|std_msgs|geometry_msgs|sensor_msgs|example_interfaces|std_srvs|builtin_interfaces)\b/m,N="scipy-1.12.0-cp312-cp312-pyodide_2024_0_wasm32.whl",S=["/vendor/pyodide/","https://fastly.jsdelivr.net/pyodide/v0.26.4/full/"];let E="",k=null;const b={messageCallback:()=>{},errorCallback:()=>{}};async function z(s){if(!(!/^[ \t]*(?:import|from)[ \t]+(?:scipy|sklearn)\b/m.test(s)||a.loadedPackages.scipy)){if(k===null)try{const e=await fetch(E+N,{method:"HEAD"});k=e.ok&&!/html/i.test(e.headers.get("content-type")||"")}catch{k=!1}if(!k){o("out",{s:`⏳ بنحمّل مكتبة scipy أول مرة (حوالي 47 ميجا)…
+`,sys:1}),await a.loadPackage(["numpy","openblas"],b);for(const e of S){try{await a.loadPackage(e+N,b)}catch{}if(a.loadedPackages.scipy)return}}}}function I(s){const e=Math.random().toString(36).slice(2)+Date.now().toString(36);for(o("input",{prompt:s,id:e});;){const n=new XMLHttpRequest;try{n.open("GET","/__robo_input__?id="+e,!1),n.send(null)}catch{throw new Error("NO_INPUT")}if(n.status!==200)throw new Error("NO_INPUT");if(n.responseText!=="\0AGAIN")return n.responseText==="\0STOP"?null:n.responseText}}self._rinput=s=>{if(y(),!i)return I(String(s));const e=new Int32Array(i,4,1),n=new Int32Array(i,8,1);if(Atomics.store(e,0,0),o("input",{prompt:String(s)}),Atomics.wait(e,0,0),Atomics.load(e,0)===2)return Atomics.store(e,0,0),null;const t=w.decode(new Uint8Array(T,0,Atomics.load(n,0)).slice());return Atomics.store(e,0,0),t};let f=null,K=new Set;const O=s=>{g&&Atomics.wait(new Int32Array(g,4,1),0,0,s)};self._rwant=s=>f==="step"||f==="slow"||f==="bp"&&K.has(s),self._rpause=(s,e)=>{y();const n=f!=="slow"&&!!g;if(o("pause",{line:s,vars:e,wait:n}),!n){O(f==="slow"?380:0);return}const t=new Int32Array(g,0,1);for(Atomics.store(t,0,0);;){Atomics.wait(t,0,0,250);const l=Atomics.load(t,0);if(l===1){f="step";break}if(l===2){f="bp";break}if(l===3||i&&new Uint8Array(i,0,1)[0])break}o("resume",{})};const C=String.raw`
 import sys, math, types, builtins, js, os
 os.environ["MPLBACKEND"] = "AGG"       # draw into memory; _robo_show() sends the pictures to the page
 def _robo_show(*a, **k):
@@ -2070,7 +2119,7 @@ def _robo_trace(frame, event, arg):
     if event == "line" and js._rwant(frame.f_lineno):
         js._rpause(frame.f_lineno, _robo_vars(frame))
     return _robo_trace
-`;self.onmessage=async s=>{const e=s.data;if(e.type==="init"){try{i=e.ctl||null,T=e.inp||null,u=e.sim||null,g=e.dbg||null,_=e.gam||null;const n=self.location.origin+"/vendor/pyodide/",o=[e.url&&e.url.startsWith(self.location.origin)?e.url:"",n,e.url,...N].filter((r,p,F)=>r&&F.indexOf(r)===p);let c=null;for(const r of o)try{const{loadPyodide:p}=await import(r+"pyodide.mjs");a=await p({indexURL:r}),E=r;break}catch(p){c=p,a=null}if(!a)throw c||new Error("pyodide");i&&a.setInterruptBuffer(new Uint8Array(i,0,1)),a.setStdout({write:r=>(l("out",{s:w.decode(r)}),r.length)}),a.setStderr({write:r=>(l("out",{s:w.decode(r),err:1}),r.length)}),a.runPython(C),l("ready",{sab:!!i})}catch(n){l("fail",{msg:String(n&&n.message||n)})}return}if(e.type==="run"){i&&(new Uint8Array(i,0,1)[0]=0),d=[],h=a.globals.get("dict")(),h.set("__name__","__main__");let n=null;try{try{await z(e.code)}catch{}const t=L.test(e.code);let o=t?e.code.replace(/^[ \t]*(?:import|from)[ \t]+pygame\b.*$/gm,""):e.code;R.test(o)&&(o=o.replace(/^[ \t]*(?:import|from)[ \t]+(?:robo_sim|rclpy|tf2_ros|tf2_geometry_msgs|rosbag2_py|robo_ros|turtlesim|std_msgs|geometry_msgs|sensor_msgs|example_interfaces|std_srvs|builtin_interfaces)\b.*$/gm,""));try{await a.loadPackagesFromImports(o,b)}catch{}if(t&&(a.globals.set("_ROBO_PYGAME_SRC",A),a.runPython(`import sys, types
+`;self.onmessage=async s=>{const e=s.data;if(e.type==="init"){try{i=e.ctl||null,T=e.inp||null,u=e.sim||null,g=e.dbg||null,_=e.gam||null;const n=self.location.origin+"/vendor/pyodide/",l=[e.url&&e.url.startsWith(self.location.origin)?e.url:"",n,e.url,...S].filter((r,p,F)=>r&&F.indexOf(r)===p);let c=null;for(const r of l)try{const{loadPyodide:p}=await import(r+"pyodide.mjs");a=await p({indexURL:r}),E=r;break}catch(p){c=p,a=null}if(!a)throw c||new Error("pyodide");i&&a.setInterruptBuffer(new Uint8Array(i,0,1)),a.setStdout({write:r=>(o("out",{s:w.decode(r)}),r.length)}),a.setStderr({write:r=>(o("out",{s:w.decode(r),err:1}),r.length)}),a.runPython(C),o("ready",{sab:!!i})}catch(n){o("fail",{msg:String(n&&n.message||n)})}return}if(e.type==="run"){i&&(new Uint8Array(i,0,1)[0]=0),d=[],h=a.globals.get("dict")(),h.set("__name__","__main__");let n=null;try{try{await z(e.code)}catch{}const t=L.test(e.code);let l=t?e.code.replace(/^[ \t]*(?:import|from)[ \t]+pygame\b.*$/gm,""):e.code;R.test(l)&&(l=l.replace(/^[ \t]*(?:import|from)[ \t]+(?:robo_sim|rclpy|tf2_ros|tf2_geometry_msgs|rosbag2_py|robo_ros|turtlesim|std_msgs|geometry_msgs|sensor_msgs|example_interfaces|std_srvs|builtin_interfaces)\b.*$/gm,""));try{await a.loadPackagesFromImports(l,b)}catch{}if(t&&(a.globals.set("_ROBO_PYGAME_SRC",A),a.runPython(`import sys, types
 _m = types.ModuleType('pygame'); sys.modules['pygame'] = _m
 exec(compile(_ROBO_PYGAME_SRC, 'pygame.py', 'exec'), _m.__dict__)
 for _n in ('display','draw','event','key','mouse','time','font','transform','mixer','image','version'): sys.modules['pygame.' + _n] = getattr(_m, _n)
@@ -2080,4 +2129,4 @@ _p.show = _robo_show`),self._mplReady=!0}catch{}const c=R.test(e.code);if(c&&(se
 _m = types.ModuleType('robo_sim'); sys.modules['robo_sim'] = _m
 exec(compile(_ROBO_SIM_SRC, 'robo_sim.py', 'exec'), _m.__dict__)`)}f=e.dbg&&e.dbg.mode||null,K=new Set(e.dbg&&e.dbg.bps||[]),f&&a.runPython(`import sys
 sys.settrace(_robo_trace)`);try{a.runPython(e.code,{globals:h,filename:"<exec>"})}finally{if(f){try{a.runPython(`import sys
-sys.settrace(None)`)}catch{}f=null}if(c)try{a.runPython("_robo_ros_end()")}catch{}}}catch(t){n={msg:String(t&&t.message||t),type:t&&t.type||""}}try{self._mplReady&&a.runPython("_robo_show()")}catch{}try{h.destroy()}catch{}y(),l("done",{error:n})}}})();
+sys.settrace(None)`)}catch{}f=null}if(c)try{a.runPython("_robo_ros_end()")}catch{}}}catch(t){n={msg:String(t&&t.message||t),type:t&&t.type||""}}try{self._mplReady&&a.runPython("_robo_show()")}catch{}try{h.destroy()}catch{}y(),o("done",{error:n})}}})();
