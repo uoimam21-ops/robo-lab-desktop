@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <script src="/site-bar.js" defer></script>
   <script src="/spot.js" defer></script>
-  <script type="module" crossorigin src="/assets/montage-Bpsuxl_D.js"></script>
+  <script type="module" crossorigin src="/assets/montage-Ce30YvKw.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-D7HrI6pR.js">
   <link rel="modulepreload" crossorigin href="/assets/labui-U_yh5XTp.js">
@@ -28,10 +28,11 @@
   <link rel="modulepreload" crossorigin href="/assets/space-pan-ByDRSoIn.js">
   <link rel="modulepreload" crossorigin href="/assets/gest-C55zHO3v.js">
   <link rel="modulepreload" crossorigin href="/assets/fonts-BTYzBcCs.js">
+  <link rel="modulepreload" crossorigin href="/assets/mask-edit-FUuT0mFG.js">
   <link rel="modulepreload" crossorigin href="/assets/spot-steps-C9iX8YrD.js">
-  <link rel="modulepreload" crossorigin href="/assets/projio-BCCn1OfU.js">
+  <link rel="modulepreload" crossorigin href="/assets/projio-BAnMpTYG.js">
   <link rel="modulepreload" crossorigin href="/assets/kbfix-DXdTXjVo.js">
-  <link rel="stylesheet" crossorigin href="/assets/montage-Ck4XdmNF.css">
+  <link rel="stylesheet" crossorigin href="/assets/montage-Bio2lLbL.css">
   <link rel="stylesheet" crossorigin href="/assets/lab-COaCuwqp.css">
 </head>
 <body class="mtg">
@@ -73,6 +74,7 @@
           <button type="button" class="addBox" id="bdlBtn"><i>🏞</i><span>خلفيات روبو</span></button>
         </div>
         <p class="hint">دوس على أي صورة أو فيديو يتحط عند الخط الأحمر، أو اسحبه لتحت على الطبقة اللي عايزها.</p>
+        <button type="button" class="btn ghost small newFolder" id="newFolder">📁 فولدر جديد</button>
         <button type="button" class="btn small joinLib" id="joinLib" hidden>🔗 حط كل اللي في المكتبة ورا بعض</button>
         <div class="lib" id="lib"></div>
         <p class="hint lock">🔒 الصور والفيديوهات بتفضل على جهازك، مش بتترفع على النت.</p>
@@ -134,6 +136,8 @@
       <span class="sep"></span>
       <button class="tb" id="upBtn" title="طلّعه طبقة لفوق"><i>⬆</i><span>لفوق</span></button>
       <button class="tb" id="downBtn" title="نزّله طبقة لتحت"><i>⬇</i><span>لتحت</span></button>
+      <button class="tb" id="cutUpBtn" title="اقسم عند الخط الأحمر وطلّع الجزء اللي بعده طبقة لفوق (Shift+↑)"><i>✂⬆</i><span>اقسم ولفوق</span></button>
+      <button class="tb" id="cutDownBtn" title="اقسم عند الخط الأحمر ونزّل الجزء اللي بعده طبقة لتحت (Shift+↓)"><i>✂⬇</i><span>اقسم ولتحت</span></button>
       <span class="grow"></span>
       <button class="tb" id="keysBtn" title="الاختصارات (?)"><i>⌨️</i><span>الاختصارات</span></button>
       <button class="tb fold" id="tlFold" title="اقفل الشريط" aria-label="اقفل الشريط" aria-expanded="true"><i>▼</i><span>الشريط</span></button>
@@ -282,6 +286,9 @@
     <p class="sub">روبو بيسمع المقطع اللي اخترته ويكتب الكلام جملة جملة على طبقة جديدة فوق الفيديو، وتقدر تعدّل أي جملة. كله على جهازك، والصوت مش بيتبعت لحد.</p>
     <p class="sub firstNote" id="sttFirst">📥 أول مرة بس: بيحمّل «ودن» روبو (حوالي 250 ميجا) ومحتاج نت. بعد كده بيشتغل من غير نت.</p>
     <h3>الكلام بأنهي لغة؟</h3><div class="chips2" id="sttLang"></div>
+    <h3>شكل الكتابة (لكل الجمل)</h3><div class="chips2 sttSt" id="sttSt"></div>
+    <div class="sttRow"><label for="sttFont">الخط</label><select id="sttFont"></select><label for="sttCol">اللون</label><input type="color" id="sttCol"><label for="sttPos">مكانها</label><select id="sttPos"><option value="86">تحت</option><option value="50">في النص</option><option value="14">فوق</option></select></div>
+    <p class="tip">وبعدين لو غيّرت شكل جملة واحدة من اللوحة، كل الجمل بتتغيّر معاها (تقدر تقفل ده من «🔗 كل الجمل مع بعض»).</p>
     <div class="bar2"><i id="sttBar"></i></div>
     <p class="sub" id="sttMsg"></p>
     <div class="row"><button class="btn run" id="sttGo">💬 اكتب الكلام</button></div>

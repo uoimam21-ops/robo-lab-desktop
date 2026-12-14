@@ -726,6 +726,15 @@ body[data-tk=b] .tkcard small{color:#b9c6ea;font-size:14px;font-weight:700}
 .dlneed{color:#C2410C;font-weight:800;font-size:13px}.dlhas{color:#12A150;font-weight:700;font-size:13px}
 .dlhw{display:inline-flex;gap:4px;align-items:center;white-space:nowrap;font-weight:700;font-size:13.5px;border:1.5px solid var(--line);border-radius:10px;padding:4px 8px;cursor:pointer}.dlhw.on{background:#FFF3C4;border-color:#FFC93C;color:#8A5A00}
 @media (max-width:640px){.dlf{display:none}}
+/* the days as pictures (13 Dec 2026): a picture of each challenge, its task written under it */
+.dlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:4px 0 6px}
+.dlcard{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.dlpic{position:relative;aspect-ratio:4/3;border-bottom:4px solid var(--wc);background:color-mix(in srgb,var(--wc) 20%,var(--panel));cursor:pointer;overflow:hidden}
+.dlpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--panel)}.dlpic.noimg img{display:none}
+.dlico{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;font-weight:900;color:var(--wc)}
+.dlpart,.dlkind{position:absolute;top:6px;background:#fff;color:#1d2b4f;border-radius:99px;padding:1px 7px;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.2)}.dlpart{inset-inline-start:6px}.dlkind{inset-inline-end:6px}
+.dltx{padding:8px 10px;display:flex;flex-direction:column;gap:3px;flex:1}.dltx>b{font-size:15.5px}.dltx small{color:var(--muted)}
+.dltask{margin:4px 0;font-size:14px;line-height:1.6}.dlrow{margin-top:auto;padding-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 /* academy homework from the trainer (088) */
 .msi.hw{border-color:var(--accent);border-style:dashed}.mshw{margin:6px 0 10px;padding:8px 12px;border-radius:12px;border:2px dashed var(--accent);font-weight:700}
 .msph{max-width:100%;max-height:260px;border-radius:14px;display:block;margin:6px auto}.msfb{border-radius:14px;padding:10px 12px;font-weight:700}.msfb.ok{background:color-mix(in srgb,var(--mint) 18%,var(--panel))}.msfb.redo{background:color-mix(in srgb,var(--berry) 14%,var(--panel))}.msfb.sent{background:color-mix(in srgb,var(--sun) 20%,var(--panel))}
@@ -1079,6 +1088,7 @@ html.i18n-en :where(p,span,b,strong,small,label,li,h1,h2,h3,h4,button,a,em,td,th
           <button role="menuitem" id="who" hidden></button>
           <button role="menuitem" id="acctBtn" hidden></button>
           <button role="menuitem" id="labBtn" hidden></button>
+          <button role="menuitem" id="bacBtn"></button>
           <button role="menuitem" id="pickBtn" hidden></button>
           <button role="menuitem" id="aboutBtn"></button>
           <button role="menuitem" id="langBtn"></button>
@@ -2569,24 +2579,44 @@ function kidStats(k){const P=(adm.pg[k.id]||{}).data||{};let done=0,all=0;const 
 const kidFull=k=>(k.name||"")+(k.father_name?" "+k.father_name:"");
 /* admin › «مشاريع الأيام» (Youssef, 12 Dec 2026): every day of a city with all its challenges, by part, with the challenge's
    name, its kind (👀 example, 🔧 fix, 🏆 project), the lesson it starts (🎥 to film: no video yet / 🎬 has one), a button to open
-   it, and «📝 واجب» to pick up to HW_MAX of the day as the homework (day_homework). It prints, and downloads as a CSV sheet. */
-let dlCity="",dlShow="all";
+   it, and «📝 واجب» to pick up to HW_MAX of the day as the homework (day_homework). It prints, and downloads as a CSV sheet.
+   As pictures (Youssef, 13 Dec 2026: «محتوى الايام يكون ظاهر للمحاضر كصور للتحدى ومحتواها مكتوب تحتها لكل الايام»): each challenge
+   is a card with its picture (public/assets/days/<world>-<n>.webp, made by scripts/day-shots.mjs; the world's sign while a challenge
+   has none) and its task written under it, the way the child reads it. «📋 جدول» keeps the table. */
+let dlCity="",dlShow="all",dlView=(()=>{try{return localStorage.getItem("dlView")||"pics"}catch(e){return "pics"}})();
+// the challenge's task as the child reads it: the mini game's line, or the stage's hint
+function dlTask(m,i){try{if(MINI[m])return String(tl((MINI[m][i]||{}).say)||"");const o=mode;try{mode=m;
+  if(isSk()){const lv=SKL()[i];return String((lv&&lv.free?t().freeTask:(skt().hints||[])[i])||"")}
+  return String(((t().hints||{})[m==="bar"?"bar":m==="arrows"?"arrows":"turn"]||[])[i]||"")}finally{mode=o}}catch(e){return ""}}
+const dlPic=(m,i)=>"/assets/days/"+m+"-"+i+".webp";
 function dlRows(k){const days=daysAt(k,dayVerNew(k)),P=[["robo","🤖",L2("روبوتكس","Robotics")],["games","🎮",L2("برمجة","Coding")],["third","🎨",L2("إبداع","Creative")]];
   return days.map((day,d)=>({d:d+1,rows:P.flatMap(([p,ic,pn])=>(day[p]||[]).map(([m,i])=>{const ls=lessonsOf(m).find(x=>x.idx[0]===i),kd=lvKind(m,i),v=ls&&(LESSON_OVR[m+"|"+ls.k]||{}).video;
-    return {p,ic,pn,m,i,id:m+":"+i,w:wName(m)[0],tt:(titlesOf(m)||[])[i]||t().level(num(i+1)),kind:kd==="ex"?"👀":kd==="fix"?"🔧":kd==="proj"?"🏆":"",film:ls?(v?"has":"need"):"",ls}}))}))}
+    return {p,ic,pn,m,i,id:m+":"+i,w:wName(m)[0],tt:(titlesOf(m)||[])[i]||t().level(num(i+1)),kind:kd==="ex"?"👀":kd==="fix"?"🔧":kd==="proj"?"🏆":"",film:ls?(v?"has":"need"):"",ls,task:dlTask(m,i)}}))}))}
 function dlBody(){if(!dlCity)dlCity=cityKey();const k=dlCity,D=dlRows(k),hw=dayHW[k]||{},nf=D.reduce((a,x)=>a+x.rows.filter(r=>r.film==="need").length,0);loadDayHW().then(()=>{if(adminTab==="days"&&view==="admin"&&JSON.stringify(dayHW[k]||{})!==JSON.stringify(hw))renderAdmin()});
   const keep=r=>dlShow==="all"||(dlShow==="film"?r.film:dlShow==="hw"?(hw[r.d]||[]).includes(r.id):r.p===dlShow);
   return '<p class="sub">'+esc(L2("كل أيام المدينة وتحدياتها. 🎥 = أول تحدٍّ في درس ليس له فيديو بعد (للتصوير). علِّم «📝 واجب» على حتى "+HW_MAX+" تحديات في اليوم: لما المدرب يختار هذا اليوم في السيشن، تكون هي واجب الأولاد. اليوم الذي لا تختار له شيئًا يأخذ تحديين تلقائيًا.","Every day of the city and its challenges. 🎥 = the first challenge of a lesson with no video yet (to film). Tick «📝 Homework» on up to "+HW_MAX+" challenges a day: when the trainer picks this day for a session, they are the children's homework. A day with nothing ticked gets two challenges automatically."))+'</p>'+
     '<div class="gctl"><label class="sub">'+esc(L2("المدينة","Town"))+' <select id="dlC">'+CITY_KEYS.map(c=>'<option value="'+c+'"'+(c===k?" selected":"")+'>'+CITY_ICON[c]+" "+esc(t().cityName[c])+'</option>').join("")+'</select></label>'+
     '<label class="sub">'+esc(L2("اعرض","Show"))+' <select id="dlS">'+[["all",L2("كل التحديات","All challenges")],["film",L2("🎥 الدروس (للتصوير)","🎥 Lessons (to film)")],["hw",L2("📝 الواجب فقط","📝 Homework only")],["robo",L2("🤖 الروبوتكس","🤖 Robotics")],["games",L2("🎮 البرمجة","🎮 Coding")],["third",L2("🎨 الإبداع","🎨 Creative")]].map(([v,n])=>'<option value="'+v+'"'+(v===dlShow?" selected":"")+'>'+esc(n)+'</option>').join("")+'</select></label>'+
+    '<label class="sub">'+esc(L2("العرض","View"))+' <select id="dlV">'+[["pics",L2("🖼 صور","🖼 Pictures")],["list",L2("📋 جدول","📋 Table")]].map(([v,n])=>'<option value="'+v+'"'+(v===dlView?" selected":"")+'>'+esc(n)+'</option>').join("")+'</select></label>'+
     '<button class="chip ghost" id="dlPrint">🖨 '+esc(L2("اطبع","Print"))+'</button><button class="chip ghost" id="dlCsv">⬇ '+esc(L2("ملف Excel (CSV)","Excel file (CSV)"))+'</button><span class="sub">'+esc(L2(num(D.length)+" يوم · "+num(nf)+" درس يحتاج فيديو",D.length+" days · "+nf+" lessons need a video"))+'</span><span class="amsg" id="dlMsg" role="status"></span></div>'+
     '<div class="dlist" id="dlList">'+D.map(x=>{const R=x.rows.filter(r=>keep(Object.assign({d:x.d},r)));if(!R.length)return"";const picks=hw[x.d]||[];
-      return '<section class="dlday"><h3>'+esc(L2("يوم ","Day ")+num(x.d))+(picks.length?' <span class="dlhwn">📝 '+num(picks.length)+' / '+num(HW_MAX)+'</span>':'')+'</h3><table><tbody>'+R.map(r=>{const on=picks.includes(r.id);
+      const film=r=>r.film==="need"?'<span class="dlneed" title="'+esc(L2("أول تحدٍّ في الدرس، وليس له فيديو بعد","The lesson\'s first challenge, no video yet"))+'">🎥 '+esc(L2("يحتاج فيديو","Needs a video"))+'</span>':r.film==="has"?'<span class="dlhas">🎬 '+esc(L2("له فيديو","Has a video"))+'</span>':"",
+        hwBox=(r,on)=>'<label class="dlhw'+(on?" on":"")+'"><input type="checkbox" data-dlhw="'+x.d+'|'+r.id+'"'+(on?" checked":"")+'> 📝 '+esc(L2("واجب","Homework"))+'</label>',
+        open=r=>'<button class="chip ghost" data-dlopen="'+r.m+'|'+r.i+'">'+esc(L2("افتح","Open"))+'</button>',
+        head='<section class="dlday"><h3>'+esc(L2("يوم ","Day ")+num(x.d))+(picks.length?' <span class="dlhwn">📝 '+num(picks.length)+' / '+num(HW_MAX)+'</span>':'')+'</h3>';
+      if(dlView==="pics")return head+'<div class="dlgrid">'+R.map(r=>{const on=picks.includes(r.id),W=WORLD_META[r.m]||{};
+        return '<article class="dlcard" style="--wc:'+wColor(r.m)+'"><div class="dlpic" data-dlopen="'+r.m+'|'+r.i+'" title="'+esc(L2("افتح التحدي","Open the challenge"))+'"><span class="dlico" aria-hidden="true">'+esc(W.icon||r.ic)+'</span>'+
+          '<img src="'+dlPic(r.m,r.i)+'" alt="'+esc(L2("صورة التحدي: ","Picture of the challenge: ")+r.tt)+'" loading="lazy" decoding="async" width="420" height="315"><span class="dlpart" title="'+esc(r.pn)+'">'+r.ic+'</span>'+(r.kind?'<span class="dlkind">'+r.kind+'</span>':'')+'</div>'+
+          '<div class="dltx"><b>'+esc(r.tt)+'</b><small>'+esc(r.pn+" · "+r.w+" · "+t().level(num(r.i+1)))+'</small>'+(r.task?'<p class="dltask">'+esc(r.task)+'</p>':'')+(r.ls?'<small>🎓 '+esc(lessonName(r.ls,lessonsOf(r.m).indexOf(r.ls)+1))+'</small>':'')+
+          '<div class="dlrow">'+film(r)+hwBox(r,on)+open(r)+'</div></div></article>'}).join("")+'</div></section>';
+      return head+'<table><tbody>'+R.map(r=>{const on=picks.includes(r.id);
         return '<tr style="--wc:'+wColor(r.m)+'"><td class="dlp" title="'+esc(r.pn)+'">'+r.ic+'</td><td><b>'+esc(r.tt)+'</b><br><small>'+esc(r.w+" · "+t().level(num(r.i+1)))+(r.kind?" · "+r.kind:"")+'</small></td>'+
-          '<td class="dlf">'+(r.film==="need"?'<span class="dlneed" title="'+esc(L2("أول تحدٍّ في الدرس، وليس له فيديو بعد","The lesson\'s first challenge, no video yet"))+'">🎥 '+esc(L2("يحتاج فيديو","Needs a video"))+'</span>':r.film==="has"?'<span class="dlhas">🎬 '+esc(L2("له فيديو","Has a video"))+'</span>':"")+'</td>'+
-          '<td><label class="dlhw'+(on?" on":"")+'"><input type="checkbox" data-dlhw="'+x.d+'|'+r.id+'"'+(on?" checked":"")+'> 📝 '+esc(L2("واجب","Homework"))+'</label></td><td><button class="chip ghost" data-dlopen="'+r.m+'|'+r.i+'">'+esc(L2("افتح","Open"))+'</button></td></tr>'}).join("")+'</tbody></table></section>'}).join("")+'</div>'}
+          '<td class="dlf">'+film(r)+'</td><td>'+hwBox(r,on)+'</td><td>'+open(r)+'</td></tr>'}).join("")+'</tbody></table></section>'}).join("")+'</div>'}
 function dlBind(el){const k=dlCity;
   if($("dlC"))$("dlC").onchange=()=>{dlCity=$("dlC").value;renderAdmin()};if($("dlS"))$("dlS").onchange=()=>{dlShow=$("dlS").value;renderAdmin()};
+  if($("dlV"))$("dlV").onchange=()=>{dlView=$("dlV").value;try{localStorage.setItem("dlView",dlView)}catch(e){}renderAdmin()};
+  // a challenge with no picture yet keeps the world's sign on its colour
+  el.querySelectorAll(".dlpic img").forEach(im=>{const no=()=>im.parentNode.classList.add("noimg");if(im.complete&&!im.naturalWidth)no();else im.addEventListener("error",no)});
   el.querySelectorAll("[data-dlopen]").forEach(b=>b.onclick=()=>{const [m,i]=b.dataset.dlopen.split("|");openLevel(m,+i,true)});
   el.querySelectorAll("[data-dlhw]").forEach(ch=>ch.onchange=async()=>{const [d,id]=ch.dataset.dlhw.split("|"),day=+d,cur=((dayHW[k]||{})[day]||[]).slice();
     const nx=ch.checked?cur.concat(cur.includes(id)?[]:[id]):cur.filter(x=>x!==id);
@@ -2594,11 +2624,11 @@ function dlBind(el){const k=dlCity;
     const q=nx.length?sb.from("day_homework").upsert({city:k,day,items:nx,updated_at:new Date().toISOString()}):sb.from("day_homework").delete().eq("city",k).eq("day",day);
     const {error}=await q;if(error){ch.checked=!ch.checked;$("dlMsg").textContent=t().acErr;return}
     (dayHW[k]=dayHW[k]||{})[day]=nx;if(!nx.length)delete dayHW[k][day];$("dlMsg").textContent=t().adSaved;renderAdmin()});
-  const rows=()=>dlRows(k).flatMap(x=>x.rows.map(r=>[x.d,r.pn,r.w,r.i+1,r.tt,r.kind,r.ls?lessonName(r.ls,lessonsOf(r.m).indexOf(r.ls)+1):"",r.film==="need"?L2("يحتاج فيديو","needs a video"):r.film==="has"?L2("له فيديو","has a video"):"",((dayHW[k]||{})[x.d]||[]).includes(r.id)?L2("واجب","homework"):""]));
-  if($("dlCsv"))$("dlCsv").onclick=()=>{const H=[L2("اليوم","Day"),L2("الجزء","Part"),L2("العالم","World"),L2("التحدي","Challenge"),L2("الاسم","Name"),L2("النوع","Kind"),L2("الدرس","Lesson"),L2("الفيديو","Video"),L2("الواجب","Homework")];
+  const rows=()=>dlRows(k).flatMap(x=>x.rows.map(r=>[x.d,r.pn,r.w,r.i+1,r.tt,r.kind,r.ls?lessonName(r.ls,lessonsOf(r.m).indexOf(r.ls)+1):"",r.film==="need"?L2("يحتاج فيديو","needs a video"):r.film==="has"?L2("له فيديو","has a video"):"",((dayHW[k]||{})[x.d]||[]).includes(r.id)?L2("واجب","homework"):"",r.task]));
+  if($("dlCsv"))$("dlCsv").onclick=()=>{const H=[L2("اليوم","Day"),L2("الجزء","Part"),L2("العالم","World"),L2("التحدي","Challenge"),L2("الاسم","Name"),L2("النوع","Kind"),L2("الدرس","Lesson"),L2("الفيديو","Video"),L2("الواجب","Homework"),L2("المهمة","Task")];
     const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',csv="﻿"+[H].concat(rows()).map(r=>r.map(q).join(",")).join("\r\n");
     const a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=u;a.download="robo-days-"+k+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
-  if($("dlPrint"))$("dlPrint").onclick=()=>{const w=window.open("","_blank");if(!w)return;w.document.write('<!doctype html><html lang="'+lang+'" dir="'+(lang==="en"?"ltr":"rtl")+'"><meta charset="utf-8"><title>'+esc(L2("مشاريع الأيام","Daily projects")+" · "+t().cityName[k])+'</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:16px;color:#111}h1{font-size:20px}h3{margin:14px 0 4px;font-size:16px;border-bottom:2px solid #333}table{width:100%;border-collapse:collapse;font-size:13px}td{border-bottom:1px solid #ccc;padding:4px 6px;vertical-align:top}small{color:#555}.dlneed{color:#c2410c;font-weight:700}input,button{display:none}label{font-weight:700}.dlhw:not(.on){display:none}section{break-inside:avoid}</style><h1>'+esc(CITY_ICON[k]+" "+t().cityName[k]+" · "+L2("مشاريع الأيام","Daily projects"))+'</h1>'+$("dlList").innerHTML);w.document.close();w.focus();setTimeout(()=>w.print(),300)}}
+  if($("dlPrint"))$("dlPrint").onclick=()=>{const w=window.open("","_blank");if(!w)return;w.document.write('<!doctype html><html lang="'+lang+'" dir="'+(lang==="en"?"ltr":"rtl")+'"><meta charset="utf-8"><title>'+esc(L2("مشاريع الأيام","Daily projects")+" · "+t().cityName[k])+'</title><style>body{font-family:system-ui,Tahoma,sans-serif;margin:16px;color:#111}h1{font-size:20px}h3{margin:14px 0 4px;font-size:16px;border-bottom:2px solid #333}table{width:100%;border-collapse:collapse;font-size:13px}td{border-bottom:1px solid #ccc;padding:4px 6px;vertical-align:top}small{color:#555}.dlneed{color:#c2410c;font-weight:700}input,button{display:none}label{font-weight:700}.dlhw:not(.on){display:none}section{break-inside:avoid}.dlgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dlcard{border:1px solid #999;border-radius:8px;overflow:hidden;break-inside:avoid}.dlpic{position:relative;aspect-ratio:4/3;background:#f2f2f2}.dlpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.dlpic.noimg img{display:none}.dlico{position:absolute;inset:0;display:grid;place-items:center;font-size:40px}.dlpart,.dlkind{position:absolute;top:4px;background:#fff;border-radius:99px;padding:0 5px}.dlpart{inset-inline-start:4px}.dlkind{inset-inline-end:4px}.dltx{padding:4px 6px;display:flex;flex-direction:column;gap:2px}.dltask{margin:2px 0;font-size:12px}</style><h1>'+esc(CITY_ICON[k]+" "+t().cityName[k]+" · "+L2("مشاريع الأيام","Daily projects"))+'</h1>'+$("dlList").innerHTML);w.document.close();w.focus();setTimeout(()=>w.print(),300)}}
 async function renderAdmin(){const c=t(),el=$("admin");if(!isStaff()){el.innerHTML='<p class="sub">'+esc(c.adNo)+'</p>';return}
   if(!adm){el.innerHTML='<p class="sub">'+esc(c.adLoading)+'</p>';await admLoad()}
   const teachRow='<label class="adteach"><input type="checkbox" id="adTeach"'+(prog.all?" checked":"")+'> '+esc(c.adTeach)+'</label>';
@@ -6785,7 +6815,7 @@ function applyText(){
   const u=UNLOCK[w]||{},fresh=L>0&&!prog.all&&!placing?Object.keys(u).filter(b=>u[b]===L):[];
   const label=b=>({bibo_east:"➡",bibo_up:"⬆",bibo_down:"⬇",bibo_west:"⬅",bibo_repeat:small()?"🔁":bt().bRepeat.replace(" %1",""),bibo_move:bt().bMove,bibo_left:bt().bLeft,bibo_right:bt().bRight})[b];
   $("expect").hidden=!isPy();if(isPy()){$("expectL").textContent=t().expectL;$("expectPre").textContent=SKL()[L].expect||""}
-  $("aboutBtn").textContent=t().aboutBtn;if(typeof pickMenu==="function")pickMenu();$("labBtn").innerHTML='<img src="/assets/brand/robo-lab-mark.webp" alt="" width="22" height="22" style="vertical-align:-6px;margin-inline-end:6px;border-radius:50%">'+(lang==="ar"?"روبو لاب: كل المختبرات":"Robo Lab: all the labs");hudAcct();if(view==="acct")renderAcct();if(view==="admin")renderAdmin();if(view==="landing")renderLanding();
+  $("aboutBtn").textContent=t().aboutBtn;if(typeof pickMenu==="function")pickMenu();$("bacBtn").textContent=lang==="ar"?"🎓 البكالوريا":"🎓 Baccalaureate";$("labBtn").innerHTML='<img src="/assets/brand/robo-lab-mark.webp" alt="" width="22" height="22" style="vertical-align:-6px;margin-inline-end:6px;border-radius:50%">'+(lang==="ar"?"روبو لاب: كل المختبرات":"Robo Lab: all the labs");hudAcct();if(view==="acct")renderAcct();if(view==="admin")renderAdmin();if(view==="landing")renderLanding();
   $("pinIn").placeholder=t().pinPh;$("pinSet").textContent=t().pinSetL;$("pinSet").hidden=!prog.all;$("pinIn").hidden=false;
   const task=isSk()&&SKL()[L].free?t().freeTask:isSk()?skt().hints[L]:t().hints[mode==="bar"?"bar":w][L];
   if(isSk()&&SKL()[L].free)$("lvGoal").textContent="🧱 روبو بلوك";
@@ -10349,7 +10379,10 @@ $("suParent").onclick=()=>{acctTab="login";show("acct")};
 sbInit();
 $("aboutBtn").onclick=()=>{if(running)return;if(APP){try{if(HOSTW.__roboHome){HOSTW.__roboHome();return}}catch(e){}location.href="/home";return}location.href="/"};
 // inside the «رحلة روبو» app (Windows/Mac/Android) the app opens on the journey, and the labs page is one tap away in the menu
-$("pickBtn").onclick=()=>{if(!running)startPick()};$("labBtn").hidden=!APP;$("labBtn").onclick=()=>{if(!running)location.href="/lab/index.html"};
+$("pickBtn").onclick=()=>{if(!running)startPick()};$("labBtn").hidden=!APP;
+// «البكالوريا» (Youssef, 13 Dec 2026): the Baccalaureate study app. In the apps it opens in the computer's or phone's browser (Google
+// sign-in works there, not inside an app); on the website the same tab.
+$("bacBtn").onclick=()=>{if(running)return;if(APP){window.open("https://roboegypt.com/bac/app/","_blank");return}location.href="/bac/app/"};$("labBtn").onclick=()=>{if(!running)location.href="/lab/index.html"};
 // a link like …#S7-4 (from a QR code in the book) opens that level straight away
 // links from the new home page: journey.html?go=login|reg|start|hoc|course&m=…|board (&age=…)
 (function(){if(onRP()){location.replace("/lab/painter"+location.search+location.hash);return}if(onRB()){location.replace("/lab/roboblock"+location.search+location.hash);return}const q=new URLSearchParams(location.search),go=q.get("go");if(!go)return;if(go==="free"){location.replace("/lab/roboblock"+location.hash);return}try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
@@ -10362,7 +10395,12 @@ $("pickBtn").onclick=()=>{if(!running)startPick()};$("labBtn").hidden=!APP;$("la
   else{if(prog.age){show("home");renderHome()}else show(entryView())}})();
 if(prog.age&&/^#[A-Za-z]+\d*-\d+$/.test(location.hash)){const r=openByCode(location.hash.slice(1));if(r)toast(t()[r])}
 requestAnimationFrame(()=>{document.documentElement.classList.add("booted");setTimeout(()=>{const b=document.getElementById("bootSplash");if(b)b.remove()},400)});
-window.__bibo={openPaint,roboURL,get PN(){return PN},staffOpen,isLab,isStaff,needLogin,show,get cloudKid(){return cloudKid},get kids(){return kids},get view(){return view},get ALLW(){return ALLW},get WORLD_META(){return WORLD_META},blockRules,storyOpen,storyCheck,get story(){return story},celebrate,confetti,play,get LEAD(){return LEAD},set testUser(v){sbUser=v},paintLeaders,badgeList,chCode,chParse,renderMe,get meTab(){return meTab},set meTab(v){meTab=v},fastOn,fastOpen,levelOpen,lessonsOf,ensurePlace,countryMap,theoryDone,bossOpen,BOSS,get kidAccess(){return kidAccess},set kidAccess(v){kidAccess=v},needPay,openLevel,levelsOf,MINI,worldOpen,ctTarget,ctQuestions,ctPuzzles,ctStart,ctSkip,homeCity,get ct(){return ct},get prog(){return prog},get miniWs(){return miniWs},qzRight:()=>qz.qs[qz.i].opts.findIndex(o=>o.ok),gain,openVid,openQuiz,openMe,get LESSON_OVR(){return LESSON_OVR},set LESSON_OVR(v){LESSON_OVR=v},loadSolution:()=>loadSolution(),get hoc(){return hoc},ARROW_LEVELS,TURN_LEVELS,get ws(){return ws},get sk(){return sk},
+window.__bibo={
+  // for scripts/day-shots.mjs (13 Dec 2026): every day's challenges, a staff account to open them like a trainer, admin › days
+  dayList:()=>CITY_KEYS.flatMap(k=>(daysAt(k,dayVerNew(k))||[]).map((day,d)=>({k,d:d+1,day}))),set testProfile(v){sbProfile=v},
+  get running(){return running},set running(v){running=v},isPy,
+  adminDays:k=>{adm=adm||{st:[],pr:{},cl:[],pg:{}};adminTab="days";dlCity=k;dlShow="all";show("admin");return renderAdmin()},
+  openPaint,roboURL,get PN(){return PN},staffOpen,isLab,isStaff,needLogin,show,get cloudKid(){return cloudKid},get kids(){return kids},get view(){return view},get ALLW(){return ALLW},get WORLD_META(){return WORLD_META},blockRules,storyOpen,storyCheck,get story(){return story},celebrate,confetti,play,get LEAD(){return LEAD},set testUser(v){sbUser=v},paintLeaders,badgeList,chCode,chParse,renderMe,get meTab(){return meTab},set meTab(v){meTab=v},fastOn,fastOpen,levelOpen,lessonsOf,ensurePlace,countryMap,theoryDone,bossOpen,BOSS,get kidAccess(){return kidAccess},set kidAccess(v){kidAccess=v},needPay,openLevel,levelsOf,MINI,worldOpen,ctTarget,ctQuestions,ctPuzzles,ctStart,ctSkip,homeCity,get ct(){return ct},get prog(){return prog},get miniWs(){return miniWs},qzRight:()=>qz.qs[qz.i].opts.findIndex(o=>o.ok),gain,openVid,openQuiz,openMe,get LESSON_OVR(){return LESSON_OVR},set LESSON_OVR(v){LESSON_OVR=v},loadSolution:()=>loadSolution(),get hoc(){return hoc},ARROW_LEVELS,TURN_LEVELS,get ws(){return ws},get sk(){return sk},
   dump(){const TX={sk2:SKT,sk6:SKT6,sk7:SKT7,sk8:SKT8,sk9:SKT9,sk10:SKT10,sk11:SKT11,sk12:SKT12,sk13:SKT13,sk14:SKT14,sk15:SKT15,py:SKTPY,py2:SKTPY2,pyg:SKTPYG,py4:SKTPY4,pyai:SKTPYAI};
     return Object.keys(SK_WORLDS).filter(w=>TX[w]).map(w=>({w,levels:SK_WORLDS[w].map((l,i)=>({i:i+1,id:l.id,title:TX[w].ar.titles[i],hint:TX[w].ar.hints[i],titleEn:TX[w].en.titles[i],
       sol:JSON.stringify([l.sol,l.sol2,l.sol3].filter(Boolean)),check:String(l.check),goal:l.goal?String(l.goal):"",limit:l.limit,best:l.best,expect:l.expect||""}))}))}};
