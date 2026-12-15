@@ -30,7 +30,9 @@ if (existsSync(join(DIST, 'lab', 'apps-shell.apk'))) cpSync(join(DIST, 'lab', 'a
 // shared images + the labs' JS/CSS chunks; leave out the photo folders only the website uses
 cpSync(join(DIST, 'assets'), join(WWW, 'assets'), {
   recursive: true,
-  filter: (src) => !/[\\/]assets[\\/](academy|articles|projects)([\\/]|$)/.test(src) && !/hero-kids/.test(src),
+  // courses/ (5,000+ pictures of the website's course pages) and og/ (link previews) are the website's only: no app page
+  // uses them, and with them the live update grew past the 1,000 files a GitHub release holds (10 Dec 2026)
+  filter: (src) => !/[\\/]assets[\\/](academy|articles|projects|courses|og)([\\/]|$)/.test(src) && !/hero-kids/.test(src),
 });
 
 // libraries the website keeps in its own /vendor (Robo Montage's speech to text: Transformers.js). www/vendor is rebuilt by
