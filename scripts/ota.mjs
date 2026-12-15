@@ -22,6 +22,7 @@ const walk = (p) => {
   if (/\.map$/.test(p)) return;
   const rel = relative(WWW, p).split(sep).join('/');
   if (rel === 'lab/index.html') return;   // the app's own labs page (launcher/), not the website's
+  if (/^assets\/(courses|og)\//.test(rel)) return;   // the website's only (see sync-site.mjs)
   files[rel] = createHash('sha256').update(readFileSync(p)).digest('hex');
 };
 PARTS.forEach((d) => walk(join(WWW, d)));

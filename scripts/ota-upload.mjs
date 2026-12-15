@@ -5,14 +5,14 @@
 // between them, waiting and retrying when GitHub says to slow down, files already on the release skipped (a re-run continues),
 // and ota.json last, so an app never sees a list before all its files are there.
 //
-//   GH_TOKEN=… node scripts/ota-upload.mjs OUT_DIR TAG [owner/repo]
+//   GH_TOKEN=… node scripts/ota-upload.mjs OUT_DIR TAG [owner/repo]      (OTA_DRY=1: count, upload nothing; OTA_MAX: the cap)
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [dir, tag, repo = 'uoimam21-ops/robo-lab-download'] = process.argv.slice(2);
 const TOKEN = process.env.GH_TOKEN;
-if (!dir || !tag || !TOKEN) { console.error('usage: GH_TOKEN=… node scripts/ota-upload.mjs OUT_DIR TAG [owner/repo]'); process.exit(1); }
-const H = { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'robo-ota-upload' };
+if (!dir || !tag || (!TOKEN && !process.env.OTA_DRY)) { console.error('usage: GH_TOKEN=… node scripts/ota-upload.mjs OUT_DIR TAG [owner/repo]'); process.exit(1); }
+const H = { ...(TOKEN ? { Authorization: 'Bearer ' + TOKEN } : {}), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'robo-ota-upload' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PACE = +(process.env.OTA_PACE_MS || 1100);   // ~55 a minute, under GitHub's 80 content-creating requests a minute
 
@@ -40,14 +40,49 @@ for (let page = 1; ; page++) {
   list.forEach((a) => have.set(a.name, a));
   if (list.length < 100) break;
 }
-const names = readdirSync(dir).filter((n) => n !== 'ota.json').sort();
+// Which files the release needs (10 Dec 2026). A GitHub release holds at most 1,000 files, and from v1.1.35 the bundle had
+// more (6,422 with the website's course pictures), so every upload stopped at 1,000 with ota.json never sent: no installed app
+// got a live update from 2 Dec. But an app only downloads the files that differ from its own build (electron/ota.js and
+// OtaUpdater.java skip a path whose hash is the app's own), so the release only needs the files that changed since the
+// versions people have. Each earlier release's ota.json lists every file of that version: going back from the newest one,
+// the files that differ from it are added while they fit (MAX); apps from the oldest version reached get everything they
+// need. An older app finds a file missing and keeps what it has (it stops safely and tries again later).
+const MAX = +(process.env.OTA_MAX || 950);
+const cur = JSON.parse(readFileSync(join(dir, 'ota.json'), 'utf8'));
+const refs = [];
+for (const r of await (await call('https://api.github.com/repos/' + repo + '/releases?per_page=40', {}, 'releases')).json()) {
+  if (r.tag_name === tag || r.draft) continue;
+  // the list straight from the public download link (no API call; 404 on the broken releases v1.1.35 to v1.1.41)
+  try {
+    const res = await fetch('https://github.com/' + repo + '/releases/download/' + encodeURIComponent(r.tag_name) + '/ota.json', { headers: { 'User-Agent': H['User-Agent'] } });
+    if (res.ok) { const j = await res.json(); if (j && j.files) refs.push(j); }
+  } catch (e) { console.log('  ' + r.tag_name + ': ota.json unreadable (' + e.message + ')'); }
+}
+const need = new Set();
+let oldest = null;
+if (!refs.length) {
+  Object.values(cur.files).forEach((h) => need.add(h + '.gz'));   // nothing to compare with: every file
+  if (need.size > MAX) { console.error('❌ ' + need.size + ' files and no earlier list to compare with: more than ' + MAX + ' (GitHub keeps 1,000 a release)'); process.exit(1); }
+} else {
+  for (const ref of refs) {   // newest first
+    const add = new Set(need);
+    for (const [p, h] of Object.entries(cur.files)) if (ref.files[p] !== h) add.add(h + '.gz');
+    if (add.size > MAX) break;
+    add.forEach((n) => need.add(n)); oldest = ref.v;
+  }
+  if (!oldest) { console.error('❌ even the newest earlier version (v' + refs[0].v + ') needs more than ' + MAX + ' changed files: the release would be cut at 1,000'); process.exit(1); }
+}
+const names = readdirSync(dir).filter((n) => n !== 'ota.json' && need.has(n)).sort();
 const todo = names.filter((n) => !have.has(n));
-console.log(repo + ' ' + tag + ': ' + names.length + ' files, ' + (names.length - todo.length) + ' already there, ' + todo.length + ' to upload');
+if (have.size + todo.length + 1 > 1000) { console.error('❌ the release has ' + have.size + ' files: ' + todo.length + ' more and ota.json would pass GitHub\'s 1,000'); process.exit(1); }
+console.log(repo + ' ' + tag + ': ' + Object.keys(cur.files).length + ' files in the app, ' + names.length + ' needed by apps from ' +
+  (oldest ? 'v' + oldest : 'any version') + ' on (' + refs.length + ' earlier lists), ' + (names.length - todo.length) + ' already there, ' + todo.length + ' to upload');
 
 const up = async (name, type) => {
   const url = 'https://uploads.github.com/repos/' + repo + '/releases/' + rel.id + '/assets?name=' + encodeURIComponent(name);
   await call(url, { method: 'POST', headers: { 'Content-Type': type }, body: readFileSync(join(dir, name)) }, name);
 };
+if (process.env.OTA_DRY) { console.log('(OTA_DRY: nothing uploaded)'); process.exit(0); }
 let n = 0;
 for (const name of todo) { await up(name, 'application/gzip'); if (++n % 100 === 0) console.log('  ' + n + ' / ' + todo.length); await sleep(PACE); }
 
