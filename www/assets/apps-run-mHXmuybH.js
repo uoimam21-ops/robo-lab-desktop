@@ -1,4 +1,4 @@
-const d={btn:{ar:"زر",en:"Button",ic:"🔘"},lbl:{ar:"نص",en:"Label",ic:"🔤"},inp:{ar:"مربع كتابة",en:"Text box",ic:"⌨️"},img:{ar:"صورة",en:"Image",ic:"🖼️"},sw:{ar:"مفتاح",en:"Switch",ic:"🔀"},sld:{ar:"شريط",en:"Slider",ic:"🎚️"},spc:{ar:"مسافة",en:"Space",ic:"↕️"},cnv:{ar:"لوحة ألعاب",en:"Canvas",ic:"🎮"},spr:{ar:"شخصية",en:"Sprite",ic:"👾"},row:{ar:"صف أفقي",en:"Horizontal",ic:"↔️"},col:{ar:"عمود رأسي",en:"Vertical",ic:"↕️"},tbl:{ar:"جدول",en:"Table",ic:"▦"}},l={btn:"Button",lbl:"Label",inp:"TextBox",img:"Image",sw:"Switch",sld:"Slider",spc:"Space",cnv:"Canvas",spr:"Sprite",row:"HorizontalArrangement",col:"VerticalArrangement",tbl:"TableArrangement"},p={row:1,col:1,tbl:1},h={btn:{text:"اضغط هنا",bg:"#5B3DF5",color:"#FFFFFF",size:20,w:"full"},lbl:{text:"مرحبًا",color:"#1B2350",size:22,align:"center",bold:!0},inp:{hint:"اكتب هنا",text:"",size:18},img:{src:"🤖",size:120},sw:{text:"شغّال",on:!1,color:"#1B2350",size:18},sld:{min:0,max:100,val:50},spc:{h:24},cnv:{h:380,bg:"#E8F4FF"},spr:{src:"⭐",size:48,x:160,y:60,angle:0},row:{align:"center",gap:8,bg:"",scroll:!1},col:{gap:8,bg:"",h:0,scroll:!1},tbl:{cols:2,gap:8,bg:""}},a=String.raw`
+const l={btn:{ar:"زر",en:"Button",ic:"🔘"},lbl:{ar:"نص",en:"Label",ic:"🔤"},inp:{ar:"مربع كتابة",en:"Text box",ic:"⌨️"},img:{ar:"صورة",en:"Image",ic:"🖼️"},sw:{ar:"مفتاح",en:"Switch",ic:"🔀"},sld:{ar:"شريط",en:"Slider",ic:"🎚️"},spc:{ar:"مسافة",en:"Space",ic:"↕️"},cnv:{ar:"لوحة ألعاب",en:"Canvas",ic:"🎮"},spr:{ar:"شخصية",en:"Sprite",ic:"👾"},row:{ar:"صف أفقي",en:"Horizontal",ic:"↔️"},col:{ar:"عمود رأسي",en:"Vertical",ic:"↕️"},tbl:{ar:"جدول",en:"Table",ic:"▦"}},d={btn:"Button",lbl:"Label",inp:"TextBox",img:"Image",sw:"Switch",sld:"Slider",spc:"Space",cnv:"Canvas",spr:"Sprite",row:"HorizontalArrangement",col:"VerticalArrangement",tbl:"TableArrangement"},p={row:1,col:1,tbl:1},h={btn:{text:"اضغط هنا",bg:"#5B3DF5",color:"#FFFFFF",size:20,w:"full"},lbl:{text:"مرحبًا",color:"#1B2350",size:22,align:"center",bold:!0},inp:{hint:"اكتب هنا",text:"",size:18},img:{src:"🤖",size:120},sw:{text:"شغّال",on:!1,color:"#1B2350",size:18},sld:{min:0,max:100,val:50},spc:{h:24},cnv:{h:380,bg:"#E8F4FF"},spr:{src:"⭐",size:48,x:160,y:60,angle:0},row:{align:"center",gap:8,bg:"",scroll:!1},col:{gap:8,bg:"",h:0,scroll:!1},tbl:{cols:2,gap:8,bg:""}},a=String.raw`
 const $s=document.getElementById('scr'),post=m=>{try{parent.postMessage(Object.assign({robo:'app'},m),'*')}catch(_){}};
 const els={},H={click:{},change:{},ctap:{},cdrag:{},open:{}},timers=[],touches=[];
 // screens (Youssef, 9 Dec 2026: the app has more than one screen, like App Inventor): each part belongs to one (c.scr, the first if none)
@@ -109,6 +109,42 @@ window.__geo=(la,ln)=>{if(la!=null){app.lat=+(+la).toFixed(6);app.lng=+(+ln).toF
 window.__heard=t=>{app.heard=String(t||'');post({t:'heard',text:app.heard});const w=app.heardW;app.heardW=null;if(w)w()};
 function fail(e){const m=String(e&&e.message||e);post({t:'err',msg:m});const d=document.getElementById('err');d.hidden=false;
   d.textContent=m.startsWith('NOPART:')?'⚠️ لا يوجد جزء اسمه «'+m.slice(7)+'»':m==='LOOP'?'⚠️ التكرار لا ينتهي':m==='NODB'?'⚠️ قاعدة البيانات محتاجة التطبيق يتحفظ في حساب (سجّل دخول)':m==='NONET'?'⚠️ قاعدة البيانات محتاجة إنترنت':'⚠️ '+m}
+// the screen as a picture for the project's card (Youssef, 15 Dec 2026: Robo Apps projects showed only the lab's icon): the lab asks
+// ({robo:'snap'}), the page draws its parts as they look now on a canvas and answers {t:'snap',img}. The lab can't look inside this
+// sandboxed frame itself. Pictures from other sites are left out (they would stop the canvas from being read).
+function snapApp(){try{
+  const sc=scrEl[CUR]||$s,W0=Math.max(240,Math.min(innerWidth,420));let bot=0;
+  sc.querySelectorAll('.c').forEach(e=>{const b=e.getBoundingClientRect();if(b.width&&b.height)bot=Math.max(bot,b.bottom)});
+  const H0=Math.round(Math.max(W0*.75,Math.min(innerHeight||740,W0*1.25,bot+16))),k=2,cv=document.createElement('canvas');cv.width=W0*k;cv.height=H0*k;
+  const g=cv.getContext('2d');g.scale(k,k);const clr=v=>v&&!/rgba\(0, 0, 0, 0\)|transparent/.test(v);
+  const bb=getComputedStyle(document.body).backgroundColor;g.fillStyle=clr(bb)?bb:'#fff';g.fillRect(0,0,W0,H0);
+  const box=(b,r)=>{g.beginPath();if(g.roundRect)g.roundRect(b.left,b.top,b.width,b.height,Math.min(r,b.height/2,b.width/2));else g.rect(b.left,b.top,b.width,b.height)};
+  const words=(t,x,y,w,lh,max)=>{const L=[];let cur='';String(t||'').split(/\s+/).forEach(wd=>{const n=cur?cur+' '+wd:wd;if(cur&&g.measureText(n).width>w){L.push(cur);cur=wd}else cur=n});if(cur)L.push(cur);
+    const ls=L.slice(0,max);ls.forEach((l,i)=>g.fillText(l,x,y-(ls.length-1)*lh/2+i*lh))};
+  g.direction=document.dir==='ltr'?'ltr':'rtl';g.textBaseline='middle';
+  let drawn=0;sc.querySelectorAll('.c').forEach(e=>{
+    const cs=getComputedStyle(e),b=e.getBoundingClientRect();if(cs.display==='none'||cs.visibility==='hidden'||!b.width||!b.height||b.top>H0||b.bottom<0)return;drawn++;
+    const K=e.classList,rad=parseFloat(cs.borderTopLeftRadius)||0,bw=parseFloat(cs.borderTopWidth)||0;
+    if(clr(cs.backgroundColor)){g.fillStyle=cs.backgroundColor;box(b,rad);g.fill()}
+    if(bw>0&&clr(cs.borderTopColor)){g.strokeStyle=cs.borderTopColor;g.lineWidth=bw;box(b,rad);g.stroke()}
+    g.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;g.fillStyle=cs.color;const fs=parseFloat(cs.fontSize)||18,mid=b.top+b.height/2;
+    if(K.contains('btn')||K.contains('lbl')){let a=cs.textAlign;const rtl=cs.direction==='rtl';if(K.contains('btn'))a='center';if(a==='start'||a==='justify')a=rtl?'right':'left';if(a==='end')a=rtl?'left':'right';
+      g.textAlign=a;words(e.textContent,a==='left'?b.left+8:a==='right'?b.right-8:b.left+b.width/2,mid,b.width-16,fs*1.25,Math.max(1,Math.floor(b.height/(fs*1.2))))}
+    else if(K.contains('inp')&&e.tagName==='INPUT'&&e.type!=='range'){if(!(bw>0)){g.strokeStyle='#C9D2EA';g.lineWidth=1.5;box(b,rad||10);g.stroke()}
+      g.fillStyle=e.value?cs.color:'#9AA3BD';g.textAlign=g.direction==='rtl'?'right':'left';g.fillText((e.value||e.placeholder||'').slice(0,40),g.direction==='rtl'?b.right-10:b.left+10,mid)}
+    else if(K.contains('sld')){const v=(+e.value-+e.min)/((+e.max-+e.min)||1);g.fillStyle='#D6DCF0';g.fillRect(b.left,mid-2,b.width,4);g.fillStyle='#5B3DF5';
+      const x=g.direction==='rtl'?b.right-v*b.width:b.left+v*b.width;g.beginPath();g.arc(x,mid,9,0,7);g.fill()}
+    else if(K.contains('sw')){const on=e.querySelector('input')&&e.querySelector('input').checked,rtl=g.direction==='rtl',px=rtl?b.left+4:b.right-48;
+      g.fillStyle=on?'#16A34A':'#C9D2EA';box({left:px,top:mid-12,width:44,height:24},12);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(on?px+32:px+12,mid,9,0,7);g.fill();
+      g.fillStyle=cs.color;g.textAlign=rtl?'right':'left';g.fillText(e.textContent,rtl?b.right-6:b.left+6,mid)}
+    else if(K.contains('cnv')){const c2=e.querySelector('canvas');try{if(c2&&c2.width)g.drawImage(c2,b.left,b.top,b.width,b.height)}catch(_){}}
+    else if(K.contains('img')||K.contains('spr')){const im=e.querySelector('img');
+      if(im){if(/^data:/.test(im.src)&&im.complete&&im.naturalWidth){const z=Math.min(b.width/im.naturalWidth,b.height/im.naturalHeight),w=im.naturalWidth*z,h=im.naturalHeight*z;g.drawImage(im,b.left+(b.width-w)/2,b.top+(b.height-h)/2,w,h)}}
+      else{g.save();g.translate(b.left+b.width/2,mid);const an=K.contains('spr')?(parseFloat((e.style.transform.match(/rotate\(([-\d.]+)deg/)||[])[1])||0):0;g.rotate(an*Math.PI/180);
+        g.textAlign='center';g.font=Math.round(Math.min(b.height,b.width)*.82)+'px serif';g.fillText(e.textContent||'',0,2);g.restore()}}
+  });
+  return drawn?cv.toDataURL('image/jpeg',.82):null}catch(_){return null}}
+addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.robo==='snap')post({t:'snap',n:e.data.n,img:snapApp()})});
 if(MODE==='edit'){document.body.classList.add('edit');
   $s.addEventListener('click',ev=>{const t=ev.target.closest('.c');ev.preventDefault();post({t:'sel',id:t?t.dataset.id:''})},true);
   if(SEL&&els[SEL])els[SEL].e.classList.add('sel')}
@@ -149,4 +185,4 @@ else{
 body.edit .c{outline:1.5px dashed rgba(91,61,245,.35);outline-offset:3px;cursor:pointer}body.edit .c.sel{outline:3px solid #FF8A1F}body.edit .spr{outline-offset:0}body.edit .spc{background:repeating-linear-gradient(45deg,#EEF2FA 0 6px,#fff 6px 12px)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1B2350;color:#fff;padding:10px 18px;border-radius:14px;font-weight:700;max-width:86%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #err{position:fixed;inset:auto 8px 8px;background:#FFE4E4;color:#9B1C1C;border:2px solid #E5484D;border-radius:12px;padding:8px 12px;font-weight:700}
-[hidden]{display:none!important}.shk{animation:shk .35s}@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}`,t=e=>JSON.stringify(e).replace(/</g,"\\u003c"),c=e=>String(e).replace(/[&<>"]/g,i=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[i]);function g(e,i,n,o,s){return'<!doctype html><html lang="ar" dir="'+(e.dir||"rtl")+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>'+c(e.title||"")+"</title><style>"+r+'</style></head><body><div id="scr"></div><div id="toast" hidden></div><div id="err" hidden></div><script>const APP='+t(e)+",MODE="+t(n)+",SEL="+t(o||"")+",CODE="+t(i||"")+";"+a+"<\/script></body></html>"}export{p as B,h as D,l as I,d as K,g as a};
+[hidden]{display:none!important}.shk{animation:shk .35s}@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}`,t=e=>JSON.stringify(e).replace(/</g,"\\u003c"),s=e=>String(e).replace(/[&<>"]/g,i=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[i]);function g(e,i,n,o,c){return'<!doctype html><html lang="ar" dir="'+(e.dir||"rtl")+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>'+s(e.title||"")+"</title><style>"+r+'</style></head><body><div id="scr"></div><div id="toast" hidden></div><div id="err" hidden></div><script>const APP='+t(e)+",MODE="+t(n)+",SEL="+t(o||"")+",CODE="+t(i||"")+";"+a+"<\/script></body></html>"}export{p as B,h as D,d as I,l as K,g as a};

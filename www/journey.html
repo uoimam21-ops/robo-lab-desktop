@@ -1524,7 +1524,7 @@ Object.assign(T.ar,{gLv:n=>"مستوى "+n,gRanks:["🌱 مبتدئ","🔧 مس�
   gWorldB:n=>"نوّرت حي "+n,gWorldHow:"خلّص الكورس كله",
   xVideo:"🎬 فيديو الشرح",vEnd:"خلّصت الفيديو! يلا نجرّب اللي اتعلمناه",vAgain:"🔁 اتفرج تاني",xExplain:"🎬 شرح متحرك",xPdf:"📄 ورقة العمل",xQuiz:"❓ اختبر نفسك",xDone:"✓ خلّصت",xNext:"التالي ←",xPrev:"→ السابق",xTry:"يلا نجرّب ←",xClose:"قفل",xFull:"⛶ ملء الشاشة",
   xMeanQ:"البلوك ده بيعمل إيه؟",xCodeQ:"الكود ده بيعمل إيه؟",xTrQ:t=>"أنهي بلوك معناه «"+t+"»؟",xRight:"صح! 🎉",xWrong:"مش دي. الصح متعلّم بالأخضر.",xScore:(a,b)=>"جبت "+a+" من "+b,xPerfect:"ممتاز! كله صح 🌟",xAgain:"جرّب تاني",xQn:(a,b)=>"سؤال "+a+" من "+b,
-  adLessons:"🎬 الدروس",adLessonsHelp:"لكل درس: لينك فيديو (YouTube أو Cloudflare Stream) ولينك PDF. لو سبت الفيديو فاضي، الطالب هيشوف الشرح المتحرك اللي جوه الموقع.",adVideo:"فيديو",adPdf:"PDF"});
+  adLessons:"🎬 الدروس",adLessonsHelp:"لكل درس: فيديو للكمبيوتر وفيديو للموبايل (فيديو من اللي رفعناها في «الفيديوهات» r2:…، أو لينك YouTube) ولينك PDF. الموبايل بيشوف فيديو الموبايل، والكمبيوتر والتابلت بيشوفوا فيديو الكمبيوتر، ولو حطيت واحد بس الكل بيشوفه. لو سبت الاتنين فاضيين، الطالب هيشوف الشرح اللي جوه الموقع (في مدينة المستكشفين مفيش زرار لحد ما يتحط فيديو).",adVideo:"فيديو",adPdf:"PDF"});
 Object.assign(T.en,{gLv:n=>"Level "+n,gRanks:["🌱 Beginner","🔧 Explorer","💡 Coder","🚀 Inventor","🏆 Legend"],gToNext:(x,n)=>x+" points to level "+n,
   gLevelUp:(n,r)=>"Level "+n+"! "+r,gLessonDone:"Lesson complete! +20 points and +10 🪙",gBadgeNew:n=>"🏅 New badge: "+n+" (+15 🪙)",
   gCoins:"Coins",ptsWord:"points",circFail:"The lab did not open here 😕 Try again.",circRetry:"🔄 Try again",circFull:"⛶ Full screen",circSmall:"✕ Exit",circAsk:"📋 Show the task",circDone:"✅ Task done",circDoneOk:"🎉 Done! Tap here",circNotYet:"Not yet 💪",circTurn:"Turn your phone sideways for a bigger lab 📱↔️",circOpen:"↗ Open the simulator in its own page",freeTask:"🎮 Make your own games and stories with Robo Block",freeRan:"✨ It works! Keep adding ideas, and don't forget to save 💾",freeSave:"💾 Save",freeMine:"📁 My projects",freeNew:"📄 New",freeSaved:"💾 Project saved",freeName:"My project",freeEmpty:"No projects yet",freeOpen:"Open",lockWorldWhy:"This course is locked: finish the course before it first, or take the skip test",lockLevelWhy:"This challenge is locked: solve the one before it first",specName:{games:"Game & Story Programming Basics",robo:"Robotics Basics"},specIcon:{games:"🎮",robo:"🤖"},
@@ -1540,7 +1540,7 @@ Object.assign(T.en,{gLv:n=>"Level "+n,gRanks:["🌱 Beginner","🔧 Explorer","�
   gWorldB:n=>n+" district lit",gWorldHow:"Finish the whole course",
   xVideo:"🎬 Video",vEnd:"Video done! Let's try what we learned",vAgain:"🔁 Watch again",xExplain:"🎬 Animated explainer",xPdf:"📄 Worksheet",xQuiz:"❓ Quiz yourself",xDone:"✓ Done",xNext:"Next →",xPrev:"← Back",xTry:"Let's try →",xClose:"Close",xFull:"⛶ Full screen",
   xMeanQ:"What does this block do?",xCodeQ:"What does this code do?",xTrQ:t=>"Which block means “"+t+"”?",xRight:"Right! 🎉",xWrong:"Not that one. The right answer is in green.",xScore:(a,b)=>"You got "+a+" of "+b,xPerfect:"Perfect! All right 🌟",xAgain:"Try again",xQn:(a,b)=>"Question "+a+" of "+b,
-  adLessons:"🎬 Lessons",adLessonsHelp:"For each lesson: a video link (YouTube or Cloudflare Stream) and a PDF link. Leave the video empty and students see the built-in animated explainer.",adVideo:"Video",adPdf:"PDF"});
+  adLessons:"🎬 Lessons",adLessonsHelp:"For each lesson: a computer video and a phone video (one we uploaded in «Videos», r2:…, or a YouTube link) and a PDF link. Phones get the phone video; computers and tablets get the computer one; with only one, everyone gets it. Leave both empty and students see the built-in explainer (in the Explorers city no button shows until a video is set).",adVideo:"Video",adPdf:"PDF"});
 
 Object.assign(T.ar.worlds,{web:["تصميم المواقع: HTML و CSS و JavaScript","صفحات ويب حقيقية: المحتوى والشكل والتفاعل"]});Object.assign(T.en.worlds,{web:["Web design: HTML, CSS and JavaScript","Real web pages: content, style and interaction"]});
 Object.assign(T.ar.worlds,{sjrpics:["روبو جونيور","برمجة بالصور: بلوكات بالأيقونات من غير قراية"]});Object.assign(T.en.worlds,{sjrpics:["Robo Junior","Coding with pictures: icon blocks, no reading needed"]});
@@ -2011,7 +2011,8 @@ const levelOpen=(m,i)=>!dayBlocks(m,i)&&worldOpen(m)&&(prog.all||staffOpen()||tr
 // mastery = stars earned (+1 per level skipped by the placement test) out of all stars in the games track
 function mastery(){fixSolved();let got=0,all=0;playable().forEach(m=>{const n=levelsOf(m).length,sk=((prog.skip||{})[m]??-1)+1;all+=n*2;
   got+=levelsOf(m).reduce((a,_,i)=>a+((prog.solved[m]||[])[i]||(i<sk?1:0)),0)});const p=all?got/all:0;return p<.25?0:p<.6?1:p<.9?2:3}
-const starsIn=m=>levelsOf(m).reduce((a,_,i)=>a+(prog.solved[m][i]||0),0);
+/* stars shown to the child match the win message (3 for a perfect solve, 2 for a solve): a level saves 2 or 1 in prog.solved */
+const lvStars=v=>v===2?3:v?2:0,starsIn=m=>levelsOf(m).reduce((a,_,i)=>a+lvStars(prog.solved[m][i]),0);
 const $=id=>document.getElementById(id);
 const cv=$("cv"),ctx=cv.getContext("2d");
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -2590,9 +2591,13 @@ function dlTask(m,i){try{if(MINI[m])return String(tl((MINI[m][i]||{}).say)||"");
   return String(((t().hints||{})[m==="bar"?"bar":m==="arrows"?"arrows":"turn"]||[])[i]||"")}finally{mode=o}}catch(e){return ""}}
 const dlPic=(m,i)=>"/assets/days/"+m+"-"+i+".webp";
 function dlRows(k){const days=daysAt(k,dayVerNew(k)),P=[["robo","🤖",L2("روبوتكس","Robotics")],["games","🎮",L2("برمجة","Coding")],["third","🎨",L2("إبداع","Creative")]];
-  return days.map((day,d)=>({d:d+1,rows:P.flatMap(([p,ic,pn])=>(day[p]||[]).map(([m,i])=>{const ls=lessonsOf(m).find(x=>x.idx[0]===i),kd=lvKind(m,i),v=ls&&(LESSON_OVR[m+"|"+ls.k]||{}).video;
-    return {p,ic,pn,m,i,id:m+":"+i,w:wName(m)[0],tt:(titlesOf(m)||[])[i]||t().level(num(i+1)),kind:kd==="ex"?"👀":kd==="fix"?"🔧":kd==="proj"?"🏆":"",film:ls?(v?"has":"need"):"",ls,task:dlTask(m,i)}}))}))}
-function dlBody(){if(!dlCity)dlCity=cityKey();const k=dlCity,D=dlRows(k),hw=dayHW[k]||{},nf=D.reduce((a,x)=>a+x.rows.filter(r=>r.film==="need").length,0);loadDayHW().then(()=>{if(adminTab==="days"&&view==="admin"&&JSON.stringify(dayHW[k]||{})!==JSON.stringify(hw))renderAdmin()});
+  return days.map((day,d)=>({d:d+1,rows:P.flatMap(([p,ic,pn])=>(day[p]||[]).map(([m,i])=>{const ls=lessonsOf(m).find(x=>x.idx[0]===i),kd=lvKind(m,i),v=ls&&filmOf(LESSON_OVR[m+"|"+ls.k]);
+    return {p,ic,pn,m,i,id:m+":"+i,w:wName(m)[0],tt:(titlesOf(m)||[])[i]||t().level(num(i+1)),kind:kd==="ex"?"👀":kd==="fix"?"🔧":kd==="proj"?"🏆":"",film:ls?v:"",ls,task:dlTask(m,i)}}))}))}
+/* every city's days as data, for scripts/day-shots.mjs (Youssef, 15 Dec 2026: «الواجب ممكن من الدروس او من المدن او الاتنين»): the script
+   writes it to public/assets/days/index.json, and the site's «بنك الواجبات» (/admin/homework) shows each challenge with its picture
+   and its task next to the courses' lessons, so the trainer picks the homework from both. */
+function dayManifest(){return CITY_KEYS.map(k=>({k,name:t().cityName[k],icon:CITY_ICON[k],days:dlRows(k).map(x=>({d:x.d,items:x.rows.map(r=>({id:r.id,m:r.m,i:r.i,p:r.p,w:r.w,t:r.tt,task:r.task,kind:r.kind,code:lvCode(r.m,r.i),lesson:r.ls?lessonName(r.ls,lessonsOf(r.m).indexOf(r.ls)+1):""}))}))}))}
+function dlBody(){if(!dlCity)dlCity=cityKey();const k=dlCity,D=dlRows(k),hw=dayHW[k]||{},nf=D.reduce((a,x)=>a+x.rows.filter(r=>r.film&&r.film!=="has").length,0);loadDayHW().then(()=>{if(adminTab==="days"&&view==="admin"&&JSON.stringify(dayHW[k]||{})!==JSON.stringify(hw))renderAdmin()});
   const keep=r=>dlShow==="all"||(dlShow==="film"?r.film:dlShow==="hw"?(hw[r.d]||[]).includes(r.id):r.p===dlShow);
   return '<p class="sub">'+esc(L2("كل أيام المدينة وتحدياتها. 🎥 = أول تحدٍّ في درس ليس له فيديو بعد (للتصوير). علِّم «📝 واجب» على حتى "+HW_MAX+" تحديات في اليوم: لما المدرب يختار هذا اليوم في السيشن، تكون هي واجب الأولاد. اليوم الذي لا تختار له شيئًا يأخذ تحديين تلقائيًا.","Every day of the city and its challenges. 🎥 = the first challenge of a lesson with no video yet (to film). Tick «📝 Homework» on up to "+HW_MAX+" challenges a day: when the trainer picks this day for a session, they are the children's homework. A day with nothing ticked gets two challenges automatically."))+'</p>'+
     '<div class="gctl"><label class="sub">'+esc(L2("المدينة","Town"))+' <select id="dlC">'+CITY_KEYS.map(c=>'<option value="'+c+'"'+(c===k?" selected":"")+'>'+CITY_ICON[c]+" "+esc(t().cityName[c])+'</option>').join("")+'</select></label>'+
@@ -2600,7 +2605,7 @@ function dlBody(){if(!dlCity)dlCity=cityKey();const k=dlCity,D=dlRows(k),hw=dayH
     '<label class="sub">'+esc(L2("العرض","View"))+' <select id="dlV">'+[["pics",L2("🖼 صور","🖼 Pictures")],["list",L2("📋 جدول","📋 Table")]].map(([v,n])=>'<option value="'+v+'"'+(v===dlView?" selected":"")+'>'+esc(n)+'</option>').join("")+'</select></label>'+
     '<button class="chip ghost" id="dlPrint">🖨 '+esc(L2("اطبع","Print"))+'</button><button class="chip ghost" id="dlCsv">⬇ '+esc(L2("ملف Excel (CSV)","Excel file (CSV)"))+'</button><span class="sub">'+esc(L2(num(D.length)+" يوم · "+num(nf)+" درس يحتاج فيديو",D.length+" days · "+nf+" lessons need a video"))+'</span><span class="amsg" id="dlMsg" role="status"></span></div>'+
     '<div class="dlist" id="dlList">'+D.map(x=>{const R=x.rows.filter(r=>keep(Object.assign({d:x.d},r)));if(!R.length)return"";const picks=hw[x.d]||[];
-      const film=r=>r.film==="need"?'<span class="dlneed" title="'+esc(L2("أول تحدٍّ في الدرس، وليس له فيديو بعد","The lesson\'s first challenge, no video yet"))+'">🎥 '+esc(L2("يحتاج فيديو","Needs a video"))+'</span>':r.film==="has"?'<span class="dlhas">🎬 '+esc(L2("له فيديو","Has a video"))+'</span>':"",
+      const film=r=>r.film==="need"?'<span class="dlneed" title="'+esc(L2("أول تحدٍّ في الدرس، وليس له فيديو بعد","The lesson\'s first challenge, no video yet"))+'">🎥 '+esc(L2("يحتاج فيديو","Needs a video"))+'</span>':r.film==="needM"?'<span class="dlneed">📱 '+esc(L2("ناقص فيديو الموبايل","Phone video missing"))+'</span>':r.film==="needC"?'<span class="dlneed">🖥️ '+esc(L2("ناقص فيديو الكمبيوتر","Computer video missing"))+'</span>':r.film==="has"?'<span class="dlhas">🎬 '+esc(L2("له فيديو","Has a video"))+'</span>':"",
         hwBox=(r,on)=>'<label class="dlhw'+(on?" on":"")+'"><input type="checkbox" data-dlhw="'+x.d+'|'+r.id+'"'+(on?" checked":"")+'> 📝 '+esc(L2("واجب","Homework"))+'</label>',
         open=r=>'<button class="chip ghost" data-dlopen="'+r.m+'|'+r.i+'">'+esc(L2("افتح","Open"))+'</button>',
         head='<section class="dlday"><h3>'+esc(L2("يوم ","Day ")+num(x.d))+(picks.length?' <span class="dlhwn">📝 '+num(picks.length)+' / '+num(HW_MAX)+'</span>':'')+'</h3>';
@@ -2624,7 +2629,7 @@ function dlBind(el){const k=dlCity;
     const q=nx.length?sb.from("day_homework").upsert({city:k,day,items:nx,updated_at:new Date().toISOString()}):sb.from("day_homework").delete().eq("city",k).eq("day",day);
     const {error}=await q;if(error){ch.checked=!ch.checked;$("dlMsg").textContent=t().acErr;return}
     (dayHW[k]=dayHW[k]||{})[day]=nx;if(!nx.length)delete dayHW[k][day];$("dlMsg").textContent=t().adSaved;renderAdmin()});
-  const rows=()=>dlRows(k).flatMap(x=>x.rows.map(r=>[x.d,r.pn,r.w,r.i+1,r.tt,r.kind,r.ls?lessonName(r.ls,lessonsOf(r.m).indexOf(r.ls)+1):"",r.film==="need"?L2("يحتاج فيديو","needs a video"):r.film==="has"?L2("له فيديو","has a video"):"",((dayHW[k]||{})[x.d]||[]).includes(r.id)?L2("واجب","homework"):"",r.task]));
+  const rows=()=>dlRows(k).flatMap(x=>x.rows.map(r=>[x.d,r.pn,r.w,r.i+1,r.tt,r.kind,r.ls?lessonName(r.ls,lessonsOf(r.m).indexOf(r.ls)+1):"",r.film==="need"?L2("يحتاج فيديو","needs a video"):r.film==="needM"?L2("ناقص فيديو الموبايل","phone video missing"):r.film==="needC"?L2("ناقص فيديو الكمبيوتر","computer video missing"):r.film==="has"?L2("له فيديو","has a video"):"",((dayHW[k]||{})[x.d]||[]).includes(r.id)?L2("واجب","homework"):"",r.task]));
   if($("dlCsv"))$("dlCsv").onclick=()=>{const H=[L2("اليوم","Day"),L2("الجزء","Part"),L2("العالم","World"),L2("التحدي","Challenge"),L2("الاسم","Name"),L2("النوع","Kind"),L2("الدرس","Lesson"),L2("الفيديو","Video"),L2("الواجب","Homework"),L2("المهمة","Task")];
     const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',csv="﻿"+[H].concat(rows()).map(r=>r.map(q).join(",")).join("\r\n");
     const a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=u;a.download="robo-days-"+k+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
@@ -2648,9 +2653,9 @@ async function renderAdmin(){const c=t(),el=$("admin");if(!isStaff()){el.innerHT
           return '<tr><td class="gname"><button class="linkb" data-rep="'+k.id+'">'+esc(kidFull(k))+'</button></td>'+LV0.map((_,i)=>'<td class="gc g'+(S[i]||0)+'" title="'+esc(kidFull(k))+' · '+esc(t().level(num(i+1)))+'">'+(S[i]?"★".repeat(S[i]):"")+'</td>').join("")+'<td><b>'+num(d)+' / '+num(LV0.length)+'</b></td></tr>'}).join("")+'</tbody></table></div>'
       :'<p class="sub">'+esc(c.adGridEmpty)+'</p>')}
   if(adminTab==="days")body=dlBody();
-  if(adminTab==="lessons"){const W=ALLW.filter(m=>WORLD_META[m]&&WORLD_META[m].play);if(!W.includes(gridW))gridW=W[0];
+  if(adminTab==="lessons"){const W=ALLW.filter(m=>WORLD_META[m]&&WORLD_META[m].play);if(!W.includes(gridW))gridW=W[0];if(!ourVids)loadOurVids();
     body='<p class="sub">'+esc(c.adLessonsHelp)+'</p><div class="gctl"><label class="sub">'+esc(c.adWorld)+' <select id="lW">'+W.map(m=>'<option value="'+m+'"'+(m===gridW?" selected":"")+'>'+esc(wName(m)[0])+'</option>').join("")+'</select></label></div>'+
-      '<form class="aform" id="lsForm">'+lessonsOf(gridW).map((ls,j)=>{const k=gridW+"|"+ls.k,o=LESSON_OVR[k]||{};return '<fieldset class="lsrow"><legend>'+esc(lessonName(ls,j+1))+'</legend><label>'+esc(c.adVideo)+'<input dir="ltr" data-lv="'+esc(k)+'" value="'+esc(o.video||"")+'" placeholder="https://youtu.be/…  /  cf:VIDEO_ID@CUSTOMER"></label><label>'+esc(c.adPdf)+'<input dir="ltr" data-lp="'+esc(k)+'" value="'+esc(o.pdf||"")+'" placeholder="https://…pdf"></label><label class="lstext">'+esc(c.adText)+'<textarea rows="3" data-lt="'+esc(k)+'">'+esc(o.text||"")+'</textarea></label></fieldset>'}).join("")+
+      '<form class="aform" id="lsForm">'+lessonsOf(gridW).map((ls,j)=>{const k=gridW+"|"+ls.k,o=LESSON_OVR[k]||{};return '<fieldset class="lsrow"><legend>'+esc(lessonName(ls,j+1))+'</legend><label>'+esc(L2("🖥️ فيديو الكمبيوتر","🖥️ Computer video"))+'<input dir="ltr" data-lv="'+esc(k)+'" value="'+esc(o.video||"")+'" placeholder="r2:…  /  https://youtu.be/…"></label>'+ourVidPick("lv",k)+'<label>'+esc(L2("📱 فيديو الموبايل","📱 Phone video"))+'<input dir="ltr" data-lvm="'+esc(k)+'" value="'+esc(o.videoM||"")+'" placeholder="r2:…  /  https://youtu.be/…"></label>'+ourVidPick("lvm",k)+'<label>'+esc(c.adPdf)+'<input dir="ltr" data-lp="'+esc(k)+'" value="'+esc(o.pdf||"")+'" placeholder="https://…pdf"></label><label class="lstext">'+esc(c.adText)+'<textarea rows="3" data-lt="'+esc(k)+'">'+esc(o.text||"")+'</textarea></label></fieldset>'}).join("")+
       '<button class="btn lprim" type="submit">'+esc(c.adSave)+'</button><span class="amsg" id="lsMsg" role="status"></span></form>'}
   if(adminTab==="classes"){const W=ALLW.filter(m=>WORLD_META[m]&&WORLD_META[m].play);
     body='<form class="aform row" id="clAdd"><input id="clName" placeholder="'+esc(c.adClassName)+'" required><button class="btn lprim" type="submit">+ '+esc(c.adClassAdd)+'</button></form>'+
@@ -2673,10 +2678,11 @@ async function renderAdmin(){const c=t(),el=$("admin");if(!isStaff()){el.innerHT
   el.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){}b.textContent=c.adCopied});
   if($("adTeach"))$("adTeach").onchange=()=>{prog.all=$("adTeach").checked;saveProg();applyText()};
   if($("lW"))$("lW").onchange=()=>{gridW=$("lW").value;renderAdmin()};
+  el.querySelectorAll("[data-vpick]").forEach(sel=>sel.onchange=()=>{const [f,k]=sel.dataset.vpick.split("@"),box=el.querySelector("[data-"+f+'="'+k+'"]');if(box&&sel.value)box.value="r2:"+sel.value;sel.value=""});
   if(adminTab==="days")dlBind(el);
-  if($("lsForm"))$("lsForm").onsubmit=async e=>{e.preventDefault();const v=Object.assign({},LESSON_OVR),ok=u=>!u||/^(https:\/\/|cf:)/.test(u);let bad=false;
-    el.querySelectorAll("[data-lv]").forEach(i=>{const k=i.dataset.lv,vid=i.value.trim(),pdf=el.querySelector('[data-lp="'+k+'"]').value.trim(),txt=el.querySelector('[data-lt="'+k+'"]').value.trim().slice(0,3000);if(!ok(vid)||!ok(pdf))bad=true;if(vid||pdf||txt)v[k]={video:vid,pdf,text:txt};else delete v[k]});
-    if(bad){$("lsMsg").textContent="https:// …";return}
+  if($("lsForm"))$("lsForm").onsubmit=async e=>{e.preventDefault();const v=Object.assign({},LESSON_OVR),ok=u=>!u||/^(https:\/\/|cf:|r2:[a-z0-9]{8,32}$)/.test(u);let bad=false;
+    el.querySelectorAll("[data-lv]").forEach(i=>{const k=i.dataset.lv,vid=i.value.trim(),vidM=(el.querySelector('[data-lvm="'+k+'"]')||{value:""}).value.trim(),pdf=el.querySelector('[data-lp="'+k+'"]').value.trim(),txt=el.querySelector('[data-lt="'+k+'"]').value.trim().slice(0,3000);if(!ok(vid)||!ok(vidM)||!ok(pdf))bad=true;if(vid||vidM||pdf||txt)v[k]={video:vid,videoM:vidM,pdf,text:txt};else delete v[k]});
+    if(bad){$("lsMsg").textContent="https:// …  /  r2:…";return}
     const {error}=await sb.from("site_content").upsert({key:"lessons",value:v,updated_at:new Date().toISOString()});$("lsMsg").textContent=error?c.acErr:c.adSaved;if(!error)LESSON_OVR=v};
   if($("gCls"))$("gCls").onchange=()=>{gridCls=$("gCls").value;renderAdmin()};if($("gW"))$("gW").onchange=()=>{gridW=$("gW").value;renderAdmin()};
   el.querySelectorAll("[data-cldel]").forEach(b=>b.onclick=async()=>{if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent=c.adSure;return}
@@ -2743,6 +2749,9 @@ function specHTML(side){const c=t(),k=cityKey(),ak=ageKey(k),[a,b]=SPEC_COL[side
           '<aside class="sside">'+(play?'<button class="btn '+(open&&!nl?"lprim":"ghostb")+'" data-go="'+m+'">'+(nl?(needLogin(m)?c.gLoginCard:c.gPayCard):!open?c.lockedShort:done?c.reviewGo:nextOf(m)>0?c.contGo:c.startGo)+'</button>'+
             '<button class="chip ghost" data-course="'+m+'">'+esc(c.specOpenCourse)+'</button>'+(done?'<button class="cert-btn" data-cert="'+m+'">'+c.cert+'</button>':''):'<span class="sub">'+esc(c.planSoon)+'</span>')+'</aside></article>'}).join("")+'</section>').join("")+
     '<div class="legend">'+c.covLegend.map(x=>"<span>"+x+"</span>").join("")+'</div></div>'}
+let ourVids=null; /* our uploaded videos (/admin/videos), newest first, for «اختار من فيديوهاتنا» in admin › lessons */
+async function loadOurVids(){ourVids=[];if(!sb)return;try{const {data}=await sb.from("videos").select("id,title").eq("ready",true).order("created_at",{ascending:false});ourVids=data||[];if(adminTab==="lessons"&&view==="admin")renderAdmin()}catch(e){}}
+function ourVidPick(f,k){if(!ourVids||!ourVids.length)return "";return '<label class="sub">'+esc(L2("أو اختار من فيديوهاتنا المرفوعة","or pick one of our uploaded videos"))+' <select data-vpick="'+f+"@"+esc(k)+'"><option value="">…</option>'+ourVids.map(v=>'<option value="'+esc(v.id)+'">'+esc(v.title)+'</option>').join("")+'</select></label>'}
 function lessonsOf(m){const out=[];levelsOf(m).forEach((l,i)=>{const k=l.id||("g"+Math.floor(i/5));const last=out[out.length-1];if(last&&last.k===k)last.idx.push(i);else out.push({k,idx:[i]})});return out}
 function titlesOf(m){if(MINI[m])return MINI[m].map(l=>tl(l.t));if(!SK_WORLDS[m])return null;const o=mode;try{mode=m;return skt().titles||null}catch(e){return null}finally{mode=o}}
 function lessonName(ls,n){const c=t();if(ls.k==="P")return c.lsProject;if(ls.k==="F")return c.lsFix;if(/^g/.test(ls.k))return c.lsStage(num(n));return c.lesson(num(ls.k))}
@@ -2777,7 +2786,7 @@ Object.assign(T.en,{bossGo:"👾 Face the Boss",bossAgain:"Play again",bossLocke
 function courseHTML(m){const n=wName(m),lv=levelsOf(m),done=lv.filter((_,i)=>prog.solved[m][i]).length,nextI=nextOf(m),open=worldOpen(m),tt=titlesOf(m);
   return '<div class="cov" style="--wc:'+wColor(m)+'"><button class="linkb back" id="covBack">'+(lang==="ar"?"→ ":"← ")+esc(t().allCourses)+'</button>'+
    '<header class="covhead"><span class="world-icon big" aria-hidden="true">'+WORLD_META[m].icon+'</span><div class="covt"><h2>'+n[0]+'</h2><p class="sub">'+n[1]+'</p>'+
-    '<div class="world-meta"><div class="prog-bar" aria-hidden="true"><i style="width:'+Math.round(done/lv.length*100)+'%"></i></div><span>'+t().progress(num(done),num(lv.length))+'</span><span>'+t().starsOf(num(starsIn(m)),num(lv.length*2))+'</span></div></div>'+
+    '<div class="world-meta"><div class="prog-bar" aria-hidden="true"><i style="width:'+Math.round(done/lv.length*100)+'%"></i></div><span>'+t().progress(num(done),num(lv.length))+'</span><span>'+t().starsOf(num(starsIn(m)),num(lv.length*3))+'</span></div></div>'+
     '<div class="covact"><button class="chip ghost planbtn" data-plan>'+esc(t().planBtn)+'</button>'+(open&&nextI>=0?'<button class="btn lprim big" id="covGo">'+(done?t().contGo:t().startGo)+' ←</button>':'')+
      (solvedAll(m)?'<button class="cert-btn" data-cert="'+m+'">'+t().cert+'</button>':'')+
      (UNIT_TEST.uMouse.some(([w])=>w===m)&&utestOffer("uMouse")?'<button class="chip ghost" data-utest="uMouse">'+esc(t().utestBtn)+'</button>':'')+
@@ -2905,7 +2914,7 @@ function dayHTML(k){const days=daysOf(k),now=dayNow(k),day=days[now.d],N=days.le
       (done?'<span class="dok">✓</span>':vidBtn(nx)+'<button class="btn '+(p===firstP?"lprim":"ghostb dlater")+'" data-day="'+nx[0]+'" data-di="'+nx[1]+'"'+(now.wait?" disabled":"")+'>'+esc(L2("ابدأ ←","Start →"))+'</button>')+'</div>'};
   // one clear next step (28 Nov 2026 review: four equal «ابدأ» buttons): the first part not finished is the big button and is marked «التالي»
   const left=p=>day[p].some(([m,i])=>!((prog.solved[m]||[])[i]||passed(m,i))),firstP=DPARTS(k).find(left)||"";
-  const vidBtn=([m,i])=>{const ls=lessonsOf(m).find(x=>x.idx[0]===i),k=ls&&m+"|"+ls.k;const v=k&&(LESSON_OVR[k]||{}).video;return k&&(v||cityKey()!=="k")?'<button class="btn ghostb" data-vid="'+esc(k)+'" title="'+esc(v?L2("شاهد الشرح","Watch the explanation"):L2("اقرأ الشرح","Read the explanation"))+'">'+(v?"🎬":"📖")+'</button>':""};
+  const vidBtn=([m,i])=>{const ls=lessonsOf(m).find(x=>x.idx[0]===i),k=ls&&m+"|"+ls.k;const v=k&&vidOf(LESSON_OVR[k]);return k&&(v||cityKey()!=="k")?'<button class="btn ghostb" data-vid="'+esc(k)+'" title="'+esc(v?L2("شاهد الشرح","Watch the explanation"):L2("اقرأ الشرح","Read the explanation"))+'">'+(v?"🎬":"📖")+'</button>':""};
   const head=now.all?L2("🏆 أنهيت كل أيام المدينة!","🏆 You finished every day of the city!"):now.wait?L2("🎉 أحسنت! أنهيت اليوم "+num(now.d+1)+". اليوم التالي يفتح غدًا","🎉 Well done! You finished day "+(now.d+1)+". The next day opens tomorrow"):L2("يوم "+num(now.d+1)+" من "+num(N),"Day "+(now.d+1)+" of "+N);
   // older than this city (the placement rule): the entry test is offered here, on top, not under all the days (28 Nov 2026 review)
   const cto=!now.all&&!prog.all&&ctTarget(),ctTop=cto?'<div class="ctTop"><span aria-hidden="true">🚪</span><div><b>'+esc(t().ctPlanT(t().cityName[cto]))+'</b><p>'+esc(t().ctPlanP(t().cityName[k]))+'</p></div><button class="btn lprim" data-ct="1">'+esc(t().ctGo)+' ←</button></div>':"";
@@ -2920,7 +2929,7 @@ function bankPart(k,d,wait,next){const ok=bankOk(k,d);
     (ok?'<span class="dok">✓</span>':'<button class="btn '+(next?"lprim":"ghostb dlater")+'" data-bank="1"'+(wait?" disabled":"")+'>'+esc(L2("ابدأ ←","Start →"))+'</button>')+'</div>'}
 // the plan of a city run by days: every day with its three parts and their challenges (Youssef, 25 Nov 2026)
 // a lesson's explanation (🎬 video / 📖 reading, set in admin › lessons) shows beside the lesson's first challenge
-function lessonVid(m,i){const ls=lessonsOf(m).find(x=>x.idx[0]===i);return ls&&(cityKey()!=="k"||(LESSON_OVR[m+"|"+ls.k]||{}).video)?extrasHTML(m,ls,"pre"):""}
+function lessonVid(m,i){const ls=lessonsOf(m).find(x=>x.idx[0]===i);return ls&&(cityKey()!=="k"||vidOf(LESSON_OVR[m+"|"+ls.k]))?extrasHTML(m,ls,"pre"):""}
 function daysPlanHTML(k){const days=daysOf(k),now=dayNow(k),st=dayState(k),staff=!dayOn(k);
   const row=(day,p)=>{const L=day[p];if(!L.length)return "";const m0=L[0][0],ws=[...new Set(L.map(x=>x[0]))],dT=DAY_REV.includes(m0)?[dayT(k,p)[0],newHere(k)?["تمهيد","Warm-up"]:["مراجعة","Review"]]:dayT(k,p);
     return '<div class="srow"><span class="sico" aria-hidden="true">'+(p==="third"?WORLD_META[m0].icon:dayT(k,p)[0])+'</span><span class="sname">'+esc(L2(dT[1][0],dT[1][1]))+'<br><small class="sub">'+esc(ws.map(m=>wName(m)[0]).join(" · "))+'</small></span>'+
@@ -3834,7 +3843,15 @@ async function loadBoard(){const c=t(),band=ageBand(prog.age||8);const me=()=>'<
   box().innerHTML='<p class="sub">'+esc(c.gBoardLead(bandLabel(band)))+'</p>'+(rows.length?'<ol class="board">'+rows.map((r,i)=>'<li class="'+(r.mine?"mine":"")+'"><span class="rk">'+(i<3?["🥇","🥈","🥉"][i]:num(i+1))+'</span><span class="bav" style="--fr:'+frameOf(r.frame)+'">'+avEmoji(r.avatar)+'</span><b>'+esc(r.name)+(r.mine?' <small>('+esc(c.gYou)+')</small>':'')+'</b><span class="bxp">'+num(r.xp)+' '+esc(t().ptsWord)+'</span></li>').join("")+'</ol>':'<p class="sub">'+esc(c.gBoardEmpty)+'</p>'+me())}
 
 /* ===================== LESSON EXTRAS: video / animated explainer, PDF worksheet, quiz ===================== */
-let LESSON_OVR={};                 // {"sk2|5-1":{video:"https://…",pdf:"https://…"}} from site_content "lessons"
+let LESSON_OVR={};                 // {"sk2|5-1":{video:"https://…",videoM:"r2:…",pdf:"https://…"}} from site_content "lessons"
+/* two videos per lesson (Youssef, 15 Dec 2026: «هعمل فيديوهين لو المستخدم فى التليفون يظهرهله فيديو التليفون ولو بيستخدم الكمبيوتر يظهرله فيديو الكمبيوتر»):
+   «video» is the computer one and «videoM» the phone one. A phone (touch screen, short side under 700px) gets videoM, everything else
+   (computers, tablets) gets video; when a lesson has only one of the two, everyone gets that one. */
+function isPhoneDev(){try{return matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<700}catch(e){return false}}
+function vidOf(o){if(!o)return "";return (isPhoneDev()?(o.videoM||o.video):(o.video||o.videoM))||""}
+function lsOvr(k){const o=LESSON_OVR[k]||{},v=vidOf(o);return v===(o.video||"")?o:Object.assign({},o,{video:v})}
+/* for the staff list of days: has both / has one of the two / has none */
+function filmOf(o){o=o||{};return o.video&&o.videoM?"has":o.video?"needM":o.videoM?"needC":"need"}
 const VIDEO_TOKEN_URL="";          // optional: Cloudflare Worker that returns signed Stream tokens (see video-worker.js)
 const withMode=(m,fn)=>{const o=mode;try{mode=m;return fn()}finally{mode=o}};
 function freshOf(m,i){if(fastOpen(m,i)){const ls=lessonOf(m,i),seen=new Set(),out=[];ls.idx.filter(j=>j<=i&&(j===i||!prog.solved[m][j])).forEach(j=>freshOf0(m,j).forEach(b=>{if(!seen.has(b)){seen.add(b);out.push(b)}}));return out}return freshOf0(m,i)}
@@ -3843,7 +3860,7 @@ const lessonFresh=(m,ls)=>[...new Set(ls.idx.flatMap(i=>freshOf(m,i)))];
 const meanOf=b=>PY_C[b]?(lang==="ar"?PY_C[b].ar:PY_C[b].me):SK_BLOCKS[b]?(lang==="ar"?SK_BLOCKS[b].ar:SK_BLOCKS[b].me):t().gridMean[b]||"";
 const stepTx=(b,x)=>b==="sc_move"&&SK_STEP[mode]?x.replace("(10)","(1)"):x;
 const trOf=b=>SK_BLOCKS[b]&&lang==="ar"?stepTx(b,SK_BLOCKS[b].arb):"";
-function extrasHTML(m,ls,where){G();const k=m+"|"+ls.k,o=LESSON_OVR[k]||{},fr=lessonFresh(m,ls),c=t();
+function extrasHTML(m,ls,where){G();const k=m+"|"+ls.k,o=lsOvr(k),fr=lessonFresh(m,ls),c=t();
   if(where==="pre")return '<button class="stone xs vid'+(prog.vid[k]?" done":"")+'" data-vid="'+esc(k)+'" title="'+esc(c.xRead)+'" aria-label="'+esc(c.xRead)+'">'+(o.video?"🎬":"📖")+'</button>'+
     (o.pdf?'<a class="stone xs pdf" href="'+esc(o.pdf)+'" target="_blank" rel="noopener" title="'+esc(c.xPdf)+'" aria-label="'+esc(c.xPdf)+'">📄</a>':'');
   const q=prog.quiz[k];return fr.length?'<button class="stone xs quiz'+(q&&q.full?" done":"")+'" data-quiz="'+esc(k)+'" title="'+esc(c.xQuiz)+'" aria-label="'+esc(c.xQuiz)+'">❓</button>':''}
@@ -3863,7 +3880,7 @@ function gmVoice(){if(!gmYoung())return;const b=document.createElement("button")
 function gmClose(){gmHush();$("gm").hidden=true;$("gmCard").innerHTML="";clearInterval(sl&&sl.t);sl=null;clearInterval(wmT);if(view==="home")renderHome()}
 let sl=null,wmT=0;
 function openVid(k){return openRead(k)}
-function openVidOld(k){const {m,ls}=lessonByKey(k),o=LESSON_OVR[k]||{};if(o.video)return openRealVideo(k,o.video);
+function openVidOld(k){const {m,ls}=lessonByKey(k),o=lsOvr(k);if(o.video)return openRealVideo(k,o.video);
   const slides=withMode(m,()=>lessonFresh(m,ls).map(b=>({pill:blockPill(b),tr:trOf(b),mean:meanOf(b)})));sl={k,m,ls,slides,i:0,t:0};renderSlide();
   if(!reduce)sl.t=setInterval(()=>{if(sl&&sl.i<sl.slides.length-1){sl.i++;renderSlide()}},7000)}
 function renderSlide(){const c=t(),s=sl.slides[sl.i],last=sl.i===sl.slides.length-1;if(last)markVid(sl.k);
@@ -4542,7 +4559,7 @@ IDEAS.sk15=[
 ];
 const ideasHTML=(m,li)=>{const f=IDEAS[m]&&IDEAS[m][li];if(!f)return "";let cs;try{cs=f()}catch(e){console.warn(e);return ""}
   return '<section class="rdsec rdideas"><h3>📚 '+esc(L2("الفكرة بالصور","The idea in pictures"))+'</h3>'+cs.map((c,j)=>'<div class="idea"><div class="ipic">'+c.pic+'</div><div class="itx"><h4><span class="inum">'+num(j+1)+'</span><span aria-hidden="true">'+c.i+'</span> '+esc(c.t)+'</h4><p>'+esc(c.p)+'</p><p class="iex">'+esc(c.ex)+'</p></div></div>').join("")+'</section>'};
-async function openRead(k){const {m,ls}=lessonByKey(k),o=LESSON_OVR[k]||{},c=t();rdKey=k;show("lread");const el=$("lread");
+async function openRead(k){const {m,ls}=lessonByKey(k),o=lsOvr(k),c=t();rdKey=k;show("lread");const el=$("lread");
   const li=lessonsOf(m).findIndex(x=>x.k===ls.k),tt=titlesOf(m)||[],fr=withMode(m,()=>lessonFresh(m,ls).map(b=>({b,pill:blockPill(b),tr:trOf(b)||(lang==="ar"&&!PY_C[b]?GRID_AR[b]:""),mean:meanOf(b)})));
   const doList=ls.idx.map(i=>{const lv=levelsOf(m)[i],k2=lvKind(m,i);return '<li><span class="rdn">'+(k2==="ex"?"👀":k2==="fix"?"🔧":k2==="proj"?"🏆":num(i+1))+'</span>'+esc(tt[i]||t().level(num(i+1)))+(MINI[m]&&lv.say?'<small>'+esc(tl(lv.say))+'</small>':'')+rdPic(lv)+'</li>'}).join("");
   el.innerHTML='<button class="linkb back" id="rdBack">'+esc(c.rdBack)+'</button>'+
@@ -5107,21 +5124,21 @@ function miniWire(st,lv){const en=lang==="en",T2=(a,b)=>en?b:a,NS="http://www.w3
 const WL=(id,t,say,o)=>Object.assign({id,k:"wire",t:TX(t[0],t[1]),say:TX(say[0],say[1]),gems:[]},o);
 MINI.circG=[
   WL("1",["أول سلك ⚡","The first wire ⚡"],["سلك واحد ناقص! دوس على + البطارية، وبعدين على الرِّجل الطويلة للمبة","One wire is missing! Tap the battery's +, then the light's long leg"],
-    {parts:[["b","bat",180,240],["l","led",180,72]],pre:[["l:1","b:1"]],guide:[["b:0","l:0"]],learn:[["🔋 البطارية فيها الكهربا. ليها طرفين: الموجب (+) الأحمر، والسالب (−) الأسود.","🔋 The battery holds the electricity. It has two ends: plus (+), red, and minus (−), black."],    ["💡 اللمبة ليها رجلين: الرِّجل الطويلة هي الموجب (+)، والقصيرة هي السالب (−).","💡 The light has two legs: the long leg is plus (+), the short one is minus (−)."],    ["〰️ السلك هو طريق الكهربا. الكهربا بتخرج من + البطارية، وتعدّي في اللمبة، وترجع لـ − البطارية.","〰️ A wire is the path for electricity. It leaves the battery's +, passes through the light, and comes back to the battery's −."],    ["⭕ لو الطريق مقفول من غير ما يتقطع، اللمبة تنوّر. ده اسمه «دايرة مقفولة».","⭕ If the path is closed with no gap, the light shines. That's a «closed circuit»."]]}),
+    {parts:[["b","bat",180,240],["l","led",180,72]],pre:[["l:1","b:1"]],guide:[["b:0","l:0"]],learn:[["🔋 البطارية ليها طرفين: + و −.","🔋 The battery has two ends: + and −."],    ["💡 اللمبة ليها رجلين: الطويلة هي +.","💡 The light has two legs: the long one is +."],    ["⭕ الكهربا تخرج من +، وتعدّي في اللمبة، وترجع لـ −: دي «دايرة مقفولة»، واللمبة تنوّر.","⭕ Electricity leaves +, passes through the light and comes back to −: that's a «closed circuit», and the light shines."]]}),
   WL("1",["نوّر اللمبة 💡","Light it up 💡"],["سلكين: + البطارية مع الرِّجل الطويلة، والرِّجل القصيرة مع − البطارية","Two wires: the battery's + to the long leg, the short leg to the battery's −"],
     {parts:[["b","bat",180,240],["l","led",180,72,{c:"#FFC93C"}]],guide:[["b:0","l:0"],["l:1","b:1"]]}),
   WL("1",["لمبة خضرا 💚","A green light 💚"],["وصّلها لوحدك: من + لحد − من غير ما الطريق يتقطع","Wire it on your own: from + to − with no gap in the path"],
     {parts:[["b","bat",200,240],["l","led",120,70,{c:"#2FD36B"}]]}),
   WL("2",["اللمبة متلفّة 🙃","The light is turned round 🙃"],["المرة دي الرِّجل الطويلة على الناحية التانية. دوّر على + اللمبة ووصّلها بـ + البطارية","This time the long leg is on the other side. Find the light's + and join it to the battery's +"],
-    {parts:[["b","bat",180,240],["l","led",180,72,{c:"#4C97FF",flip:1}]],learn:[["🙃 اللمبة ممكن تكون متلفّة، فالرِّجل الطويلة تبقى على الناحية التانية.","🙃 A light can be turned round, so its long leg is on the other side."],    ["🔎 دايمًا دوّر على الرِّجل الطويلة: جنبها علامة +، ودي اللي تروح لـ + البطارية.","🔎 Always look for the long leg: it has a + beside it, and it goes to the battery's +."],    ["🚫 لو وصّلتها بالعكس، الكهربا مش هتعدّي واللمبة مش هتنوّر.","🚫 Wired backwards, the current won't pass and the light stays off."]]}),
+    {parts:[["b","bat",180,240],["l","led",180,72,{c:"#4C97FF",flip:1}]],learn:[["🙃 اللمبة ممكن تكون متلفّة، فالرِّجل الطويلة تبقى على الناحية التانية.","🙃 A light can be turned round, so its long leg is on the other side."],    ["🔎 دوّر على الرِّجل الطويلة اللي جنبها +، ووصّلها بـ + البطارية.","🔎 Find the long leg with the + beside it, and join it to the battery's +."]]}),
   WL("2",["الجرس 🔔","The bell 🔔"],["الجرس زي اللمبة: الكهربا تعدّي فيه فيرن. وصّل الطريق","A bell is like a light: current passes through it and it rings. Close the path"],
     {parts:[["b","bat",180,240],["z","bell",180,80]],learn:[["🔔 الجرس بيرن لما الكهربا تعدّي فيه.","🔔 A bell rings when electricity passes through it."],    ["↔️ ليه طرفين زي اللمبة، بس مالوش + و −: أي طرف ينفع.","↔️ It has two ends like the light, but no + or −: either end works."]]}),
   WL("2",["المروحة 🌀","The fan 🌀"],["الموتور بيلف لما الكهربا تعدّي فيه. خلّي المروحة تلف","A motor spins when current passes through it. Make the fan spin"],
     {parts:[["b","bat",180,240],["f","fan",180,80]],learn:[["🌀 الموتور (المحرّك) بيلف لما الكهربا تعدّي فيه. المروحة متركّبة على موتور.","🌀 A motor spins when electricity passes through it. The fan sits on a motor."],    ["🔄 لو قلبت السلكين، الموتور بيلف في الاتجاه التاني.","🔄 Swap its two wires and the motor spins the other way."]]}),
   WL("3",["المفتاح 🎚","The switch 🎚"],["المفتاح بيقطع الطريق أو يوصّله. وصّل البطارية والمفتاح واللمبة في طريق واحد، وبعدين دوس على المفتاح","A switch breaks or closes the path. Put the battery, the switch and the light on one path, then tap the switch"],
-    {parts:[["b","bat",180,245],["s","sw",280,140],["l","led",120,70,{c:"#FF4D4D"}]],swOpen:1,learn:[["🎚 المفتاح زي الباب في طريق الكهربا.","🎚 A switch is like a door on the electricity's path."],    ["🚪 مفتوح: الطريق مقطوع، والكهربا مش بتعدّي. مقفول: الطريق كامل، والكهربا بتعدّي.","🚪 Open: the path is broken and no current passes. Closed: the path is whole and the current passes."],    ["👆 دوس على المفتاح عشان تفتحه أو تقفله.","👆 Tap the switch to open or close it."]]}),
+    {parts:[["b","bat",180,245],["s","sw",280,140],["l","led",120,70,{c:"#FF4D4D"}]],swOpen:1,learn:[["🎚 المفتاح زي الباب: مفتوح يقطع الطريق، ومقفول يوصّله.","🎚 A switch is like a door: open, it breaks the path; closed, it joins it."],    ["👆 دوس على المفتاح عشان تفتحه أو تقفله.","👆 Tap the switch to open or close it."]]}),
   WL("3",["المقاومة بتحمي اللمبة 🛡","The resistor protects the light 🛡"],["المقاومة بتقلّل الكهربا عشان اللمبة متتحرقش. حطّها في الطريق قبل اللمبة","A resistor lets less current through so the light doesn't burn. Put it on the path before the light"],
-    {parts:[["b","bat",180,245],["r","res",270,140],["l","led",120,70,{c:"#FFFFFF"}]],learn:[["🛡 المقاومة بتقلّل الكهربا اللي بتعدّي في الطريق.","🛡 A resistor lets less electricity through the path."],    ["🔥 اللمبة الصغيرة (LED) لو خدت كهربا كتير بتتحرق. عشان كده بنحط المقاومة في نفس الطريق معاها.","🔥 A small light (LED) burns out with too much electricity. That's why we put a resistor on the same path."],    ["↔️ المقاومة مالهاش + و −: أي طرف ينفع.","↔️ A resistor has no + or −: either end works."]]}),
+    {parts:[["b","bat",180,245],["r","res",270,140],["l","led",120,70,{c:"#FFFFFF"}]],learn:[["🛡 المقاومة بتقلّل الكهربا، عشان اللمبة الصغيرة متتحرقش.","🛡 A resistor lets less electricity through, so the small light doesn't burn out."],    ["↔️ مالهاش + و −: أي طرف ينفع.","↔️ It has no + or −: either end works."]]}),
   WL("P",["مشروع: كشّاف روبو 🔦","Project: Robo's torch 🔦"],["بطارية ومفتاح ومقاومة ولمبة، كلهم في طريق واحد. وبعدين اقفل المفتاح والكشّاف ينوّر","A battery, a switch, a resistor and a light, all on one path. Then close the switch and the torch shines"],
     {parts:[["b","bat",180,252],["s","sw",292,178],["r","res",232,58],["l","led",92,78,{c:"#FFF4B0"}]],swOpen:1})];
 MINI.circJ=[
@@ -5697,7 +5714,7 @@ MINI.appt=[
   AP("apP","مشروع: تطبيق سؤال وجواب","Project: a quiz app","سؤال و3 إجابات، ثم على موبايلك","A question and 3 answers, then on your phone","P")];
 
 MINI.mouse=[
-  MT({id:"1",k:"tap",pics:["⭐"],target:"⭐"},"دوس على النجمة","Click the star","حرّك الماوس (Mouse) لحد النجمة، وبعدين دوس (Click) مرة واحدة","Move the mouse to the star and click once"),
+  MT({id:"1",k:"tap",pics:["⭐"],target:"⭐"},"دوس على النجمة","Tap the star","دوس على النجمة مرة واحدة، بصباعك أو بالماوس (Click)","Tap or click the star once, with your finger or the mouse"),
   MT({id:"1",k:"tap",pics:["🐶","🐰","🐱"],target:"🐱"},"فين القطة؟","Where's the cat?","دوس على القطة 🐱","Click the cat 🐱"),
   MT({id:"1",k:"tap",pics:["🍎","🍌","🍇","🍓"],target:"🍌"},"فين الموزة؟","Where's the banana?","دوس على الموزة 🍌","Click the banana 🍌"),
   MT({id: "1", k: "tap", pics: ["🌙", "⭐", "☀️", "☁️"], target: "☀️"},"فين الشمس؟","Where's the sun?","دوس على الشمس ☀️","Click the sun ☀️"),
@@ -5719,9 +5736,9 @@ MINI.mouse=[
   MT({id:"4",k:"pop",n:10,move:true,secs:30},"🏆 تحدي: بلالين سريعة","🏆 Challenge: fast balloons","10 بلالين بيطيروا، و30 ثانية بس!","10 flying balloons and only 30 seconds!"),
   /* the project in three steps (Youssef, 26 Nov 2026: «ارسم لوحة تحدي، وخليه يتكلم تحدي مختلف، وتحدي يجمع بين الاتنين»), each new
      tool shown with an arrow in the lab first */
-  MT({id:"P",k:"lab",tool:"jr",task:"jDa"},"ارسم لوحة 🎨","Paint a picture 🎨","ارسم خلفية من عندك بالماوس","Paint a backdrop of your own with the mouse"),
+  MT({id:"P",k:"lab",tool:"jr",task:"jDa"},"ارسم لوحة 🎨","Paint a picture 🎨","ارسم خلفية من عندك بصباعك أو بالماوس","Paint a backdrop of your own with your finger or the mouse"),
   MT({id:"P",k:"lab",tool:"jr",task:"jDb"},"روبو يتكلم 💬","Robo talks 💬","ركّب 🚩 و💬 عشان روبو يقول كلام","Snap 🚩 and 💬 so Robo says something"),
-  MT({id:"P",k:"lab",tool:"jr",task:"jD"},"مشروع: ارسم لوحتك بالماوس 🎨","Project: paint your picture with the mouse 🎨","ارسم خلفية من عندك بالماوس، وخلّي روبو يقول اسم لوحتك","Paint a backdrop of your own, and Robo says its name")];
+  MT({id:"P",k:"lab",tool:"jr",task:"jD"},"مشروع: ارسم لوحتك 🎨","Project: paint your picture 🎨","ارسم خلفية من عندك بصباعك أو بالماوس، وخلّي روبو يقول اسم لوحتك","Paint a backdrop of your own, and Robo says its name")];
 MINI.order=[
   MT({id:"1",k:"seq",frames:["🌱","🌿","🌳"]},"الشجرة بتكبر","The tree grows","رتّب الصور (Sequence): الأول، وبعدين، وفي الآخر","Put the pictures in order: first, then, last"),
   MT({id:"1",k:"tile",pic:"🦁",n:2},"صلّح صورة الأسد","Fix the lion","الصورة اتلخبطت! دوس على حتتين عشان تبدّل مكانهم لحد ما الأسد يرجع","The picture got mixed up! Tap two pieces to swap them until the lion is back"),
@@ -5964,8 +5981,10 @@ const LAB_OF={undefined:"circuits",ard:"arduino","3d":"3d",jr:"junior",web:"web"
 const ytIdOf=u=>{try{const x=new URL(u);if(/(^|\.)youtu\.be$/.test(x.hostname))return x.pathname.slice(1).split("/")[0]||null;if(!/(^|\.)youtube\.com$/.test(x.hostname))return null;
   return x.searchParams.get("v")||((x.pathname.match(/^\/(shorts|embed|live)\/([\w-]{6,})/)||[])[2])||null}catch(e){return null}};
 function labVideoBtn(bar,tool){if(!bar)return;const key="lab:"+(LAB_OF[tool]||tool);
-  (labVids||(labVids=fetch(SB_URL+"/rest/v1/lab_videos?select=key,url",{headers:{apikey:SB_KEY}}).then(r=>r.ok?r.json():[]).catch(()=>[]))).then(L=>{
-    const row=(L||[]).find(x=>x.key===key),r2=row&&(row.url.match(/^r2:([a-z0-9]{8,32})$/)||[])[1],id=row&&(r2||ytIdOf(row.url));if(!id||!bar.isConnected||bar.querySelector(".labvid"))return;
+  /* a tour can have a phone video too (url_m, migration 104): the phone gets it, anything else the computer one (vidOf) */
+  const labGet=q=>fetch(SB_URL+"/rest/v1/lab_videos?select="+q,{headers:{apikey:SB_KEY}}).then(r=>r.ok?r.json():null);
+  (labVids||(labVids=labGet("key,url,url_m").then(L=>L||labGet("key,url")).then(L=>L||[]).catch(()=>[]))).then(L=>{
+    const row0=(L||[]).find(x=>x.key===key),u=row0?vidOf({video:row0.url||"",videoM:row0.url_m||""}):"",row=u&&{url:u},r2=row&&(row.url.match(/^r2:([a-z0-9]{8,32})$/)||[])[1],id=row&&(r2||ytIdOf(row.url));if(!id||!bar.isConnected||bar.querySelector(".labvid"))return;
     const vsrc=r2?"/play.html?v="+r2+"&autoplay=1"+(lang==="en"?"&lang=en":""):"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?rel=0&modestbranding=1&autoplay=1";
     const b=document.createElement("button");b.type="button";b.className="btn labvid";b.textContent=L2("🎬 شرح المعمل","🎬 How the lab works");
     b.onclick=()=>gmOpen('<div class="labvidbox"><h2>'+esc(L2("🎬 شرح المعمل","🎬 How the lab works"))+'</h2><div class="labvidfr"><iframe src="'+vsrc+'" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="gmacts"><button class="btn lprim" type="button" onclick="gmClose()">'+esc(L2("فهمت، يلا نجرّب","Got it, let's try"))+'</button></div></div>');
@@ -6222,7 +6241,7 @@ function renderTrStrip(){const el=$("trStrip");if(!el)return;if(lang!=="ar"||isP
   if(trTab&&!groups[trTab])trTab=null;
   el.innerHTML='<div class="trhead"><b>'+esc(t().trStripT)+'</b><div class="trtabs" role="tablist">'+order.map(c=>'<button role="tab" class="trtab'+(c===trTab?' on':'')+'" aria-selected="'+(c===trTab)+'" data-trc="'+c+'" style="--cc:'+(SK_COL[c]||"#4C97FF")+'"><i></i>'+esc(TR_CAT[c]||c)+'</button>').join("")+'</div></div>'+(trTab?'<div class="trlist">'+groups[trTab].join("")+'</div>':'<small class="trhint">دوس على أي قسم عشان تشوف ترجمة بلوكاته 👆</small>');
   el.querySelectorAll("[data-trc]").forEach(btn=>btn.onclick=()=>{trTab=trTab===btn.dataset.trc?null:btn.dataset.trc;renderTrStrip()})}
-function loginNudge(after3){const c=t();const msg=after3&&dayOn(cityKey())?L2("أحسنت! أول ٣ أيام في رحلة روبو مفتوحة بدون تسجيل دخول. سجّل دخولك مجانًا دلوقتي عشان تكمّل من اليوم الرابع وتحفظ نجومك وتقدّمك!","Awesome! The first 3 days of Robo's Journey are open without signing in. Sign in for free now to continue from Day 4 and save your stars and progress!"):c.gLoginNeed;gmOpen('<span class="robo-art" data-mood="happy" style="width:86px" aria-hidden="true"></span><h2>🔑</h2><p>'+esc(msg)+'</p><div class="gmacts"><button class="btn lprim" id="lnGo">'+esc(LT().login)+'</button><button class="chip ghost" id="gmX">'+esc(c.xClose)+'</button></div>');
+function loginNudge(after3){const c=t();const msg=after3&&dayOn(cityKey())&&dayState(cityKey()).done<GUEST_FREE_DAYS?L2("المستوى ده من الأيام الجاية في رحلتك 🗺️. كمّل مهام النهارده، ولما تخلّص أول ٣ أيام سجّل دخولك مجانًا عشان تكمّل وتحفظ نجومك.","This level is from a later day of your journey 🗺️. Finish today's missions, and after the first 3 days sign in for free to keep going and save your stars."):after3&&dayOn(cityKey())?L2("أحسنت! أول ٣ أيام في رحلة روبو مفتوحة بدون تسجيل دخول. سجّل دخولك مجانًا دلوقتي عشان تكمّل من اليوم الرابع وتحفظ نجومك وتقدّمك!","Awesome! The first 3 days of Robo's Journey are open without signing in. Sign in for free now to continue from Day 4 and save your stars and progress!"):c.gLoginNeed;gmOpen('<span class="robo-art" data-mood="happy" style="width:86px" aria-hidden="true"></span><h2>🔑</h2><p>'+esc(msg)+'</p><div class="gmacts"><button class="btn lprim" id="lnGo">'+esc(LT().login)+'</button><button class="chip ghost" id="gmX">'+esc(c.xClose)+'</button></div>');
   $("lnGo").onclick=()=>{gmClose();acctTab="login";show("acct")};$("gmX").onclick=gmClose}
 /* ---------- Hour of Code: 10 short puzzles from several worlds, then a certificate ---------- */
 // the Hour of Code depends on age: Robo Junior up to 7, Scratch (Robo Block) 8–12, then Python or electric circuits
@@ -7110,11 +7129,32 @@ async function ttsSpeakNative(N,txt,ar,P){
   if(ar&&ttsNativeLangs.length&&!ttsNativeLangs.some(l=>/^ar/i.test(l))){ttsNoArabic();return}
   try{await N.stop()}catch(e){}
   try{await N.speak({text:txt,lang:ar?(ttsNativeLangs.find(l=>/^ar-EG/i.test(l))||ttsNativeLangs.find(l=>/^ar/i.test(l))||"ar"):"en-US",rate:P?P[5]:.95,pitch:P?Math.max(.1,P[4]):1,volume:1,category:"ambient"})}catch(e){if(ar)ttsNoArabic()}}
+/* Youssef's own voice for the task lines (review, 16 Dec 2026: the 5–7 city can't read, and many devices have no Arabic voice).
+   /assets/vo/index.json maps a line's letters to its mp3 (scripts/vo-index.mjs builds it from the files in /assets/vo/<city>/);
+   a line with a recording plays it, every other line keeps the generated voice. */
+const VO={map:null};const voKey=s=>String(s||"").replace(/[^\u0600-\u06FF0-9A-Za-z]+/g,"");
+try{fetch("/assets/vo/index.json").then(r=>r.ok?r.json():{}).then(m=>{VO.map=m||{}},()=>{VO.map={}})}catch(e){VO.map={}}
+async function voPlay(txt){const f=VO.map&&VO.map[voKey(txt)];if(!f)return false;
+  try{if(ttsAz.au)ttsAz.au.pause();try{speechSynthesis.cancel()}catch(e){}const a=new Audio(f);ttsAz.au=a;await a.play();return true}catch(e){return false}}
+/* English in Kokoro (Youssef, 16 Dec 2026: «عاوز الاصوات اللى بالانجليزى فى الموقع سواء جوله او نطق للاطفال تكون معموله ب KOKORO»,
+   «وخصوصا روبو جونيور»): every English sentence the site says by itself (tours, the tasks Robo reads out) is recorded once with
+   Kokoro (voice af_heart) by scripts/kokoro, and kept on R2 as /assets/voice/en/<key>.mp3, the key made from the sentence.
+   English with no recording (a child's own «say» text) goes on as before. Same code as legacy/src/lab/kokoro-voice.js:
+   kkNorm must stay the same in both (scripts/kokoro/collect.mjs checks it). */
+const kkNorm=s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/[«»"“”]/g, '').replace(/\uFE0F/g, '').replace(/\s+/g, ' ').trim();
+const KKL={base:/(^|\.)roboegypt\.com$|\.workers\.dev$/.test(location.hostname)?"":"https://roboegypt.com",keys:null};
+async function kkLibUrl(txt){try{const t=kkNorm(txt);if(!t||!(window.crypto&&crypto.subtle))return null;
+  if(!KKL.keys)KKL.keys=fetch(KKL.base+"/assets/voice/en/index.json").then(r=>r.ok?r.json():null).then(j=>new Set((j&&j.keys)||[])).catch(()=>{KKL.keys=null;return null});
+  const S=await KKL.keys;if(!S)return null;const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("en|"+t));
+  const k=[...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join("");return S.has(k)?KKL.base+"/assets/voice/en/"+k+".mp3":null}catch(e){return null}}
+async function kkLibSay(txt){const u=await kkLibUrl(txt);if(!u)return false;
+  try{if(ttsAz.au)ttsAz.au.pause();const a=new Audio(u);ttsAz.au=a;await a.play();return true}catch(e){return e&&e.name==="NotAllowedError"?"blocked":false}}
 /* natural voices (Youssef, 13 Nov 2026: «add Azure for the dialects»): when online, the sentence is spoken by Azure's Egyptian
    voices (Shakir / Salma) or English ones, through our edge function «tts», which makes each sentence once and keeps the mp3.
    Offline, no key yet, or any error: the device's own voices below, as before. */
 const ttsAz={off:false,cache:new Map(),au:null};
 async function ttsAzure(txt,voice,ar){
+  if(!ar&&(!voice||voice==="guide")){const k=await kkLibSay(txt);if(k)return k}   // English: its Kokoro recording first (above)
   if(ttsAz.off||!navigator.onLine||!txt||txt.length>200)return false;
   const k=(ar?"ar":"en")+"|"+(voice||"man")+"|"+txt;let url=ttsAz.cache.get(k);
   if(!url){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),6000);
@@ -7123,7 +7163,8 @@ async function ttsAzure(txt,voice,ar){
     catch(e){return false}finally{clearTimeout(t)}}
   try{if(ttsAz.au)ttsAz.au.pause();const a=new Audio(url);ttsAz.au=a;await a.play();return true}catch(e){return e&&e.name==="NotAllowedError"?"blocked":false}}   // blocked: the phone waits for a first tap; the device voice would be blocked too
 function ttsSpeak(txt,voice,lng){const ar=lng==="ar"||(lng!=="en"&&/[\u0600-\u06FF]/.test(txt));
-  ttsAzure(String(txt||"").replace(/\s+/g," ").trim(),voice,ar).then(ok=>{if(!ok)ttsDevice(txt,voice,lng)})}
+  (ar?voPlay(txt):Promise.resolve(false)).then(rec=>{if(rec)return;   // Arabic: Youssef's recording first (above)
+  ttsAzure(String(txt||"").replace(/\s+/g," ").trim(),voice,ar).then(ok=>{if(!ok)ttsDevice(txt,voice,lng)})})}
 /* offline English with Kokoro (Youssef, 9 Dec 2026: «ممكن نخليها في روبو بلوك» → «ok»): when Azure can't answer (no internet,
    no key, the day's budget) and the sentence is English, Robo Montage's on-device voice (Kokoro 82M, Apache-2.0) speaks it
    instead of the device's own voices, but only once that voice was downloaded (flag «robo-tts», set by Robo Montage's
@@ -7168,6 +7209,10 @@ function youngKid() {
 let au = null, azOff = false, vgen = 0;
 async function say(text, lang = 'ar') {
   stopVoice(); const g = vgen, t = String(text || '').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim(); if (!t) return;
+  if (lang === 'en') {   // the Kokoro recording of this English sentence (see kkLibUrl above; tour.js does the same)
+    const u = await kkLibUrl(text); if (g !== vgen) return;
+    if (u) { try { au = new Audio(u); await au.play(); return; } catch (e) { if (g !== vgen) return; } }
+  }
   if (!azOff && navigator.onLine && t.length <= 200) {
     try {
       const r = await fetch(SB_URL + '/functions/v1/tts', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY }, body: JSON.stringify({ text: t, voice: 'guide', lang }) });
@@ -9326,8 +9371,6 @@ const SK_WORLDS={sk2:SK_LEVELS_C5,sk6:SK6,sk7:SK7,sk8:SK8,sk9:SK9,sk10:SK10,sk11
    hands-on level. Level indexes don't change, so saved progress stays valid. ---------- */
 const THEORY={circ1:8,circ2:3,d3a:3,d3b:2,ardk:3,ardb:3,ard:2,ai1:3,ai2:2};
 const THEORY_TX={
- circG:{ar:["⚡ الكهربا زي المية في الخرطوم: بتخرج من موجب البطارية (+)، وتمشي في السلك، وترجع لسالب البطارية (−).","🔁 لو الطريق مقفول ومفيهوش قطع، اللمبة تنوّر والجرس يرن. ده اسمه «دايرة مقفولة».","✂️ لو الطريق اتقطع في أي حتة، الكهربا تقف واللمبة تطفي."],
-       en:["⚡ Electricity is like water in a hose: it leaves the battery's +, runs along the wire and comes back to −.","🔁 If the path is closed with no gap, the light shines and the bell rings. That's a «closed circuit».","✂️ If the path is broken anywhere, the current stops and the light goes off."]},
  circ1:{ar:["🤖 الروبوت آلة بتحس 👀 وبتفكّر 🧠 وبتتحرك 🦿 لوحدها.","🔋 الروبوت بياخد طاقته من البطارية، زي ما إحنا بناخد طاقتنا من الأكل.","🏭 فيه روبوتات في المصانع والبيوت والمستشفيات، وحتى في الفضاء.","🛠️ علشان تعمل روبوت: تصمّم الجسم، وتوصّل الدوائر، وتبرمجه. وهنبدأ بالدوائر!"],
         en:["🤖 A robot is a machine that senses 👀, thinks 🧠 and moves 🦿 on its own.","🔋 A robot gets its energy from a battery, the way we get ours from food.","🏭 Robots work in factories, homes, hospitals and even space.","🛠️ To build a robot: design the body, wire the circuits, program it. We start with circuits!"]},
  circ2:{ar:["🦾 فيه روبوتات صناعية، ودرون توصيل، وروبوتات فضاء وطب.","👁️ الحساس زي العين، والمتحكم زي المخ، والموتور زي العضلات، والبطارية زي الأكل.","🛠️ خطوات أي روبوت: تصميم 3D، ودوائر، وبرمجة، وفي الآخر تجربة وتصليح."],
@@ -10287,7 +10330,7 @@ function renderCert(){
   const m=certWorld,isH=m==="hoc",name=prog.name||t().namePh,wn=isH?t().hocName:t().worlds[m][0],dir=lang==="ar"?"rtl":"ltr";
   const col={arrows:"#FFBF00",ar:"#4C97FF",en:"#59C059",sk2:"#9966FF",sk6:"#CF63CF",sk7:"#0FBD8C",sk8:"#FF6680",sk9:"#5CB1D6",sk10:"#FF8C1A",sk11:"#59C059",sk12:"#5CB1D6",sk13:"#FFBF00",sk14:"#FF6680",sk15:"#4C97FF",py:"#3776AB",py2:"#306998",pyg:"#E8A200",pyai:"#8B3DF5",py4:"#1E5A8A",hoc:"#7b5cff",mouse:"#FF6680",snap:"#FFAB19",order:"#0FBD8C"}[m];
   const d=new Date().toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{year:"numeric",month:"long",day:"numeric"});
-  const st=num(isH?HOC.reduce((a,[w,i])=>a+((prog.solved[w]||[])[i]||0),0):starsIn(m)),tot=num(isH?HOC.length*2:levelsOf(m).length*2);
+  const st=num(isH?HOC.reduce((a,[w,i])=>a+lvStars((prog.solved[w]||[])[i]),0):starsIn(m)),tot=num(isH?HOC.length*3:levelsOf(m).length*3);
   $("paper").innerHTML='<svg viewBox="0 0 800 560" role="img" aria-label="'+esc(t().certTitle)+'" direction="'+dir+'" font-family="Baloo Bhaijaan 2, Cairo, sans-serif">'+
    '<rect width="800" height="560" rx="24" fill="#fffdf5"/>'+
    '<rect x="18" y="18" width="764" height="524" rx="18" fill="none" stroke="'+col+'" stroke-width="10"/>'+
@@ -10399,7 +10442,7 @@ window.__bibo={
   // for scripts/day-shots.mjs (13 Dec 2026): every day's challenges, a staff account to open them like a trainer, admin › days
   dayList:()=>CITY_KEYS.flatMap(k=>(daysAt(k,dayVerNew(k))||[]).map((day,d)=>({k,d:d+1,day}))),set testProfile(v){sbProfile=v},
   get running(){return running},set running(v){running=v},isPy,
-  adminDays:k=>{adm=adm||{st:[],pr:{},cl:[],pg:{}};adminTab="days";dlCity=k;dlShow="all";show("admin");return renderAdmin()},
+  dayManifest,adminDays:k=>{adm=adm||{st:[],pr:{},cl:[],pg:{}};adminTab="days";dlCity=k;dlShow="all";show("admin");return renderAdmin()},
   openPaint,roboURL,get PN(){return PN},staffOpen,isLab,isStaff,needLogin,show,get cloudKid(){return cloudKid},get kids(){return kids},get view(){return view},get ALLW(){return ALLW},get WORLD_META(){return WORLD_META},blockRules,storyOpen,storyCheck,get story(){return story},celebrate,confetti,play,get LEAD(){return LEAD},set testUser(v){sbUser=v},paintLeaders,badgeList,chCode,chParse,renderMe,get meTab(){return meTab},set meTab(v){meTab=v},fastOn,fastOpen,levelOpen,lessonsOf,ensurePlace,countryMap,theoryDone,bossOpen,BOSS,get kidAccess(){return kidAccess},set kidAccess(v){kidAccess=v},needPay,openLevel,levelsOf,MINI,worldOpen,ctTarget,ctQuestions,ctPuzzles,ctStart,ctSkip,homeCity,get ct(){return ct},get prog(){return prog},get miniWs(){return miniWs},qzRight:()=>qz.qs[qz.i].opts.findIndex(o=>o.ok),gain,openVid,openQuiz,openMe,get LESSON_OVR(){return LESSON_OVR},set LESSON_OVR(v){LESSON_OVR=v},loadSolution:()=>loadSolution(),get hoc(){return hoc},ARROW_LEVELS,TURN_LEVELS,get ws(){return ws},get sk(){return sk},
   dump(){const TX={sk2:SKT,sk6:SKT6,sk7:SKT7,sk8:SKT8,sk9:SKT9,sk10:SKT10,sk11:SKT11,sk12:SKT12,sk13:SKT13,sk14:SKT14,sk15:SKT15,py:SKTPY,py2:SKTPY2,pyg:SKTPYG,py4:SKTPY4,pyai:SKTPYAI};
     return Object.keys(SK_WORLDS).filter(w=>TX[w]).map(w=>({w,levels:SK_WORLDS[w].map((l,i)=>({i:i+1,id:l.id,title:TX[w].ar.titles[i],hint:TX[w].ar.hints[i],titleEn:TX[w].en.titles[i],
