@@ -7141,20 +7141,22 @@ async function voPlay(txt){const f=VO.map&&VO.map[voKey(txt)];if(!f)return false
    Kokoro (voice af_heart) by scripts/kokoro, and kept on R2 as /assets/voice/en/<key>.mp3, the key made from the sentence.
    English with no recording (a child's own «say» text) goes on as before. Same code as legacy/src/lab/kokoro-voice.js:
    kkNorm must stay the same in both (scripts/kokoro/collect.mjs checks it). */
-const kkNorm=s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/[«»"“”]/g, '').replace(/\uFE0F/g, '').replace(/\s+/g, ' ').trim();
+const kkNorm=s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/[«»"“”]/g, '').replace(/\uFE0F/g, '').replace(/\s+/g, ' ').replace(/ ([.,!?;:])/g, '$1').trim();
 const KKL={base:/(^|\.)roboegypt\.com$|\.workers\.dev$/.test(location.hostname)?"":"https://roboegypt.com",keys:null};
 async function kkLibUrl(txt){try{const t=kkNorm(txt);if(!t||!(window.crypto&&crypto.subtle))return null;
   if(!KKL.keys)KKL.keys=fetch(KKL.base+"/assets/voice/en/index.json").then(r=>r.ok?r.json():null).then(j=>new Set((j&&j.keys)||[])).catch(()=>{KKL.keys=null;return null});
   const S=await KKL.keys;if(!S)return null;const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("en|"+t));
   const k=[...new Uint8Array(d)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join("");return S.has(k)?KKL.base+"/assets/voice/en/"+k+".mp3":null}catch(e){return null}}
-async function kkLibSay(txt){const u=await kkLibUrl(txt);if(!u)return false;
+async function kkLibSay(txt){const u=await kkLibUrl(txt);if(!u)return null;   // null: no recording; false: it did not load
   try{if(ttsAz.au)ttsAz.au.pause();const a=new Audio(u);ttsAz.au=a;await a.play();return true}catch(e){return e&&e.name==="NotAllowedError"?"blocked":false}}
 /* natural voices (Youssef, 13 Nov 2026: «add Azure for the dialects»): when online, the sentence is spoken by Azure's Egyptian
    voices (Shakir / Salma) or English ones, through our edge function «tts», which makes each sentence once and keeps the mp3.
    Offline, no key yet, or any error: the device's own voices below, as before. */
 const ttsAz={off:false,cache:new Map(),au:null};
 async function ttsAzure(txt,voice,ar){
-  if(!ar&&(!voice||voice==="guide")){const k=await kkLibSay(txt);if(k)return k}   // English: its Kokoro recording first (above)
+  // English: its Kokoro recording first (above). A sentence that has one never goes to Azure (Youssef, 16 Dec 2026: «الجوله فى
+  // اصوات ب Azure جودتها مش حلوه الاصوات بالانجليزى»): one more try when it did not load, then the device's voice
+  if(!ar&&(!voice||voice==="guide")){let k=await kkLibSay(txt);if(k===false)k=await kkLibSay(txt);if(k!==null)return k||false}
   if(ttsAz.off||!navigator.onLine||!txt||txt.length>200)return false;
   const k=(ar?"ar":"en")+"|"+(voice||"man")+"|"+txt;let url=ttsAz.cache.get(k);
   if(!url){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),6000);
@@ -7209,11 +7211,18 @@ function youngKid() {
 let au = null, azOff = false, vgen = 0;
 async function say(text, lang = 'ar') {
   stopVoice(); const g = vgen, t = String(text || '').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim(); if (!t) return;
-  if (lang === 'en') {   // the Kokoro recording of this English sentence (see kkLibUrl above; tour.js does the same)
-    const u = await kkLibUrl(text); if (g !== vgen) return;
-    if (u) { try { au = new Audio(u); await au.play(); return; } catch (e) { if (g !== vgen) return; } }
+  // English: the Kokoro recording of this sentence (see kkLibUrl above; tour.js does the same). A sentence that has one never
+  // goes to Azure: when the browser holds the sound back until the first tap it plays on that tap, and when the file won't load
+  // it tries once more, then the device's voice.
+  let kk = null;
+  if (lang === 'en') {
+    const u = kk = await kkLibUrl(text); if (g !== vgen) return;
+    for (let n = 0; u && n < 2; n++) {
+      try { au = new Audio(u); await au.play(); return; }
+      catch (e) { if (g !== vgen) return; if (e && e.name === 'NotAllowedError') { kkOnTap(u, g); return; } }
+    }
   }
-  if (!azOff && navigator.onLine && t.length <= 200) {
+  if (!azOff && !kk && navigator.onLine && t.length <= 200) {
     try {
       const r = await fetch(SB_URL + '/functions/v1/tts', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY }, body: JSON.stringify({ text: t, voice: 'guide', lang }) });
       if (r.status === 503 || r.status === 403) azOff = true;
@@ -7224,6 +7233,12 @@ async function say(text, lang = 'ar') {
   try { const u = new SpeechSynthesisUtterance(t); u.lang = lang === 'en' ? 'en-US' : 'ar-EG'; u.rate = .95; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
 function stopVoice() { vgen++; try { if (au) au.pause(); } catch (e) {} au = null; try { speechSynthesis.cancel(); } catch (e) {} }
+// a recording the browser held back: it plays on the child's first tap or key, unless that tap moved the tour on
+function kkOnTap(u, g) {
+  const ev = ['pointerup', 'keydown', 'click'];
+  const on = () => { ev.forEach(e => removeEventListener(e, on, true)); setTimeout(() => { if (g !== vgen) return; try { au = new Audio(u); au.play().catch(() => {}); } catch (e) {} }, 0); };
+  ev.forEach(e => addEventListener(e, on, true)); setTimeout(() => ev.forEach(e => removeEventListener(e, on, true)), 20000);
+}
 
 let css = false;
 function addCss() {
