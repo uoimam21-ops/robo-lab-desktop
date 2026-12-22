@@ -50,13 +50,20 @@ for (let page = 1; ; page++) {
 const MAX = +(process.env.OTA_MAX || 950);
 const cur = JSON.parse(readFileSync(join(dir, 'ota.json'), 'utf8'));
 const refs = [];
-for (const r of await (await call('https://api.github.com/repos/' + repo + '/releases?per_page=40', {}, 'releases')).json()) {
-  if (r.tag_name === tag || r.draft) continue;
-  // the list straight from the public download link (no API call; 404 on the broken releases v1.1.35 to v1.1.41)
+// The earlier versions by their tags: /releases carries every file of every release (up to 1,000 each), and 40 of them
+// were too much for GitHub, which answered 504 and cut the connection (v1.1.52 to v1.1.55, Dec 2026). The tags are only names.
+const vnum = (t) => String(t).replace(/^v/, '').split('.').map(Number);
+const older = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); return false; };
+let tags = [];
+try { tags = (await (await call('https://api.github.com/repos/' + repo + '/tags?per_page=60', {}, 'tags')).json()).map((t) => t.name); }
+catch (e) { console.log('  tags: ' + e.message + ' (comparing with nothing)'); }
+tags = tags.filter((t) => /^v\d+\.\d+\.\d+$/.test(t) && t !== tag && older(t, tag)).sort((a, b) => (older(a, b) ? 1 : -1)).slice(0, 40);   // newest first
+for (const t of tags) {
+  // the list straight from the public download link (no API call; 404 on the releases whose upload broke)
   try {
-    const res = await fetch('https://github.com/' + repo + '/releases/download/' + encodeURIComponent(r.tag_name) + '/ota.json', { headers: { 'User-Agent': H['User-Agent'] } });
+    const res = await fetch('https://github.com/' + repo + '/releases/download/' + encodeURIComponent(t) + '/ota.json', { headers: { 'User-Agent': H['User-Agent'] }, signal: AbortSignal.timeout(30000) });
     if (res.ok) { const j = await res.json(); if (j && j.files) refs.push(j); }
-  } catch (e) { console.log('  ' + r.tag_name + ': ota.json unreadable (' + e.message + ')'); }
+  } catch (e) { console.log('  ' + t + ': ota.json unreadable (' + e.message + ')'); }
 }
 const need = new Set();
 let oldest = null;
