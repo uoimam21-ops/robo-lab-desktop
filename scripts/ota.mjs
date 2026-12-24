@@ -7,11 +7,13 @@
 //                                    uoimam21-ops/robo-lab-download; the apps fetch …/releases/latest/download/ota.json
 //
 // ota.json: { v: app version, native: the lowest NATIVE the files need (ota-native.txt), files: { "lab/x.html": "<sha256>" } }
+// phoneSkip: the files of the labs the phone app leaves out (phone-labs.mjs); OtaUpdater.java doesn't download them, the computer apps ignore it
 // A file's download name is its hash, so an app only downloads the files that changed since its own build.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join, relative, resolve, sep } from 'node:path';
+import { theirFiles } from './phone-labs.mjs';
 
 const WWW = resolve('www');
 const PARTS = ['journey.html', 'coi-sw.js', 'lab', 'assets'];   // what sync-site.mjs copies from the website (not vendor/)
@@ -43,7 +45,8 @@ if (cmd === 'base') {
     if (existsSync(f)) continue;
     const gz = gzipSync(readFileSync(join(WWW, p)), { level: 9 }); writeFileSync(f, gz); bytes += gz.length;
   }
-  writeFileSync(join(out, 'ota.json'), JSON.stringify({ v: version, native, built: new Date().toISOString(), files }));
+  const phoneSkip = theirFiles(WWW).out;
+  writeFileSync(join(out, 'ota.json'), JSON.stringify({ v: version, native, built: new Date().toISOString(), files, phoneSkip }));
   console.log('ota pack v' + version + ': ' + Object.keys(files).length + ' files, ' + Math.round(bytes / 1024) + ' KB gzipped');
 } else {
   console.error('usage: node scripts/ota.mjs base | pack OUT_DIR'); process.exit(1);

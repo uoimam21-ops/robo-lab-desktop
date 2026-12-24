@@ -21,6 +21,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.zip.GZIPInputStream;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
@@ -94,9 +95,13 @@ class OtaUpdater {
         String cur = state != null ? state.optString("v") : base.optString("v", "0");
         if (!newer(j.optString("v"), cur) || j.optInt("native", 1) > NATIVE) return;
         JSONObject all = j.getJSONObject("files"), baseFiles = base.optJSONObject("files"), files = new JSONObject();
+        // the labs the phone app leaves out (scripts/phone-labs.mjs): never downloaded here
+        Set<String> skip = new HashSet<>(); JSONArray sk = j.optJSONArray("phoneSkip");
+        for (int i = 0; sk != null && i < sk.length(); i++) skip.add(sk.optString(i));
         obj.mkdirs();
         for (Iterator<String> it = all.keys(); it.hasNext(); ) {
             String p = it.next(), h = all.getString(p);
+            if (skip.contains(p)) continue;
             if (baseFiles != null && h.equals(baseFiles.optString(p))) continue;   // the app already has this exact file
             File f = new File(obj, h);
             if (!f.isFile()) {

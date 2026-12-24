@@ -1,12 +1,9 @@
 // Builds mobile/www for the Android app (Capacitor): the same labs as the desktop app (www/, with the vendored
 // libraries — run "npm run vendor" first). The app opens on its home (index.html = launcher/home.html: two cards + a bar), and the labs page («روبو لاب»)
 // is lab/index.html, opened from the journey's menu. Then: npx cap sync android
-import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { PHONE_OUT, theirFiles } from './phone-labs.mjs';
 import { SCIPY } from './scipy.mjs';
-
-// labs the phone app leaves out (Youssef, 25 Dec 2026: too heavy for a phone). The computer apps (Windows, Microsoft Store, Mac)
-// are packed straight from www/ and launcher/, not from here, so they and the website keep every lab.
-const PHONE_OUT = ['sim', 'frames'];
 
 if (!existsSync('www/vendor/pyodide')) { console.error('www/vendor is missing — run "npm run vendor" first.'); process.exit(1); }
 const OUT = 'mobile/www';
@@ -31,18 +28,17 @@ const walk = (d) => readdirSync(d, { withFileTypes: true }).forEach((e) => {
 });
 walk(OUT);
 
-// take the PHONE_OUT labs out: their card, their page, and their own files (sim-<hash>.js, labs/v2/sim.webp …). A file another page
-// still names stays, and a page that still links to one of these labs is reported, so no button is left leading nowhere.
-appendFileSync(OUT + '/launcher/labs.js', '\n// the phone app leaves these out (scripts/mobile.mjs)\nwindow.ROBO_LABS = window.ROBO_LABS.filter((l) => !' + JSON.stringify(PHONE_OUT) + ".some((k) => l[0].startsWith('/lab/' + k + '.html')));\n");
-PHONE_OUT.forEach((k) => rmSync(OUT + '/lab/' + k + '.html', { force: true }));
-const all = readdirSync(OUT, { recursive: true }).map((f) => f.split('\\').join('/')).filter((f) => !/^(vendor|launcher)\//.test(f) && statSync(OUT + '/' + f).isFile());
-const own = all.filter((f) => f.startsWith('assets/') && PHONE_OUT.some((k) => new RegExp('/(lab-)?' + k + '(-logo|-[\\w-]{8})?\\.\\w+$').test(f)));
-const texts = all.filter((f) => /\.(html|js|css)$/.test(f) && !own.includes(f)).map((f) => [f, readFileSync(OUT + '/' + f, 'utf8')]);
-let gone = 0;
-for (const f of own) {
-  const name = f.split('/').pop(), by = texts.find(([, t]) => t.includes(name));
-  if (by) { console.warn('kept ' + f + ': ' + by[0] + ' uses it'); continue; }
-  rmSync(OUT + '/' + f); gone++;
+// take the PHONE_OUT labs out (scripts/phone-labs.mjs): their files, their lines in the labs page's list, and their entries in the
+// list of the app's own files. Stop the build if another page needs one of their files; say so if a page links to one of the labs (a dead button).
+const { out, kept, links } = theirFiles(OUT);
+links.forEach(([f, k]) => console.warn('⚠ ' + f + ' links to /lab/' + k + ', which the phone app does not have'));
+if (kept.length) {
+  kept.forEach(([f, by]) => console.error('❌ ' + by + ' uses ' + f));
+  console.error('The phone app leaves out ' + PHONE_OUT.join(' and ') + ' (scripts/phone-labs.mjs), but another page needs them.'); process.exit(1);
 }
-for (const [f, t] of texts) for (const k of PHONE_OUT) if (new RegExp('/lab/' + k + '(?![\\w-])').test(t)) console.warn('⚠ ' + f + ' links to /lab/' + k + ', which the phone app does not have');
-console.log('mobile/www ready, without ' + PHONE_OUT.join(' and ') + ' (' + gone + ' files of theirs)');
+out.forEach((f) => rmSync(OUT + '/' + f));
+const list = OUT + '/launcher/labs.js';
+writeFileSync(list, readFileSync(list, 'utf8').split('\n').filter((l) => !PHONE_OUT.some((k) => l.includes("['/lab/" + k + ".html"))).join('\n'));
+const baseF = OUT + '/ota-base.json';
+if (existsSync(baseF)) { const b = JSON.parse(readFileSync(baseF, 'utf8')); out.forEach((f) => { delete b.files[f]; }); writeFileSync(baseF, JSON.stringify(b)); }
+console.log('mobile/www ready, without ' + PHONE_OUT.join(' and ') + ' (' + out.length + ' files of theirs)');
