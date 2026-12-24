@@ -261,6 +261,9 @@ jobs:
             cp android/app/build/outputs/apk/release/app-release.apk out/Robo-Journey-android.apk
           fi
           ls -la out
+      # Robo Sim and Robo Frames must not be inside the phone app: the test APK, the release APK and the AAB for Google Play
+      - name: the labs left out of the phone app are not in the packages
+        run: node scripts/check-android.mjs out/*
       - name: enable KVM for the emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

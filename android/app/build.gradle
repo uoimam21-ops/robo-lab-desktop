@@ -68,3 +68,13 @@ try {
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
 }
+
+// Robo Sim and Robo Frames stay out of the phone app (scripts/phone-labs.mjs). Every build, the AAB export from Android Studio
+// too, stops here if they are in the pages it is about to pack (an old copy, or «cap sync» without «npm run mobile»).
+tasks.register('checkPhoneLabs') {
+    doLast {
+        def left = ['sim', 'frames'].collect { file("src/main/assets/public/lab/${it}.html") }.findAll { it.exists() }
+        if (left) throw new GradleException("The phone app must not have: ${left*.name.join(', ')}. Run «npm run mobile», then build again.")
+    }
+}
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'checkPhoneLabs' }

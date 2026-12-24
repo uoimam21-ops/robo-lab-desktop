@@ -48,6 +48,12 @@ await go('/lab/index.html');
 // as many cards as launcher/labs.js lists (13 with Robo Controller, 6 Dec 2026), so a new lab doesn't break the test
 ok((await p.$$('.card')).length === await p.evaluate(() => window.ROBO_LABS.length) && (await p.$$('.card')).length >= 13, 'the labs page («روبو لاب») shows every lab (Robo Montage, Robo Apps and Robo Controller too)');
 await shot('labs');
+// Robo Sim and Robo Frames are for the computer app only (Youssef, 25 Dec 2026): no card and no page on the phone
+ok(await p.evaluate(async () => {
+  const cards = window.ROBO_LABS.map((l) => l[0]).join(' ');
+  const has = async (u) => { try { const r = await fetch(u); return r.ok && /simBody|Robo Frames|روبو فريمز/.test(await r.text()); } catch (_) { return false; } };
+  return !/lab\/(sim|frames)/.test(cards) && !(await has('/lab/sim.html')) && !(await has('/lab/frames.html'));
+}), 'Robo Sim and Robo Frames are not in the phone app');
 
 const info = await p.evaluate(() => ({ ua: navigator.userAgent.replace(/.*(Chrome\/[\d.]+).*/, '$1'), w: innerWidth, h: innerHeight }));
 console.log('  webview ' + info.ua + ', ' + info.w + '×' + info.h);
