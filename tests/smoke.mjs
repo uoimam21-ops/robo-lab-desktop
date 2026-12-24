@@ -40,6 +40,8 @@ await w.evaluate(() => document.querySelector('.card.lab').click());
 await w.waitForTimeout(2500);
 ok(await w.evaluate(() => { const f = document.getElementById('view'); return !!f && /\/lab\//.test(f.contentWindow.location.pathname) && f.contentDocument.querySelectorAll('.card').length === f.contentWindow.ROBO_LABS.length && f.contentWindow.ROBO_LABS.length >= 13 && !f.contentDocument.querySelector('.top').offsetParent; }), 'the Robo Lab card opens the labs page (every lab) under the bar, without a second header');
 await snap('labs');
+// the phone app leaves Robo Sim and Robo Frames out (scripts/mobile.mjs); the computer apps keep every lab (Youssef, 25 Dec 2026)
+ok(await w.evaluate(async () => { const f = document.getElementById('view').contentWindow, has = (k) => f.ROBO_LABS.some((l) => l[0] === '/lab/' + k + '.html') && fetch('/lab/' + k + '.html').then((r) => r.ok, () => false); return (await has('sim')) && (await has('frames')); }), 'Robo Sim and Robo Frames are in the computer app');
 // the lessons, offline (6 Dec 2026): the third card opens the reader under the bar, and a lesson draws with its code and lab buttons
 if (existsSync('www/learn-data/index.json')) {
   await w.evaluate(() => window.__roboHome());
